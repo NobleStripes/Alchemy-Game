@@ -1,0 +1,53 @@
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.section-nav button:focus-visible,
+.challenge-card button:focus-visible,
+.challenge-hub h1:focus-visible {
+  outline: var(--border-strong);
+  outline-offset: 3px;
+}
+
+.shelf-heading button:focus-visible,
+.mastered-toggle:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.category-tabs:focus-visible,
+.view-history-button:focus-visible,
+.historical-atlas input:focus-visible,
+.historical-atlas button:focus-visible,
+.history-entry a:focus-visible,
+.history-entry [tabindex="-1"]:focus,
+.sort-select-wrapper:focus-within,
+.search-field:focus-within {
+  outline: 2px solid var(--teal-dark);
+  outline-offset: 2px;
+}
+
+.game-layout h1[tabindex="-1"]:focus,
+.game-layout h2[tabindex="-1"]:focus,
+#atlas-title:focus {
+  outline: 2px solid var(--teal-dark);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

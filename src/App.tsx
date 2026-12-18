@@ -7,7 +7,7 @@ import { PlayWorkspace } from './features/play/PlayWorkspace'
 import { Settings as SettingsDialog } from './features/settings/Settings'
 import { useGameStore } from './game/state/useGameStore'
 import { useSectionNavigation } from './hooks/useSectionNavigation'
-import './Simple.css'
+import './styles/index.css'
 
 function App() {
   const { activeSection, setActiveSection, activePanel, setActivePanel, atlas, viewHistory, challenge } = useSectionNavigation()

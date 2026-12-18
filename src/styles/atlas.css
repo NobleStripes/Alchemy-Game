@@ -1,0 +1,30 @@
+.atlas-page { width: 100%; max-width: 1500px; margin: 0 auto; padding: 20px; box-sizing: border-box; }
+.atlas-page > .historical-atlas { padding: 24px; }
+.historical-atlas h1 { margin: 0 0 12px; font: 900 26px/1.2 var(--display); }
+.historical-atlas > h2 { margin: 0 0 12px; font: 900 18px/1.3 var(--display); }
+.atlas-browser { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 20px; }
+.atlas-sidebar { min-width: 0; padding: 16px; background: var(--surface-inset); border: var(--border); border-radius: var(--radius-card); position: sticky; top: var(--header-offset, 88px); max-height: calc(100svh - var(--header-offset, 88px) - 16px); display: flex; flex-direction: column; }
+.atlas-sidebar > :not(.history-index) { flex-shrink: 0; }
+.atlas-sidebar h3 { margin: 0; color: var(--ink); font: 900 16px/1.3 var(--display); }
+.atlas-discovery-count { margin: 12px 0 6px; color: var(--ink); font-size: 14px; font-weight: 800; }
+.historical-atlas > .detail-desc { font-size: 13px; line-height: 1.6; }
+.history-search { margin: 12px 0 8px; display: grid; gap: 5px; color: var(--ink-soft); font-size: 11px; }
+.history-read-tag { margin-left: 5px; color: var(--teal-dark); font-size: 10px; font-weight: 800; }
+.history-read-control { margin-top: 10px; }
+.history-search input { width: 100%; min-width: 0; padding: 8px; color: var(--ink); background: var(--white); border: var(--border); border-radius: 4px; font: inherit; }
+.history-index { min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 5px; padding: 3px; }
+.history-index .journal-element-btn { min-height: var(--control-size); font-size: 12px; flex-wrap: wrap; text-align: left; }
+.history-entry { min-width: 0; width: 100%; max-width: 80ch; box-sizing: border-box; margin-top: 0; padding: 20px; color: var(--ink-soft); background: var(--surface); border: var(--border); border-radius: var(--radius-card); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.history-entry h3 { margin: 0; color: var(--ink); font: var(--card-heading); }
+.history-entry h4 { margin: 24px 0 8px; padding-top: 16px; color: var(--ink); border-top: var(--border); font: 800 15px/1.35 var(--display); text-transform: none; }
+.history-entry .detail-cat-badge { font-size: 11px; }
+.history-entry .detail-desc { font-size: 12px; line-height: 1.5; }
+.history-entry p { margin: 6px 0; }
+.history-entry ul, .history-entry ol { margin: 6px 0; padding-left: 20px; }
+.history-entry li { margin-bottom: 9px; }
+.history-entry a { color: var(--teal-dark); text-decoration: underline; }
+.history-entry .journal-element-btn { min-height: var(--control-size); font-size: 12px; }
+.history-entry h3, .history-entry [id^='history-source-'] { scroll-margin-top: var(--header-offset, 88px); }
+.history-indicator { margin: 4px 0; padding: 3px 6px; display: block; width: fit-content; max-width: 100%; color: var(--teal-dark); background: #e3f5f1; border: 1px solid #badad4; border-radius: 4px; font-size: 10px; font-weight: 700; }
+.history-indicator[data-interpretation='disputed'], .history-indicator[data-interpretation='hypothesis'] { color: #805a12; background: #fff1c6; border-color: #d8bd78; }
+.history-sources summary { cursor: pointer; font-size: 11px; }

@@ -88,7 +88,7 @@ test('fresh campaign: keyboard discovery, failures, leads, formulas, Atlas, sett
   await expect(result(page)).toContainText('already tested')
   expect((await progress(page)).failedPairKeys).toHaveLength(3)
   await page.getByRole('button', { name: 'Reveal lead', exact: true }).click()
-  expect((await progress(page)).insightCredits).toBe(2)
+  await expect.poll(async () => (await progress(page)).insightCredits).toBe(2)
   const openLead = page.locator('.open-leads li').first()
   await openLead.getByRole('button', { name: /^Prepare / }).click()
   await page.getByRole('button', { name: 'Combine', exact: true }).click()
@@ -348,15 +348,59 @@ test('future saves are protected from gameplay, preferences and reset, and error
   expect(await stored(page)).toBe(future)
 })
 
-for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 800 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
+const viewports = [
+  [320, 568], [360, 800], [390, 844], [430, 932],
+  [768, 800], [768, 1024], [1024, 768], [1366, 768], [1440, 900], [1920, 1080],
+]
+
+async function expectNoOverflow(locator) {
+  await expect(locator).toBeVisible()
+  expect(await locator.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
+}
+
+async function checkFullShelf(page, mobile) {
+  const full = JSON.parse(await readFile(new URL('../docs/baseline/fixtures/v7-full.json', import.meta.url), 'utf8'))
+  await page.evaluate(({ key, save }) => localStorage.setItem(key, JSON.stringify(save)), {
+    key: saveKey, save: { ...full, collapsedShelves: [] },
+  })
+  await page.reload()
+  if (mobile) await page.getByRole('button', { name: 'Show Elements panel' }).click()
+  const labels = shelf(page).locator('.element-copy strong')
+  await expect(labels).toHaveCount(full.discoveredIds.length)
+  expect(await labels.evaluateAll((nodes) => nodes.filter((node) =>
+    !node.clientWidth || node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight,
+  ).map((node) => node.textContent))).toEqual([])
+  await shelf(page).getByRole('searchbox').focus()
+  await page.keyboard.press('Tab')
+  await expect(page.locator('#sort-select')).toBeFocused()
+  await expect(page.locator('.sort-select-wrapper')).toHaveCSS('outline-style', 'solid')
+  const lastCategory = shelf(page).getByRole('tab').last()
+  if (mobile) await lastCategory.tap()
+  else await lastCategory.click()
+  await expect(lastCategory).toHaveAttribute('aria-selected', 'true')
+  await expect(lastCategory).toBeInViewport()
+  await expectNoOverflow(shelf(page))
+}
+
+for (const [width, height] of viewports) {
+  const viewport = { width, height }
   test(`layout and navigation remain usable at ${viewport.width}x${viewport.height}`, async ({ browser }) => {
     const context = await browser.newContext({ viewport, hasTouch: viewport.width < 741, reducedMotion: 'reduce' })
     const page = await context.newPage()
     try {
       await page.goto('/')
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      await page.getByRole('button', { name: 'Open settings' }).click()
+      const dialog = page.getByRole('dialog', { name: 'Settings' })
+      await expectNoOverflow(dialog)
+      await expect(dialog).toBeInViewport({ ratio: 1 })
+      await dialog.getByLabel(/Import save file/).scrollIntoViewIfNeeded()
+      await expect(dialog.getByLabel(/Import save file/)).toBeInViewport()
+      await dialog.getByRole('button', { name: 'Close settings' }).click()
       await combine(page, ['ember', 'tide'], { touch: viewport.width < 741 })
       await expect(result(page)).toContainText('Discovered Steam')
+      await expectNoOverflow(page.locator('.worktable'))
+      await expectNoOverflow(page.locator('.altar-actions'))
       expect(await page.locator('canvas').count(), 'no confetti under reduced motion').toBe(0)
       if (viewport.width < 741) {
         await expect(page.getByRole('navigation', { name: 'Game panels' }).getByRole('button')).toHaveCount(3)
@@ -365,7 +409,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 800 
       await page.getByRole('button', { name: 'Inspect Fire', exact: true }).click()
       await page.getByRole('button', { name: 'View history of Fire', exact: true }).click()
       await expect(page.locator('#atlas-history-title')).toBeFocused()
+      await expect(page.locator('#atlas-history-title')).toHaveCSS('outline-style', 'solid')
+      await expectNoOverflow(page.locator('.history-entry'))
       await page.getByRole('button', { name: 'Mark Fire as read', exact: true }).click()
+      await page.locator('.history-entry').evaluate((article) => article.scrollIntoView({ block: 'end' }))
+      await expect(page.locator('.game-header')).toBeInViewport({ ratio: 1 })
+      expect(await page.locator('.game-header').evaluate((header) => header.getBoundingClientRect().top)).toBe(0)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
       await navigation(page).getByRole('button', { name: 'Challenges', exact: true }).click()
       await page.getByRole('button', { name: 'Play Rainmaker', exact: true }).click()
@@ -376,6 +425,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 800 
       page.once('dialog', (dialog) => dialog.accept())
       await page.getByRole('button', { name: 'Return to Challenges', exact: true }).click()
       await expect(page.getByRole('button', { name: 'Play Rainmaker', exact: true })).toBeFocused()
+      await checkFullShelf(page, width < 741)
     } finally {
       await context.close()
     }

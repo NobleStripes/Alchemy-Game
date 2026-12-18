@@ -1,0 +1,73 @@
+.game-shell {
+  --header-offset: 88px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font-family: var(--ui);
+  background-color: var(--canvas);
+  background-image: radial-gradient(circle, rgba(38, 50, 56, 0.11) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+.era-switcher[hidden], .play-section[hidden], .play-workspace[hidden], .atlas-page[hidden], .challenges-page[hidden] { display: none; }
+.play-section, .play-workspace { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+
+.game-layout {
+  width: 100%;
+  max-width: 1500px;
+  height: calc(100svh - 72px);
+  min-height: 620px;
+  margin: 0 auto;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 292px minmax(420px, 1fr) 320px;
+  gap: var(--gap-md);
+  overflow: hidden;
+}
+
+.codex,
+.journal {
+  min-width: 0;
+  height: 100%;
+  padding: 18px 16px;
+  overflow-y: auto;
+}
+
+.codex,
+.journal,
+.atlas-page > .historical-atlas,
+.challenge-card {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.section-heading {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-md);
+}
+
+.section-heading h1,
+.section-heading h2 {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-family: var(--display);
+  letter-spacing: 0;
+}
+
+.section-heading h2 { font-size: 20px; }
+
+.section-count {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  color: var(--teal-dark);
+  background: #e1f4ef;
+  border: 1px solid #abd9cf;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+}

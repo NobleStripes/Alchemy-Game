@@ -1,0 +1,38 @@
+:root {
+  --muted: #68706b;
+  --paper: #f2eedf;
+  --paper-strong: #fbf8ed;
+  --rule: #c9c1aa;
+  --brass: #b28a43;
+  --brass-dark: #80652f;
+  --gold: #d7b763;
+  --verdigris: #4d8d87;
+  --verdigris-dark: #2f6764;
+  --canvas: #f4f1e8;
+  --surface: #fffdf7;
+  --ink: #263238;
+  --ink-soft: #667071;
+  --line: #d8d5ca;
+  --teal: #1d9a8a;
+  --teal-dark: #14766d;
+  --coral: #f26b5e;
+  --yellow: #f5c842;
+  --white: #fff;
+  --surface-inset: #f4f2eb;
+  --surface-tab: #f2efe7;
+  --surface-hover: #e7f6f2;
+  --error: #922e28;
+  --border: 1px solid var(--line);
+  --border-strong: 2px solid var(--ink);
+  --radius-card: 8px;
+  --gap-sm: 8px;
+  --gap-md: 12px;
+  --control-size: 44px;
+  --layer-hover: 2;
+  --layer-header: 30;
+  --layer-mobile-nav: 40;
+  --shadow: 0 4px 0 rgba(38, 50, 56, 0.12);
+  --display: 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+  --ui: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --card-heading: 900 20px/1.3 var(--display);
+}
