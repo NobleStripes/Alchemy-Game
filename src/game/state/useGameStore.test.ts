@@ -6,6 +6,7 @@ import { soundEngine } from '../audio/audioEngine'
 import { collections, elements, elementsById, eras, recipes, starterElementIds } from '../content'
 import { learningChallenges } from '../content/challenges'
 import { pairKey } from '../engine/resolveCombination'
+import { triggerConfetti } from '../fx/confetti'
 import { exportProgress, loadProgress, MAX_EXPERIMENT_HISTORY, parseProgress, type SavedProgress } from './persistence'
 import { createGameStore, snapshotProgress, useGameStore } from './useGameStore'
 
@@ -203,11 +204,91 @@ describe('campaign state', () => {
     expect(state().firstSlotId).toBeNull()
   })
 
-  it('never records hidden or unknown ingredients in recent history', () => {
+  it('rejects hidden or unknown ingredients without disturbing prepared slots or recents', () => {
+    state().prepareCombination('ember', 'tide')
+    const before = state()
     expect(state().prepareCombination('ember', 'metal')).toBe(false)
     state().selectElement('metal')
+    state().placeElement('first', 'metal')
     state().placeElement('second', 'missing')
-    expect(state().recentIngredientIds).toEqual([])
+    expect(state()).toBe(before)
+  })
+
+  it('currently allows immediate combinations to bypass the discovery check used by slot actions', () => {
+    expect(state().discoveredIds).not.toContain('heat')
+    state().transmuteWith('heat', 'tide')
+    expect(state().lastAttempt).toMatchObject({ kind: 'discovery', resultId: 'steam' })
+    expect(state().discoveredRecipeIds).toContain('heated-water')
+    expect(loadProgress()?.discoveredRecipeIds).toEqual([])
+  })
+
+  it('fills gaps, replaces only the drop target, and clears slots without saving progress', () => {
+    state().transmuteWith('ember', 'tide')
+    const before = campaign()
+    const writes = vi.spyOn(Storage.prototype, 'setItem')
+    state().selectElement('steam')
+    expect(state()).toMatchObject({ firstSlotId: 'steam', secondSlotId: null, lastAttempt: null })
+    state().selectElement('stone')
+    expect(state()).toMatchObject({ firstSlotId: 'steam', secondSlotId: 'stone' })
+    state().selectElement('ember')
+    expect(state()).toMatchObject({ firstSlotId: 'steam', secondSlotId: 'ember' })
+    state().placeElement('first', 'gale')
+    expect(state()).toMatchObject({ firstSlotId: 'gale', secondSlotId: 'ember' })
+    state().placeElement('second', 'stone')
+    state().clearSlot('first')
+    expect(state()).toMatchObject({ firstSlotId: null, secondSlotId: 'stone' })
+    state().selectElement('tide')
+    expect(state()).toMatchObject({ firstSlotId: 'tide', secondSlotId: 'stone' })
+    state().clearSlot('second')
+    expect(state()).toMatchObject({ firstSlotId: 'tide', secondSlotId: null })
+    state().selectElement('steam')
+    state().clearAllSlots()
+    expect(state()).toMatchObject({ firstSlotId: null, secondSlotId: null })
+    expect(campaign()).toEqual(before)
+    expect(writes).not.toHaveBeenCalled()
+  })
+
+  it('records alternate formulas without replaying discovery effects for a known result', () => {
+    state().selectElement('ember')
+    state().selectElement('ember')
+    state().transmute()
+    expect(state().lastAttempt).toMatchObject({ kind: 'discovery', resultId: 'heat' })
+    state().transmuteWith('ember', 'tide')
+    const discoveries = state().discoveredIds
+    state().transmuteWith('tide', 'heat')
+    expect(state().lastAttempt).toMatchObject({ kind: 'known', resultId: 'steam' })
+    state().transmuteWith('heat', 'tide')
+    expect(state().discoveredIds).toEqual(discoveries)
+    expect(loadProgress()?.discoveredRecipeIds).toEqual(['concentrated-flame', 'first-vapor', 'heated-water'])
+    expect(soundEngine.playNewDiscovery).toHaveBeenCalledTimes(2)
+    expect(triggerConfetti).toHaveBeenCalledTimes(2)
+    expect(soundEngine.playMerge).toHaveBeenCalledTimes(2)
+  })
+
+  it('opens a locked lead through Origins play and grants Human only once across reload', async () => {
+    state().transmuteWith('stone', 'tide')
+    state().transmuteWith('clay', 'ember')
+    expect(state().experimentHistory.at(-1)?.outcome).toBe('locked')
+    expect(state().discoveredRecipeIds).not.toContain('kiln-work')
+    for (const [first, second] of [
+      ['tide', 'tide'], ['stone', 'sea'], ['ember', 'ember'], ['primordial-soup', 'heat'],
+      ['stone', 'stone'], ['life', 'stone'], ['plant', 'land'], ['gale', 'gale'],
+      ['forest', 'wind'], ['stone', 'gale'], ['dust', 'tide'], ['seed', 'soil'],
+      ['land', 'stone'], ['life', 'land'],
+    ]) {
+      expect(state().prepareCombination(first, second)).toBe(true)
+      state().transmute()
+    }
+    expect(state().discoveredIds).toContain('human')
+    expect(state().unlockedEraIds).toContain('stone-age')
+    await useGameStore.flushProgress()
+    const resumed = createGameStore()
+    resumed.getState().transmuteWith('life', 'land')
+    resumed.getState().transmuteWith('ember', 'clay')
+    await resumed.flushProgress()
+    expect(resumed.getState().lastAttempt).toMatchObject({ kind: 'discovery', resultId: 'brick' })
+    expect(loadProgress()?.discoveredIds.filter((id) => id === 'human')).toEqual(['human'])
+    expect(soundEngine.playUnlock).toHaveBeenCalledTimes(1)
   })
 
   it('persists explicit reading without spending Insight or affecting rewards, then clears it on reset', () => {
@@ -368,6 +449,34 @@ describe('campaign state', () => {
     expect(state().soundEnabled).toBe(true)
   })
 
+  it('exports the last queued write without including a prepared worktable', async () => {
+    const callbacks: Array<() => void> = []
+    vi.spyOn(navigator.locks, 'request').mockImplementation((_name, _options, callback) =>
+      new Promise((resolve) => { callbacks.push(() => resolve(callback!(null))) }))
+    state().transmuteWith('ember', 'tide')
+    state().prepareCombination('steam', 'stone')
+    state().toggleFavorite('steam')
+    const exported = vi.fn()
+    const backup = useGameStore.exportSave().then((raw) => {
+      exported()
+      return raw
+    })
+    callbacks.shift()!()
+    expect(loadProgress()?.favoriteIds).toEqual([])
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(exported).not.toHaveBeenCalled()
+    callbacks.shift()!()
+    const raw = await backup
+    expect(raw).toBe(disk())
+    const snapshot = JSON.parse(raw)
+    expect(snapshot).toEqual({ version: 7, ...campaign(), favoriteIds: ['steam'] })
+    for (const key of ['firstSlotId', 'secondSlotId', 'recentIngredientIds', 'lastAttempt']) {
+      expect(snapshot).not.toHaveProperty(key)
+    }
+    const restored = createGameStore().getState()
+    expect(restored).toMatchObject({ firstSlotId: null, secondSlotId: null, recentIngredientIds: [], lastAttempt: null })
+  })
+
   it('keeps newer queued memory dirty after the first write and blocks external conflict', async () => {
     const callbacks: Array<() => void> = []
     vi.spyOn(navigator.locks, 'request').mockImplementation((_name, _options, callback) =>
@@ -462,16 +571,19 @@ describe('campaign state', () => {
     state().transmuteWith('ember', 'tide')
     state().transmuteWith('tide', 'ember')
     state().transmuteWith('gale', 'tide')
-    state().transmuteWith('gale', 'tide')
+    expect(state().insightFailureProgress).toBe(1)
+    const credits = state().insightCredits
+    state().transmuteWith('tide', 'gale')
+    expect(state()).toMatchObject({ insightFailureProgress: 1, insightCredits: credits })
     expect(state().experimentHistory).toEqual([
       { id: 1, inputs: ['ember', 'tide'], outcome: 'discovery', resultId: 'steam', recipeId: 'first-vapor' },
       { id: 2, inputs: ['tide', 'ember'], outcome: 'known', resultId: 'steam', recipeId: 'first-vapor' },
       { id: 3, inputs: ['gale', 'tide'], outcome: 'no-reaction' },
-      { id: 4, inputs: ['gale', 'tide'], outcome: 'no-reaction' },
+      { id: 4, inputs: ['tide', 'gale'], outcome: 'no-reaction' },
     ])
     expect(loadProgress()?.experimentHistory).toEqual(state().experimentHistory)
     expect(state().failedPairKeys).toEqual(['gale::tide'])
-    expect(state()).toMatchObject({ firstSlotId: 'gale', secondSlotId: null })
+    expect(state()).toMatchObject({ firstSlotId: 'tide', secondSlotId: null })
   })
 
   it('records locked attempts and open leads without result or recipe spoilers', () => {
@@ -761,6 +873,33 @@ describe('campaign state', () => {
     state().toggleFavorite('steam')
     expect(state().persistenceError).toBeNull()
     expect(loadProgress()).toEqual({ version: 7, ...campaign() })
+  })
+
+  it.each([3, 4.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1])('rejects invalid Rainmaker attempts (%s) without writing', async (count) => {
+    const before = campaign()
+    const writes = vi.spyOn(Storage.prototype, 'setItem')
+    expect(await state().recordChallengeCompletion('rainmaker', count)).toEqual({
+      saved: false, firstCompletion: false, insightEarned: 0,
+    })
+    expect(campaign()).toEqual(before)
+    expect(writes).not.toHaveBeenCalled()
+  })
+
+  it('accepts only the first concurrent completion and persists a single reward', async () => {
+    useGameStore.setState({ insightCredits: 0 })
+    const writes = vi.spyOn(Storage.prototype, 'setItem')
+    const receipts = await Promise.all([
+      state().recordChallengeCompletion('rainmaker', 6),
+      state().recordChallengeCompletion('rainmaker', 4),
+    ])
+    expect(receipts).toEqual([
+      { saved: true, firstCompletion: true, insightEarned: 1 },
+      { saved: false, firstCompletion: false, insightEarned: 0 },
+    ])
+    expect(writes).toHaveBeenCalledTimes(1)
+    expect(loadProgress()).toMatchObject({
+      insightCredits: 1, challengeRecords: [{ challengeId: 'rainmaker', completed: true, bestAttemptCount: 6 }],
+    })
   })
 
   it('challenge completion changes only records and credits, is idempotent and improves the best score', async () => {
