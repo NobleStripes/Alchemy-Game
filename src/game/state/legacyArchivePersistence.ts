@@ -9,7 +9,7 @@ import { freshProgress, savedProgressSchema, type SavedProgress } from './persis
 export function validateActiveProgress(progress: SavedProgress, catalog: RuntimeCatalog) {
   savedProgressSchema.parse(progress)
   const discovered = new Set(progress.discoveredIds)
-  const recipes = new Map(catalog.recipes.map((recipe) => [recipe.id, recipe]))
+  const recipes = catalog.recipesById
   const eras = new Set(catalog.eras.map((era) => era.id))
   const require = (condition: boolean, message: string) => {
     if (!condition) throw new Error(message)

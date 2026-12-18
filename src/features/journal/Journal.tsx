@@ -8,7 +8,10 @@ import {
   MAX_INSIGHT_CREDITS,
 } from '../../game/engine/insightRules'
 import { isElementUnstudied } from '../../game/engine/isElementUnstudied'
-import { getExhaustedElements, getTemporarilyExhaustedElements } from '../../game/engine/elementStatus'
+import {
+  selectAvailableRecipes, selectEraProgress, selectPerformedRecipes,
+  selectTerminalElements, selectTemporarilyExhaustedElements,
+} from '../../game/state/selectors'
 import { pairKey } from '../../game/engine/resolveCombination'
 import { useGameStore } from '../../game/state/useGameStore'
 import { RecipeHistory } from './RecipeHistory'
@@ -31,7 +34,8 @@ export function Journal({
   onCombinationPrepared,
   onViewHistory,
 }: JournalProps) {
-  const { collections, elements, elementsById, eras, recipes } = useGameStore((state) => state.catalog)
+  const { collections, elements, elementsById, elementsByEra, eras, recipesById,
+    recipesByIngredient, recipesByResult } = useGameStore((state) => state.catalog)
   const discoveredIds = useGameStore((state) => state.discoveredIds)
   const discoveredRecipeIds = useGameStore(
     (state) => state.discoveredRecipeIds,
@@ -83,22 +87,16 @@ export function Journal({
   const selectedElement =
     selectedCandidate?.era === eraId && discoveredIds.includes(selectedCandidate.id)
       ? selectedCandidate : null
-  const terminalIds = getExhaustedElements(recipes, new Set(discoveredIds))
-  const exhaustedIds = getTemporarilyExhaustedElements(
-    recipes, new Set(discoveredIds), new Set(discoveredRecipeIds), new Set(unlockedEraIds),
-    new Map(elements.map((element) => [element.id, element.era])),
-  )
-  const relatedRecipes = selectedElement
-    ? recipes.filter(
-        (recipe) =>
-          recipe.result === selectedElement.id ||
-          recipe.inputs.includes(selectedElement.id),
-      )
-    : []
-  const knownRecipes = relatedRecipes.filter((recipe) =>
-    discoveredRecipeIds.includes(recipe.id),
-  )
-  const hiddenRecipeCount = relatedRecipes.length - knownRecipes.length
+  const terminalIds = useGameStore(selectTerminalElements)
+  const exhaustedIds = useGameStore(selectTemporarilyExhaustedElements)
+  const performed = useGameStore(selectPerformedRecipes)
+  const available = useGameStore(selectAvailableRecipes)
+  const relatedRecipes = new Set(selectedElement ? [
+    ...(recipesByIngredient.get(selectedElement.id) ?? []),
+    ...(recipesByResult.get(selectedElement.id) ?? []),
+  ] : [])
+  const knownRecipes = performed.filter((recipe) => relatedRecipes.has(recipe))
+  const hiddenRecipeCount = relatedRecipes.size - knownRecipes.length
   const failedPartners = selectedElement
     ? elements.filter((element) =>
         failedPairKeys.includes(pairKey(selectedElement.id, element.id)),
@@ -106,23 +104,18 @@ export function Journal({
     : []
   const openHintRecipes = revealedHintRecipeIds
     .filter((recipeId) => !discoveredRecipeIds.includes(recipeId))
-    .map((recipeId) => recipes.find((recipe) => recipe.id === recipeId))
+    .map((recipeId) => recipesById.get(recipeId))
     .filter((recipe) => recipe !== undefined)
-  const hasAvailableHint = recipes.some(
+  const hasAvailableHint = available.some(
     (recipe) =>
       !discoveredRecipeIds.includes(recipe.id) &&
-      !revealedHintRecipeIds.includes(recipe.id) &&
-      unlockedEraIds.includes(elementsById.get(recipe.result)?.era ?? '') &&
-      recipe.inputs.every((inputId) => discoveredIds.includes(inputId)),
+      !revealedHintRecipeIds.includes(recipe.id),
   )
 
-  const discoveredElements = elements.filter(
-    (element) =>
-      element.era === eraId && discoveredIds.includes(element.id),
-  )
-  const availableElements = elements.filter((element) => element.era === eraId)
-  const recordedFormulas = recipes.filter((recipe) =>
-    discoveredRecipeIds.includes(recipe.id) && elementsById.get(recipe.result)?.era === eraId,
+  const discoveredElements = useGameStore(selectEraProgress).get(eraId)?.discovered ?? []
+  const availableElements = elementsByEra.get(eraId) ?? []
+  const recordedFormulas = performed.filter((recipe) =>
+    elementsById.get(recipe.result)?.era === eraId,
   )
   const formulaQuery = formulaSearch.trim().toLocaleLowerCase()
   const matchingFormulas = recordedFormulas.filter((recipe) =>
@@ -375,7 +368,7 @@ export function Journal({
                 <ElementIcon element={element} />
               </span>
               <span className="journal-el-name">{element.name}</span>
-              {isElementUnstudied(element.id, recipes, discoveredRecipeIds) && (
+              {isElementUnstudied(element.id, recipesByIngredient.get(element.id) ?? [], discoveredRecipeIds) && (
                 <span className="unstudied-tag" aria-hidden="true">Unstudied</span>
               )}
             </button>

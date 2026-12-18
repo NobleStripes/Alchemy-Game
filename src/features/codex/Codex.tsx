@@ -2,7 +2,10 @@ import { useDndContext, useDraggable } from '@dnd-kit/core'
 import { ArrowUpDown, ChevronDown, EyeOff, Layers, Search, Star, X } from 'lucide-react'
 import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import type { ElementCategory } from '../../game/domain/types'
-import { getExhaustedElements, getTemporarilyExhaustedElements } from '../../game/engine/elementStatus'
+import {
+  selectDiscoveredElements, selectEraProgress, selectFavoriteElements,
+  selectTerminalElements, selectTemporarilyExhaustedElements,
+} from '../../game/state/selectors'
 import { useGameStore } from '../../game/state/useGameStore'
 import { ElementIcon } from '../../components/ElementIcon'
 
@@ -123,8 +126,9 @@ interface CodexProps {
 type SortOrder = 'alphabetical' | 'category' | 'recent'
 
 export function Codex({ onElementSelected }: CodexProps) {
-  const { elements, elementsById, eras, recipes } = useGameStore((state) => state.catalog)
-  const elementEras = useMemo(() => new Map(elements.map((element) => [element.id, element.era])), [elements])
+  const { elementsByCategory, elementsById, eras } = useGameStore((state) => state.catalog)
+  const elements = useGameStore(selectDiscoveredElements)
+  const progress = useGameStore(selectEraProgress)
   const [query, setQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<ElementCategory | 'all'>('all')
   const [selectedAge, setSelectedAge] = useState('all')
@@ -133,11 +137,9 @@ export function Codex({ onElementSelected }: CodexProps) {
   const [sortOrder, setSortOrder] = useState<SortOrder>('alphabetical')
   const deferredQuery = useDeferredValue(query.trim().toLowerCase())
   const discoveredIds = useGameStore((state) => state.discoveredIds)
-  const favoriteIds = useGameStore((state) => state.favoriteIds)
+  const favorites = useGameStore(selectFavoriteElements)
   const recentIngredientIds = useGameStore((state) => state.recentIngredientIds)
   const selectElement = useGameStore((state) => state.selectElement)
-  const discoveredRecipeIds = useGameStore((state) => state.discoveredRecipeIds)
-  const unlockedEraIds = useGameStore((state) => state.unlockedEraIds)
   const hideFinalElements = useGameStore((state) => state.hideFinalElements)
   const collapsedShelves = useGameStore((state) => state.collapsedShelves)
   const toggleHideFinalElements = useGameStore((state) => state.toggleHideFinalElements)
@@ -145,10 +147,8 @@ export function Codex({ onElementSelected }: CodexProps) {
   const { active } = useDndContext()
   const draggedId = typeof active?.id === 'string' && active.id.startsWith('element/')
     ? active.id.slice('element/'.length) : null
-  const terminalIds = useMemo(() => getExhaustedElements(recipes, new Set(discoveredIds)), [recipes, discoveredIds])
-  const exhaustedIds = useMemo(() => getTemporarilyExhaustedElements(
-    recipes, new Set(discoveredIds), new Set(discoveredRecipeIds), new Set(unlockedEraIds), elementEras,
-  ), [recipes, discoveredIds, discoveredRecipeIds, unlockedEraIds, elementEras])
+  const terminalIds = useGameStore(selectTerminalElements)
+  const exhaustedIds = useGameStore(selectTemporarilyExhaustedElements)
   const searching = Boolean(query.trim())
 
   const categories: Array<{ id: ElementCategory | 'all'; label: string }> = [
@@ -165,18 +165,17 @@ export function Codex({ onElementSelected }: CodexProps) {
 
   const matchingElements = useMemo(() => {
     return elements.filter((element) => {
-      if (!discoveredIds.includes(element.id)) return false
       if (element.id === draggedId) return true
       if (searching) {
         return element.name.toLowerCase().includes(deferredQuery) || element.category.includes(deferredQuery)
       }
-      if (starredOnly && !favoriteIds.includes(element.id)) return false
+      if (starredOnly && !favorites.includes(element)) return false
       if (selectedAge !== 'all' && element.era !== selectedAge) return false
       if (hideFinalElements && (terminalIds.has(element.id) || exhaustedIds.has(element.id))) return false
 
       return true
     })
-  }, [elements, discoveredIds, favoriteIds, starredOnly, selectedAge,
+  }, [elements, favorites, starredOnly, selectedAge,
     deferredQuery, searching, hideFinalElements, terminalIds, exhaustedIds, draggedId])
 
   const visibleElements = useMemo(() => {
@@ -286,8 +285,8 @@ export function Codex({ onElementSelected }: CodexProps) {
                 ? matchingElements.length
                 : matchingElements.filter((element) => element.category === cat.id).length
 
-            if (cat.id !== 'all' && selectedCategory !== cat.id && !elements.some(
-              (element) => element.category === cat.id && discoveredIds.includes(element.id),
+            if (cat.id !== 'all' && selectedCategory !== cat.id && !elementsByCategory.get(cat.id)?.some(
+              (element) => discoveredIds.includes(element.id),
             )) return null
 
             return (
@@ -360,8 +359,8 @@ export function Codex({ onElementSelected }: CodexProps) {
           {eras.map((era) => {
             const members = visibleElements.filter((element) => element.era === era.id)
             if (!members.length) return null
-            const count = elements.filter((element) => element.era === era.id && discoveredIds.includes(element.id)).length
-            const total = elements.filter((element) => element.era === era.id).length
+            const { discovered, total } = progress.get(era.id)!
+            const count = discovered.length
             const expanded = searching || members.some((element) => element.id === draggedId) || !collapsedShelves.includes(era.id)
             return <EraShelf key={era.id} eraId={era.id}>
               <h3 className="shelf-heading">

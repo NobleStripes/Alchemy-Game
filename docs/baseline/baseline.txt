@@ -1,0 +1,55 @@
+0.4 Pre-refactoring baseline | 2026-12-18
+
+main -> dev/pre-refactor at c672acdfa4f360147b5f8d530f80e3475f24db8a
+Windows, Node.js v24.15.0, npm 11.12.1
+Original checkout: 91 CRLF-only differences; git diff --ignore-cr-at-eol
+HEAD was empty. Used a separate clean development worktree for all checks.
+
+Checks
+  Before installation, tsc was unavailable in the new worktree.
+  npm ci: 246 packages added, 247 audited. npm reported 18 vulnerabilities
+  (12 moderate, 4 high, 2 critical). No dependency fixes applied.
+  npm run typecheck and npm run lint: passed after installation.
+  npm test -- --reporter=dot: 1657/1658 passed. src/App.test.tsx:16,
+  saved drawer and Hide Mastered preferences across Atlas navigation and
+  remounting, exceeded 5000 ms while other checks were running.
+  npm test -- --maxWorkers=4 --reporter=dot: 1658/1658 passed in 38 files
+  with the same timeout. The initial timeout remains a baseline observation.
+  npm run test:e2e -- --reporter=list: 14/14 passed, Chromium, no retries,
+  6.0 minutes. Playwright flagged e2e/gameplay.pw.mjs as slow (5.1 minutes).
+  npm run build: passed, Vite 8.2.2, no build warnings.
+
+Production output (Vite decimal kB, individual gzip estimates)
+  File                                    Raw     Gzip
+  index.html                             0.87     0.41
+  index-Y4aTTxpB.css                    38.79     8.56
+  rolldown-runtime-CbXtAM7H.js           0.58     0.36
+  vendor-DfU_Vdew.js                   308.51    94.22
+  index-DnApPCvu.js                    324.41    91.02
+  craft-research-content-D8eC-YzW.js   327.00    82.73
+  research-content-BTR66aCM.js         443.77   111.14
+  JS and CSS combined: 1,443,097 bytes, including lazy chunks.
+
+Catalog                     Elements   Recipes by result era
+  First Light                     43    53
+  Stone Age                       58    84
+  Bronze Age                      58    92
+  Iron Age                        28    29
+  Classical Antiquity             48    53
+  Total                          235   311
+  4 starters, 228 distinct recipe results, 193 ingredients, 42 terminal
+  elements, 0 unused nodes. 5 eras, 14 collections, 12 challenges.
+  311 recipe reviews. Research: 97 records / 128 sources; craft research:
+  85 records / 64 sources (file counts, not deduplicated).
+
+Snapshots relative to this report
+  desktop.png (1440x900), mobile.png (390x844, touch): fresh production
+  Play screen in isolated Chromium contexts, reduced motion, 1x scale.
+  fixtures/v7-steam.json: browser storage after combining ember and tide,
+  verified by reloading and finding Steam on the shelf.
+  fixtures/v7-full.json: all base discoveries and formulas.
+  fixtures/archive-enabled.json and fixtures/archive-disabled.json:
+  synthetic legacy envelopes before import, differing in prior selection.
+  The last three files are byte-verified copies of the Playwright roundtrip
+  inputs. Both archives restore with no enabled modules and retain inactive
+  progress. Keep these inputs fixed when testing later catalog changes.

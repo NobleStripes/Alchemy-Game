@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { collections, elements, eras, recipes } from '../content'
 import type { RecipeDefinition } from '../domain/types'
-import { getExhaustedElements, getGraphMetrics, getTemporarilyExhaustedElements } from './elementStatus'
+import { getExhaustedElements, getGraphMetrics, getTemporarilyExhaustedElements, indexOutgoingRecipes } from './elementStatus'
 import { validateContent } from './validateContent'
 
 const routes: RecipeDefinition[] = [
@@ -12,9 +12,13 @@ const routes: RecipeDefinition[] = [
 ]
 const available = new Set(['starter', 'middle', 'end', 'grant'])
 const elementEras = new Map([['middle', 'early'], ['end', 'early'], ['later', 'late']])
-const temporary = (performed: string[], unlocked = ['early']) => getTemporarilyExhaustedElements(
-  routes, available, new Set(performed), new Set(unlocked), elementEras,
-)
+const outgoing = indexOutgoingRecipes(routes)
+function temporary(performed: string[], unlocked = ['early']) {
+  const args = [available, new Set(performed), new Set(unlocked), elementEras] as const
+  const indexed = getTemporarilyExhaustedElements(outgoing, ...args)
+  expect(indexed).toEqual(getTemporarilyExhaustedElements(routes, ...args))
+  return indexed
+}
 
 describe('graph-derived element status', () => {
   it('finds only available produced nodes with no outgoing use anywhere', () => {

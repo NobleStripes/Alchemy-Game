@@ -11,7 +11,7 @@ export function selectHintRecipe(
   discoveredIds: string[],
   discoveredRecipeIds: string[],
   revealedHintRecipeIds: string[],
-  elements: readonly ElementDefinition[] = [],
+  elements: readonly ElementDefinition[] | ReadonlyMap<string, string> = [],
   activeEraId?: string,
 ) {
   const eligibleRecipes = recipes.filter(
@@ -20,7 +20,7 @@ export function selectHintRecipe(
       !revealedHintRecipeIds.includes(recipe.id) &&
       recipe.inputs.every((inputId) => discoveredIds.includes(inputId)),
   )
-  const elementEraById = new Map(
+  const elementEraById = 'get' in elements ? elements : new Map(
     elements.map((element) => [element.id, element.era]),
   )
   const preferMixed = (candidates: RecipeDefinition[]) =>

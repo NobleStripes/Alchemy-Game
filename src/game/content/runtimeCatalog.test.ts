@@ -14,6 +14,28 @@ import { createChallengeReducer, createChallengeState } from '../engine/challeng
 import { createRuntimeCatalog, runtimeCatalog } from './runtimeCatalog.ts'
 
 describe('shared core runtime catalog', () => {
+  it('indexes only supplied definitions, retaining self-pairs once and alternate routes in author order', () => {
+    const [a, b, c] = ['a', 'b', 'c'].map((id) => ({ ...elements[0], id, era: 'early' }))
+    const source = { ...historicalResearch.sources[0], id: 'synthetic' }
+    const catalog = createRuntimeCatalog({
+      elements: [b, a, { ...c, era: 'late' }], eras: [], collections: [],
+      sources: [source], histories: [], recipeReviews: [], challenges: [],
+      recipes: [
+        { ...recipes[0], id: 'self', inputs: ['a', 'a'], result: 'c' },
+        { ...recipes[0], id: 'other', inputs: ['b', 'a'], result: 'c' },
+      ],
+    })
+    expect(catalog.recipesByIngredient.get('a')).toEqual(catalog.recipes)
+    expect(catalog.recipesByIngredient.get('b')).toEqual([catalog.recipes[1]])
+    expect(catalog.recipesByResult.get('c')).toEqual(catalog.recipes)
+    expect(catalog.recipesById.get('self')).toBe(catalog.recipes[0])
+    expect(catalog.elementsByCategory.get(a.category)).toEqual(catalog.elements)
+    expect(catalog.elementsByEra.get('early')).toEqual([b, a])
+    expect(catalog.elementEraById.get('c')).toBe('late')
+    expect(catalog.terminalElementIds).toEqual(new Set(['c']))
+    expect([...catalog.sourcesById.values()]).toEqual([source])
+  })
+
   it.each([
     ['elements', withBaselineDescriptions(rawElements.slice(0, 225)), '39382d3b955d65761293c86dbe1529fbb212465721c27e84fcff9186a9dd1b6a'],
     ['recipes', rawRecipes.slice(0, 291), 'a6afd9fcf77ad19a8e5735ef03bfec45add65a73ebf6f791c9bec09bce57cffe'],

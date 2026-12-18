@@ -3,6 +3,7 @@ import { historicalResearch } from './research.ts'
 import { recipeReviews } from './recipeReviews.ts'
 import { challenges } from './challenges.ts'
 import { createRecipeIndex } from '../engine/resolveCombination.ts'
+import { indexOutgoingRecipes } from '../engine/elementStatus.ts'
 import type { ElementDefinition, RecipeDefinition, EraDefinition, CollectionDefinition } from '../domain/types.ts'
 import type { HistoricalResearchRecord, HistoricalResearchSource } from './schema.ts'
 import type { ChallengeDefinition } from './challenges.ts'
@@ -17,6 +18,14 @@ export interface RuntimeCatalog {
   readonly recipeReviews: readonly (typeof recipeReviews.reviews)[number][]
   readonly challenges: readonly ChallengeDefinition[]
   readonly elementsById: ReadonlyMap<string, ElementDefinition>
+  readonly elementsByEra: ReadonlyMap<string, readonly ElementDefinition[]>
+  readonly elementsByCategory: ReadonlyMap<string, readonly ElementDefinition[]>
+  readonly elementEraById: ReadonlyMap<string, string>
+  readonly recipesById: ReadonlyMap<string, RecipeDefinition>
+  readonly recipesByIngredient: ReadonlyMap<string, readonly RecipeDefinition[]>
+  readonly recipesByResult: ReadonlyMap<string, readonly RecipeDefinition[]>
+  readonly sourcesById: ReadonlyMap<string, HistoricalResearchSource>
+  readonly terminalElementIds: ReadonlySet<string>
   readonly researchByElementId: ReadonlyMap<string, HistoricalResearchRecord>
   readonly challengesById: ReadonlyMap<string, ChallengeDefinition>
   readonly reviewsByRecipeId: ReadonlyMap<string, (typeof recipeReviews.reviews)[number]>
@@ -24,10 +33,23 @@ export interface RuntimeCatalog {
   readonly starterElementIds: readonly string[]
 }
 
+function groupBy<T>(items: readonly T[], key: (item: T) => string) {
+  const groups = new Map<string, T[]>()
+  for (const item of items) {
+    const id = key(item)
+    const group = groups.get(id)
+    if (group) group.push(item)
+    else groups.set(id, [item])
+  }
+  return groups
+}
+
 /** A single immutable snapshot of all gameplay and educational content. */
 export function createRuntimeCatalog(input: Pick<RuntimeCatalog,
   'elements' | 'recipes' | 'eras' | 'collections' | 'sources' | 'histories' | 'recipeReviews' | 'challenges'>,
 ): RuntimeCatalog {
+  const recipesByIngredient = indexOutgoingRecipes(input.recipes)
+  const recipesByResult = groupBy(input.recipes, (recipe) => recipe.result)
   return {
     elements: input.elements,
     recipes: input.recipes,
@@ -38,6 +60,16 @@ export function createRuntimeCatalog(input: Pick<RuntimeCatalog,
     recipeReviews: input.recipeReviews,
     challenges: input.challenges,
     elementsById: new Map(input.elements.map((item) => [item.id, item])),
+    elementsByEra: groupBy(input.elements, (element) => element.era),
+    elementsByCategory: groupBy(input.elements, (element) => element.category),
+    elementEraById: new Map(input.elements.map((element) => [element.id, element.era])),
+    recipesById: new Map(input.recipes.map((recipe) => [recipe.id, recipe])),
+    recipesByIngredient,
+    recipesByResult,
+    sourcesById: new Map(input.sources.map((source) => [source.id, source])),
+    terminalElementIds: new Set(input.elements
+      .filter(({ id }) => recipesByResult.has(id) && !recipesByIngredient.has(id))
+      .map(({ id }) => id)),
     researchByElementId: new Map(input.histories.map((item) => [item.elementId, item])),
     challengesById: new Map(input.challenges.map((item) => [item.id, item])),
     reviewsByRecipeId: new Map(input.recipeReviews.map((item) => [item.recipeId, item])),
