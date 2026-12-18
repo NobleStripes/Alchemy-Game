@@ -1,68 +1,16 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react'
 import type { HistoricalResearchRecord } from '../../game/content/research'
-import type { RuntimeCatalog } from '../../game/content/runtimeCatalog'
+import { dateLabels, evidenceLabels, entrySources, searchHistories } from '../../game/engine/historicalSearch'
+import { selectDiscoveredElements, selectReadableHistories, selectUnreadHistories } from '../../game/state/selectors'
 import { useGameStore } from '../../game/state/useGameStore'
 import { SourceReference } from './SourceReference'
 import { ElementImageFigure } from '../../components/ElementIcon'
 
-const dateLabels = {
-  'dated-evidence': 'Dated evidence',
-  'earliest-known-evidence': 'Earliest known evidence, not an invention date',
-  'regional-development': 'Regional development',
-  'widespread-adoption': 'Widespread adoption',
-  undated: 'Undated',
-}
-const evidenceLabels = {
-  attested: 'Documented evidence',
-  hypothesis: 'Hypothesis',
-  disputed: 'Contested interpretation',
-}
 const placementLabels = {
   'earlier-precedents': 'Predates its gameplay age: earlier precedents',
   'regional-gameplay-placement': 'Regional gameplay placement',
   'fictional-prologue': 'Undated, symbolic gameplay prologue',
   'historical-model': 'Historical model: documented natural philosophy',
-}
-
-function entrySources(record: HistoricalResearchRecord, discoveredIds: readonly string[], catalog: RuntimeCatalog) {
-  const citedIds = new Set([
-    ...record.historicalOverview.sourceIds,
-    ...record.manufactureOrUse.sourceIds,
-    ...record.agePlacement.sourceIds,
-    ...record.historicalSignificance.sourceIds,
-    ...record.approximateDates.flatMap((entry) => entry.sourceIds),
-    ...record.archaeologicalEvidence.flatMap((entry) => entry.sourceIds),
-    ...record.independentDevelopments.flatMap((entry) => entry.sourceIds),
-    ...record.relatedDiscoveries
-      .filter((link) => discoveredIds.includes(link.elementId))
-      .flatMap((link) => link.sourceIds),
-  ])
-  return catalog.sources.filter((source) => citedIds.has(source.id))
-}
-
-function historicalSearchText(record: HistoricalResearchRecord, discoveredIds: readonly string[], catalog: RuntimeCatalog) {
-  return [
-    record.historicalOverview.text,
-    record.manufactureOrUse.text,
-    record.historicalSignificance.text,
-    record.agePlacement.text,
-    ...record.associatedRegions,
-    ...record.approximateDates.flatMap((entry) => [
-      entry.dateRange, dateLabels[entry.dateType], ...entry.regions, entry.note,
-    ]),
-    ...record.archaeologicalEvidence.flatMap((entry) => [
-      entry.text, evidenceLabels[entry.interpretation], entry.evidenceType,
-    ]),
-    ...record.independentDevelopments.flatMap((entry) => [...entry.regions, entry.text]),
-    ...record.historicalUncertainty,
-    ...record.gameplaySimplifications,
-    ...record.relatedDiscoveries
-      .filter((link) => discoveredIds.includes(link.elementId))
-      .flatMap((link) => [catalog.elementsById.get(link.elementId)!.name, link.explanation]),
-    ...entrySources(record, discoveredIds, catalog).flatMap((source) => [
-      source.title, source.institution, ...source.authors,
-    ]),
-  ].join(' ')
 }
 
 function ResearchEntry({
@@ -207,7 +155,7 @@ export interface HistoricalAtlasHandle {
 
 export function HistoricalAtlas({ ref }: { ref?: Ref<HistoricalAtlasHandle> }) {
   const catalog = useGameStore((state) => state.catalog)
-  const { elements, eras, researchByElementId } = catalog
+  const { eras, researchByElementId } = catalog
   const discoveredIds = useGameStore((state) => state.discoveredIds)
   const readHistoricalElementIds = useGameStore((state) => state.readHistoricalElementIds)
   const toggleHistoricalRead = useGameStore((state) => state.toggleHistoricalRead)
@@ -221,23 +169,12 @@ export function HistoricalAtlas({ ref }: { ref?: Ref<HistoricalAtlasHandle> }) {
       setSelectedId(elementId)
     },
   }), [])
-  const discovered = elements.filter((element) => discoveredIds.includes(element.id))
+  const discovered = useGameStore(selectDiscoveredElements)
   const selected = discovered.find((element) => element.id === selectedId)
   const record = selected ? researchByElementId.get(selected.id) : undefined
-  const readable = discovered.filter((element) => researchByElementId.has(element.id))
-  const readCount = readable.filter((element) => readHistoricalElementIds.includes(element.id)).length
-  const searchTerms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  const matches = discovered
-    .filter((element) => {
-      if (searchTerms.length === 0) return true
-      const research = researchByElementId.get(element.id)
-      const text = [
-        element.name,
-        research ? historicalSearchText(research, discoveredIds, catalog) : '',
-      ].join(' ').toLowerCase()
-      return searchTerms.every((term) => text.includes(term))
-    })
-    .sort((a, b) => a.name.localeCompare(b.name))
+  const readable = useGameStore(selectReadableHistories)
+  const readCount = readable.length - useGameStore(selectUnreadHistories).length
+  const matches = searchHistories(query, discovered, discoveredIds, catalog)
 
   useEffect(() => {
     if (selected) headingRef.current?.focus()

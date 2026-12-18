@@ -48,7 +48,20 @@ Release checks on 17 October 2026: `npm run typecheck`, `npm run lint`, `npm tes
 
 #### Recipe-graph performance review
 
-Run the existing Vitest benchmark runner with `npx --no-install vitest bench --run src\game\content\catalog.bench.ts`. [The benchmark](../src/game/content/catalog.bench.ts) compares actual 215/270 and 225/291 snapshots using the same production functions; it adds no package or timing assertions to unit tests. The repeat run on 17 October 2026 ran without concurrent tests/builds, with 100 ms warmup and 200 ms sampling per operation:
+Run [the benchmark](../src/game/content/catalog.bench.ts) with `npx --no-install vitest bench --run src\game\content\catalog.bench.ts`. The 18 December 2026 run used Windows, Node 24.15.0 and Vitest 4.1.11 without concurrent builds or tests. Times are mean milliseconds per operation, **direct scan / indexed** except for construction. Warmup was 100 ms, sampling at least 200 ms and 50 iterations. These are informational observations, not CI thresholds.
+
+| Operation | Core 235/311 | Synthetic 250/326 | Synthetic 500/576 | Synthetic 1,000/1,076 |
+| --- | ---: | ---: | ---: | ---: |
+| Build all catalog indexes | 0.3252 | 0.4363 | 0.5913 | 1.0885 |
+| Resolve one pair | 0.0009 / 0.0003 | 0.0011 / 0.0004 | 0.0017 / 0.0004 | 0.0041 / 0.0003 |
+| Look up outgoing recipes | 0.0022 / 0.0001 | 0.0029 / 0.0001 | 0.0046 / 0.0001 | 0.0110 / 0.0001 |
+| Discovered terminal IDs | 0.0385 / 0.0028 | 0.0347 / 0.0029 | 0.0659 / 0.0051 | 0.1315 / 0.0118 |
+| Temporarily exhausted IDs | 0.7138 / 0.0178 | 0.7629 / 0.0197 | 2.6684 / 0.0481 | 10.9256 / 0.1100 |
+| Atlas search for "water" | 2.5195 / 1.3549 | 2.5138 / 1.5832 | 6.1516 / 3.0836 | 17.1768 / 7.2657 |
+
+Synthetic inputs extend the core with a chain of mixed and self-pairs and cloned histories, not playable content. All elements and eras are open and every other recipe is performed. The runner checks equality before timing: reversed pairs, every ingredient, both status sets and sorted search matches. Search uses the same text rules with linear ID lookups or maps. The exhaustion reference scans all recipes per element; **it is not the previous implementation**, which built an outgoing map once per evaluation. The numbers compare algorithms, not before/after application latency. Very short lookups approach timer overhead.
+
+The earlier 17 October 2026 run compared actual 215/270 and 225/291 snapshots:
 
 | Operation | 215/270 mean (ms) | 225/291 mean (ms) |
 | --- | ---: | ---: |
@@ -58,7 +71,7 @@ Run the existing Vitest benchmark runner with `npx --no-install vitest bench --r
 | Recompute Hide Mastered status | 0.0723 | 0.0837 |
 | Select contextual hint | 0.1378 | 0.1185 |
 
-These short machine-local observations are not speedup claims, SLAs, mobile/browser rendering measurements or proof of 250-node performance. Warmup, JIT, GC and shared-machine load affect results; the initial concurrent run was noisier. Pair lookup uses a prebuilt map (construction is paid at module initialization), shelf status rebuilds outgoing uses, hints scan candidates, and build-time validation performs fixed-point reachability. The measured size does not justify speculative caching or engine changes. Re-measure after subsequent batches; keep the existing 500 kB build warning threshold and review research chunks as histories grow. Vitest reports its benchmark API as experimental; that warning does not affect production behavior.
+Warmup, JIT, GC and shared-machine load affect these observations. Shelf and Guide queries now reuse catalog indexes through [memoized selectors](../src/game/state/selectors.ts); no player progress is stored in the catalog. Re-measure after subsequent batches; keep the existing 500 kB build warning threshold and review research chunks as histories grow. Vitest reports its benchmark API as experimental; that warning does not affect production behavior.
 
 The [next gated milestone](catalog-plan.md#paired-element-and-research-milestones) is **235 discoveries / at least 167 histories**, paired with ten original-gap histories, before proceeding to 250/197. It approves no deferred candidate or unsupported claim.
 

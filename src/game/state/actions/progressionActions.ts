@@ -1,11 +1,12 @@
 import { soundEngine } from '../../audio/audioEngine'
 import { areGlobalHintsUnlocked, selectHintRecipe } from '../../engine/hintRules'
 import { snapshotProgress } from '../progressSnapshot'
+import { selectAvailableRecipes } from '../selectors'
 import type { GameActionContext, GameActions, PersistedState } from '../gameStateTypes'
 
 export function createProgressionActions(context: GameActionContext): Pick<GameActions, 'requestHint' | 'setActiveEra' | 'resetProgress'> {
   const { get, set, catalog, operation, persistence, writeProgress } = context
-  const { elements, elementsById, eras, recipes, starterElementIds } = catalog
+  const { elements, elementEraById, eras, starterElementIds } = catalog
   return {
     requestHint: () => {
       if (operation.pending) return
@@ -23,16 +24,12 @@ export function createProgressionActions(context: GameActionContext): Pick<GameA
         return
       }
 
-      const unlockedRecipes = recipes.filter((recipe) => {
-        const result = elementsById.get(recipe.result)
-        return result && state.unlockedEraIds.includes(result.era)
-      })
       const recipe = selectHintRecipe(
-        unlockedRecipes,
+        selectAvailableRecipes(state),
         state.discoveredIds,
         state.discoveredRecipeIds,
         state.revealedHintRecipeIds,
-        elements,
+        elementEraById,
         state.activeEraId,
       )
       if (!recipe) return

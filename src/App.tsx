@@ -29,6 +29,7 @@ import { Settings as SettingsDialog } from './features/settings/Settings'
 import { Worktable } from './features/worktable/Worktable'
 import type { ChallengeDefinition } from './game/content/challenges'
 import { useGameStore } from './game/state/useGameStore'
+import { selectDiscoveredElements, selectUnlockedEras } from './game/state/selectors'
 import './Simple.css'
 
 function App() {
@@ -81,8 +82,8 @@ function App() {
       returningFromChallenge.current = false
     }
   }, [activeChallenge])
-  const discoveredIds = useGameStore((state) => state.discoveredIds)
-  const unlockedEraIds = useGameStore((state) => state.unlockedEraIds)
+  const discoveredCount = useGameStore((state) => selectDiscoveredElements(state).length)
+  const unlockedEras = useGameStore(selectUnlockedEras)
   const activeEraId = useGameStore((state) => state.activeEraId)
   const setActiveEra = useGameStore((state) => state.setActiveEra)
   const placeElement = useGameStore((state) => state.placeElement)
@@ -95,7 +96,6 @@ function App() {
     useSensor(KeyboardSensor),
   )
   const era = eras.find((candidate) => candidate.id === activeEraId) ?? eras[0]
-  const discoveredCount = discoveredIds.filter((id) => elementsById.has(id)).length
   const progress = Math.round((discoveredCount / elements.length) * 100)
   const draggedElement = draggedElementId ? elementsById.get(draggedElementId) : undefined
 
@@ -182,7 +182,7 @@ function App() {
 
         <nav className="era-switcher" aria-label="Play ages" hidden={activeSection !== 'play'}>
           {eras.map((candidate) => {
-            const isUnlocked = unlockedEraIds.includes(candidate.id)
+            const isUnlocked = unlockedEras.includes(candidate)
             return (
               <button
                 key={candidate.id}

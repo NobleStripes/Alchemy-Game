@@ -1,5 +1,17 @@
 import type { ElementDefinition, RecipeDefinition } from '../domain/types.ts'
 
+export function indexOutgoingRecipes(recipes: readonly RecipeDefinition[]) {
+  const outgoing = new Map<string, RecipeDefinition[]>()
+  for (const recipe of recipes) {
+    for (const id of new Set(recipe.inputs)) {
+      const uses = outgoing.get(id)
+      if (uses) uses.push(recipe)
+      else outgoing.set(id, [recipe])
+    }
+  }
+  return outgoing
+}
+
 export function getExhaustedElements(
   recipes: readonly RecipeDefinition[],
   unlockedElements: Set<string>,
@@ -11,25 +23,28 @@ export function getExhaustedElements(
 }
 
 export function getTemporarilyExhaustedElements(
-  recipes: readonly RecipeDefinition[],
-  discoveredElements: Set<string>,
-  performedRecipes: Set<string>,
-  unlockedEras: Set<string>,
+  recipes: readonly RecipeDefinition[] | ReadonlyMap<string, readonly RecipeDefinition[]>,
+  discoveredElements: ReadonlySet<string>,
+  performedRecipes: ReadonlySet<string>,
+  unlockedEras: ReadonlySet<string>,
   elementEras: ReadonlyMap<string, string>,
 ): Set<string> {
-  const outgoing = new Map<string, RecipeDefinition[]>()
-  for (const recipe of recipes) {
-    if (!unlockedEras.has(elementEras.get(recipe.result) ?? '')) continue
-    for (const id of new Set(recipe.inputs)) {
-      if (!discoveredElements.has(id)) continue
-      const uses = outgoing.get(id) ?? []
-      uses.push(recipe)
-      outgoing.set(id, uses)
+  const outgoing = 'get' in recipes ? recipes : indexOutgoingRecipes(recipes)
+  const exhausted = new Set<string>()
+  for (const id of discoveredElements) {
+    let allAvailableUsesPerformed = false
+    for (const recipe of outgoing.get(id) ?? []) {
+      const era = elementEras.get(recipe.result)
+      if (!era || !unlockedEras.has(era)) continue
+      if (!performedRecipes.has(recipe.id)) {
+        allAvailableUsesPerformed = false
+        break
+      }
+      allAvailableUsesPerformed = true
     }
+    if (allAvailableUsesPerformed) exhausted.add(id)
   }
-  return new Set([...outgoing]
-    .filter(([, uses]) => uses.every((recipe) => performedRecipes.has(recipe.id)))
-    .map(([id]) => id))
+  return exhausted
 }
 
 export function getGraphMetrics(elements: ElementDefinition[], recipes: RecipeDefinition[]) {
