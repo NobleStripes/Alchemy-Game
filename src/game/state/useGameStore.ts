@@ -1,14 +1,15 @@
 import { create } from 'zustand'
 import { soundEngine } from '../audio/audioEngine'
 import { coreRuntimeCatalog } from '../content/runtimeCatalog'
-import { awardInsight } from '../engine/insightRules'
 import { createWorktableActions } from './actions/worktableActions'
 import { createPreferenceActions } from './actions/preferenceActions'
 import { createHistoricalActions } from './actions/historicalActions'
 import { createCombinationActions } from './actions/combinationActions'
 import { createProgressionActions } from './actions/progressionActions'
+import { createChallengeActions } from './actions/challengeActions'
 import type { GameActionContext, GameState, PersistedState } from './gameStateTypes'
 import { snapshotProgress } from './progressSnapshot'
+import { createProgressSynchronization } from './progressSynchronization'
 import { createProgressPersistence, SAVE_KEY } from './persistence'
 import { createLegacyArchivePersistence } from './legacyArchivePersistence'
 import { readDurableModuleSave } from './durableModulePersistence'
@@ -23,7 +24,6 @@ export function createGameStore() {
   const loaded = readDurableModuleSave()
   const savedArchive = loaded?.status === 'loaded' && !loaded.legacy ? loaded.archive : null
   const catalog = coreRuntimeCatalog
-  const { challengesById } = catalog
   const usesArchive = savedArchive !== null
   const persistence = usesArchive
     ? createLegacyArchivePersistence(catalog, loaded)
@@ -57,71 +57,11 @@ export function createGameStore() {
       ...createHistoricalActions(context),
       ...createCombinationActions(context),
       ...createProgressionActions(context),
-
-      recordChallengeCompletion: async (challengeId, attemptCount) => {
-        const failure = { saved: false, firstCompletion: false, insightEarned: 0 }
-        const challenge = challengesById.get(challengeId)
-        if (operation.pending || !challenge || !Number.isSafeInteger(attemptCount) || attemptCount < challenge.minimumAttempts) return failure
-        operation.pending = true
-        await persistence.flush()
-        operation.pending = false
-        const state = get()
-        operation.pending = true
-        const previous = state.challengeRecords.find((record) => record.challengeId === challengeId)
-        const record = {
-          challengeId, completed: true,
-          bestAttemptCount: Math.min(previous?.bestAttemptCount ?? attemptCount, attemptCount),
-        }
-        const challengeRecords = [...state.challengeRecords.filter((entry) => entry.challengeId !== challengeId), record]
-        const insightCredits = previous?.completed ? state.insightCredits : awardInsight({ credits: state.insightCredits, failureProgress: state.insightFailureProgress }).credits
-        try {
-          const saved = await persistence.write(snapshotProgress({ ...state, challengeRecords, insightCredits }), () => {
-            set({ challengeRecords, insightCredits, persistenceError: null })
-          })
-          return saved ? { saved, firstCompletion: !previous?.completed, insightEarned: insightCredits - state.insightCredits } : failure
-        } finally {
-          operation.pending = false
-        }
-      },
+      ...createChallengeActions(context),
     }
   })
+  const { synchronizeProgress, connectProgress } = createProgressSynchronization(store, persistence, operation)
   persistence.onError((persistenceError) => store.setState({ persistenceError }))
-
-  function synchronizeProgress() {
-    if (operation.pending) return
-    const current = store.getState()
-    const next = persistence.synchronize(snapshotProgress(current))
-    if (!next) return
-    soundEngine.setEnabled(next.soundEnabled)
-    store.setState({
-      ...snapshotProgress(next),
-      recentIngredientIds: current.recentIngredientIds.filter((id) => next.discoveredIds.includes(id)),
-      firstSlotId: current.firstSlotId && next.discoveredIds.includes(current.firstSlotId) ? current.firstSlotId : null,
-      secondSlotId: current.secondSlotId && next.discoveredIds.includes(current.secondSlotId) ? current.secondSlotId : null,
-      lastAttempt: null,
-      persistenceError: null,
-    })
-  }
-
-  function connectProgress() {
-    const onStorage = (event: StorageEvent) => {
-      if (event.key !== null && event.key !== SAVE_KEY) return
-      if (event.storageArea !== null) {
-        try { if (event.storageArea !== window.localStorage) return } catch { return }
-      }
-      synchronizeProgress()
-    }
-    const onVisible = () => { if (document.visibilityState === 'visible') synchronizeProgress() }
-    window.addEventListener('storage', onStorage)
-    window.addEventListener('focus', synchronizeProgress)
-    document.addEventListener('visibilitychange', onVisible)
-    synchronizeProgress()
-    return () => {
-      window.removeEventListener('storage', onStorage)
-      window.removeEventListener('focus', synchronizeProgress)
-      document.removeEventListener('visibilitychange', onVisible)
-    }
-  }
 
   async function manage<T>(run: () => T | Promise<T>): Promise<T> {
     if (operation.pending) throw new Error('A save operation is already pending. Wait or reload before continuing.')
