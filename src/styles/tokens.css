@@ -1,0 +1,29 @@
+:root {
+  --ink: #202a29;
+  --muted: #68706b;
+  --paper: #f2eedf;
+  --paper-strong: #fbf8ed;
+  --rule: #c9c1aa;
+  --brass: #b28a43;
+  --brass-dark: #80652f;
+  --gold: #d7b763;
+  --verdigris: #4d8d87;
+  --verdigris-dark: #2f6764;
+  --display: Georgia, 'Times New Roman', serif;
+  --ui: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+:root {
+  --canvas: #f4f1e8;
+  --surface: #fffdf7;
+  --ink: #263238;
+  --ink-soft: #667071;
+  --line: #d8d5ca;
+  --teal: #1d9a8a;
+  --teal-dark: #14766d;
+  --coral: #f26b5e;
+  --yellow: #f5c842;
+  --shadow: 0 4px 0 rgba(38, 50, 56, 0.12);
+  --display: 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+  --ui: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
