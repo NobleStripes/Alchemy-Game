@@ -17,7 +17,10 @@ import {
 import { triggerConfetti } from '../fx/confetti'
 import { appendExperiment } from './experimentHistory'
 import { recentIngredients } from './recentIngredients'
-import type { GameState, PersistedState } from './gameStateTypes'
+import { createWorktableActions } from './actions/worktableActions'
+import { createPreferenceActions } from './actions/preferenceActions'
+import { createHistoricalActions } from './actions/historicalActions'
+import type { GameActionContext, GameState, PersistedState } from './gameStateTypes'
 import { snapshotProgress } from './progressSnapshot'
 import { createProgressPersistence, SAVE_KEY } from './persistence'
 import { createLegacyArchivePersistence } from './legacyArchivePersistence'
@@ -33,8 +36,7 @@ export function createGameStore() {
   const loaded = readDurableModuleSave()
   const savedArchive = loaded?.status === 'loaded' && !loaded.legacy ? loaded.archive : null
   const catalog = coreRuntimeCatalog
-  const { elements, elementsById, eras, recipes, collections, starterElementIds, recipeIndex,
-    challengesById, researchByElementId } = catalog
+  const { elements, elementsById, eras, recipes, collections, starterElementIds, recipeIndex, challengesById } = catalog
   const coreElements = coreRuntimeCatalog.elements
   const usesArchive = savedArchive !== null
   const persistence = usesArchive
@@ -53,6 +55,7 @@ export function createGameStore() {
       synchronizeProgress()
       return read()
     }
+    const context: GameActionContext = { get, set, catalog, operation, persistence, writeProgress }
     return {
       ...savedProgress,
       catalog,
@@ -63,16 +66,9 @@ export function createGameStore() {
       secondSlotId: null,
       lastAttempt: null,
       persistenceError: persistence.error,
-
-      prepareCombination: (firstId, secondId) => {
-        const state = get()
-        if (![firstId, secondId].every((id) => elementsById.has(id) && state.discoveredIds.includes(id))) return false
-        set({
-          firstSlotId: firstId, secondSlotId: secondId, lastAttempt: null,
-          recentIngredientIds: recentIngredients(state, [firstId, secondId]),
-        })
-        return true
-      },
+      ...createWorktableActions(context),
+      ...createPreferenceActions(context),
+      ...createHistoricalActions(context),
 
       recordChallengeCompletion: async (challengeId, attemptCount) => {
         const failure = { saved: false, firstCompletion: false, insightEarned: 0 }
@@ -98,98 +94,6 @@ export function createGameStore() {
         } finally {
           operation.pending = false
         }
-      },
-
-      toggleHideFinalElements: () => {
-        if (operation.pending) return
-        const state = get()
-        const hideFinalElements = !state.hideFinalElements
-        const persistenceError = writeProgress({ ...state, hideFinalElements })
-        set({ hideFinalElements, persistenceError })
-      },
-
-      toggleShelf: (eraId) => {
-        if (operation.pending || !eras.some((era) => era.id === eraId)) return
-        const state = get()
-        const collapsedShelves = state.collapsedShelves.includes(eraId)
-          ? state.collapsedShelves.filter((id) => id !== eraId)
-          : [...state.collapsedShelves, eraId]
-        const persistenceError = writeProgress({ ...state, collapsedShelves })
-        set({ collapsedShelves, persistenceError })
-      },
-
-      toggleSound: () => {
-        if (operation.pending) return
-        const next = !get().soundEnabled
-        soundEngine.setEnabled(next)
-        const persistenceError = writeProgress({ ...get(), soundEnabled: next })
-        set({ soundEnabled: next, persistenceError })
-      },
-
-      toggleFavorite: (elementId: string) => {
-        if (operation.pending) return
-        const state = get()
-        if (!elementsById.has(elementId) || !state.discoveredIds.includes(elementId)) return
-        const { favoriteIds } = state
-        const next = favoriteIds.includes(elementId)
-          ? favoriteIds.filter((id) => id !== elementId)
-          : [...favoriteIds, elementId]
-        const persistenceError = writeProgress({ ...state, favoriteIds: next })
-        set({ favoriteIds: next, persistenceError })
-      },
-
-      toggleHistoricalRead: (elementId) => {
-        if (operation.pending) return
-        const state = get()
-        if (!state.discoveredIds.includes(elementId) || !researchByElementId.has(elementId)) return
-        const readHistoricalElementIds = state.readHistoricalElementIds.includes(elementId)
-          ? state.readHistoricalElementIds.filter((id) => id !== elementId)
-          : [...state.readHistoricalElementIds, elementId]
-        const persistenceError = writeProgress({ ...state, readHistoricalElementIds })
-        set({ readHistoricalElementIds, persistenceError })
-      },
-
-      selectElement: (elementId) => {
-        const state = get()
-        if (operation.pending || !elementsById.has(elementId) || !state.discoveredIds.includes(elementId)) return
-        soundEngine.playSelect()
-        const { firstSlotId, secondSlotId } = state
-        const recentIngredientIds = recentIngredients(state, [elementId])
-        if (!firstSlotId) {
-          set({ firstSlotId: elementId, lastAttempt: null, recentIngredientIds })
-        } else if (!secondSlotId) {
-          set({ secondSlotId: elementId, lastAttempt: null, recentIngredientIds })
-        } else {
-          set({ secondSlotId: elementId, lastAttempt: null, recentIngredientIds })
-        }
-      },
-
-      placeElement: (slot, elementId) => {
-        const state = get()
-        if (operation.pending || !elementsById.has(elementId) || !state.discoveredIds.includes(elementId)) return
-        soundEngine.playSelect()
-        set({
-          [slot === 'first' ? 'firstSlotId' : 'secondSlotId']: elementId,
-          lastAttempt: null,
-          recentIngredientIds: recentIngredients(state, [elementId]),
-        })
-      },
-
-      clearSlot: (slot) => {
-        soundEngine.playClear()
-        set({
-          [slot === 'first' ? 'firstSlotId' : 'secondSlotId']: null,
-          lastAttempt: null,
-        })
-      },
-
-      clearAllSlots: () => {
-        soundEngine.playClear()
-        set({
-          firstSlotId: null,
-          secondSlotId: null,
-          lastAttempt: null,
-        })
       },
 
       transmuteWith: (firstId: string, secondId: string) => {
