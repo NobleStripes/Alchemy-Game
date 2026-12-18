@@ -12,7 +12,7 @@ Historical entries now appear in the top-level **Atlas** section, reached from t
 
 ## Application views and state
 
-[`App.tsx`](../src/App.tsx) owns local `activeSection: 'play' | 'atlas' | 'challenges'` state, defaulting to Play, separately from the existing three-tab mobile `activePanel`. All three sections remain mounted; inactive sections are hidden rather than replaced. This preserves component-local filters, selections, unsaved worktable slots, the last result and unfinished challenge runs. `DndContext` wraps only the Play workspace, not the encyclopedia or challenges.
+[`App.tsx`](../src/App.tsx) keeps all three sections mounted and hides inactive sections. [Section navigation](../src/hooks/useSectionNavigation.ts) tracks the current section (Play by default), the mobile panel and the Guide's history return target. [Challenge navigation](../src/hooks/useChallengeNavigation.ts) tracks the active run and originating card. Switching sections preserves filters, selections, unsaved worktable slots, the last result and unfinished runs. The [Play workspace](../src/features/play/PlayWorkspace.tsx) owns the drag context and overlay; neither extends to the encyclopedia or challenges.
 
 All sections use the existing [`useGameStore`](../src/game/state/useGameStore.ts) Zustand store. There is no second campaign discovery or reading-progress store. Navigation does not change the active gameplay age, reconnect progress synchronization, or write a save; it does not persist the selected view. Explicit read/unread actions still save personal reading markers without changing progression or rewards. Isolated run state remains local to the mounted runner; the hub reads existing saved challenge records.
 

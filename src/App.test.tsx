@@ -144,6 +144,7 @@ describe('alchemy worktable', () => {
     await user.click(screen.getByRole('button', { name: 'Atlas' }))
     expect(screen.getByRole('searchbox', { name: 'Search discovered historical entries' })).toHaveValue('smelting')
     expect(screen.getByRole('article', { name: 'Metal' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 1, name: 'Atlas' })).toHaveFocus()
     await user.click(screen.getByRole('button', { name: 'Play' }))
     await user.click(screen.getByRole('button', { name: 'Show Combine panel' }))
     await user.click(screen.getByRole('button', { name: 'Combine' }))
