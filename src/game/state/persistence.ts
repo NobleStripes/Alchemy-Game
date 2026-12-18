@@ -6,6 +6,7 @@ import { isCollectionComplete } from '../engine/collectionRules'
 import { reconcileEraProgress } from '../engine/eraProgress'
 import { isEraChallengeComplete } from '../engine/insightRules'
 import { pairKey } from '../engine/resolveCombination'
+import { MAX_EXPERIMENT_HISTORY } from './experimentHistory'
 
 export const SAVE_KEY = 'unwritten-atlas-progress'
 const validRecipePairKeys = new Set(
@@ -61,7 +62,7 @@ const versionSixProgressSchema = versionFiveProgressSchema.omit({
 })
 
 export const MAX_SAVE_BYTES = 1048576
-export const MAX_EXPERIMENT_HISTORY = 50
+export { MAX_EXPERIMENT_HISTORY }
 
 export interface ExperimentEntry {
   id: number
