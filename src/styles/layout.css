@@ -21,7 +21,7 @@
   padding: 12px;
   display: grid;
   grid-template-columns: 292px minmax(420px, 1fr) 320px;
-  gap: 12px;
+  gap: var(--gap-md);
   overflow: hidden;
 }
 
@@ -31,9 +31,15 @@
   height: 100%;
   padding: 18px 16px;
   overflow-y: auto;
+}
+
+.codex,
+.journal,
+.atlas-page > .historical-atlas,
+.challenge-card {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: var(--border);
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
 }
 
@@ -42,7 +48,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--gap-md);
 }
 
 .section-heading h1,

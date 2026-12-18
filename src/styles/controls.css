@@ -5,14 +5,41 @@
   display: inline-grid;
   place-items: center;
   color: var(--ink-soft);
-  background: #fff;
-  border: 1px solid var(--line);
+  background: var(--white);
+  border: var(--border);
   border-radius: 7px;
   cursor: pointer;
 }
 
 .icon-button:hover { color: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
-.icon-button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-.prepare-button { flex: 0 0 44px; width: 44px; min-height: 44px; display: inline-grid; place-items: center; color: var(--teal-dark); border: 1px solid var(--line); border-radius: 5px; background: var(--surface); cursor: pointer; }
-.prepare-button:hover:not(:disabled) { border-color: var(--teal); background: #e7f6f2; }
-.prepare-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.icon-button:disabled { transform: none; }
+
+.prepare-button {
+  flex: 0 0 var(--control-size);
+  width: var(--control-size);
+  display: inline-grid;
+  place-items: center;
+  color: var(--teal-dark);
+}
+
+.prepare-button,
+.challenge-run button:not(.element-tile) {
+  min-height: var(--control-size);
+  border: var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.prepare-button:hover:enabled,
+.challenge-run button:hover:enabled:not(.element-tile) {
+  border-color: var(--teal);
+  background: var(--surface-hover);
+}
+
+.icon-button:disabled,
+.prepare-button:disabled,
+.challenge-run button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

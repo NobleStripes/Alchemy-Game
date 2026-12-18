@@ -72,6 +72,12 @@ Phase 9 also verifies the fifth-age selector, keyboard activation, per-age disco
 
 Production builds separate dependencies and static Atlas research into vendor, research-content and craft-research-content chunks using Vite's Rolldown configuration. The research appendix preserves complete articles while keeping individual chunks below the unchanged 500 kB warning threshold. These payloads remain independently cacheable and eagerly available, not fetched on demand or loaded as optional packs.
 
+## Styles and responsive checks
+
+[The stylesheet entry point](src/styles/index.css) loads tokens and base rules first, shared layout and controls before feature rules, and accessibility and responsive overrides last. Keep shared colors, borders, control sizes and stacking levels in [tokens.css](src/styles/tokens.css). The hover layer sits below the sticky header and fixed mobile navigation; Settings uses the browser's modal dialog layer.
+
+Run `npm run test:e2e -- --grep "layout and navigation"` to check the shelf, worktable, Atlas, challenges, Settings and focus indicators. Chromium covers 320x568, 360x800, 390x844, 430x932, 768x800, 768x1024, 1024x768, 1366x768, 1440x900 and 1920x1080. The [full v7 baseline](docs/baseline/fixtures/v7-full.json) exercises long names in expanded shelves. Horizontal scrolling is intentional inside the category and age strips, not on the page or inside the dialog.
+
 ## Content
 
 Game definitions live in [`src/game/content`](src/game/content). Every recipe is an unordered pair with one deterministic result. Eras define unlock requirements, granted elements, and optional challenge landmarks.

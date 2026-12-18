@@ -49,12 +49,12 @@
   .mobile-panel-nav {
     position: fixed;
     inset: auto 0 0;
-    z-index: 40;
+    z-index: var(--layer-mobile-nav);
     min-height: 66px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     background: rgba(255, 253, 247, 0.97);
-    border-top: 2px solid var(--ink);
+    border-top: var(--border-strong);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
   }
@@ -98,7 +98,7 @@
 
 @media (max-width: 760px) {
   .challenge-run { padding: 16px; }
-  .challenge-header { flex-wrap: wrap; gap: 12px; }
+  .challenge-header { flex-wrap: wrap; gap: var(--gap-md); }
   .challenge-header h1 { font-size: 24px; }
   .challenge-score { width: 100%; display: flex; justify-content: space-between; text-align: left; }
   .challenge-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }

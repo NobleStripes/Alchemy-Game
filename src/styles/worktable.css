@@ -11,7 +11,7 @@
   background-image: linear-gradient(rgba(29, 154, 138, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(29, 154, 138, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
   border: 1px solid #9bcfc5;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
 }
 
@@ -28,9 +28,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 8px;
+  background: var(--white);
+  border: var(--border-strong);
+  border-radius: var(--radius-card);
   box-shadow: 6px 6px 0 rgba(38, 50, 56, 0.14);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -42,7 +42,7 @@
   top: 0;
   left: 0;
   padding: 6px 11px;
-  color: #fff;
+  color: var(--white);
   background: var(--ink);
   border-radius: 5px 0 5px 0;
   font-size: 9px;
@@ -67,7 +67,7 @@
   color: var(--ink-soft);
   background: #f7f5ee;
   border: 2px dashed #a7aaa5;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   transition: transform 0.18s ease, border-color 0.18s ease;
 }
 
@@ -113,7 +113,7 @@
 }
 
 .combine-mark-wrap { display: grid; place-items: center; }
-.combine-mark { width: 42px; aspect-ratio: 1; display: grid; place-items: center; color: #fff; background: var(--coral); border: 2px solid var(--ink); border-radius: 50%; box-shadow: 2px 2px 0 var(--ink); font: 900 25px/1 var(--display); }
+.combine-mark { width: 42px; aspect-ratio: 1; display: grid; place-items: center; color: var(--white); background: var(--coral); border: var(--border-strong); border-radius: 50%; box-shadow: 2px 2px 0 var(--ink); font: 900 25px/1 var(--display); }
 .altar-actions { width: 100%; margin-top: 20px; gap: 9px; }
 
 .transmute-button {
@@ -121,12 +121,12 @@
   flex: 1;
   padding: 0 20px;
   display: inline-flex;
-  gap: 8px;
+  gap: var(--gap-sm);
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--white);
   background: var(--teal);
-  border: 2px solid var(--ink);
+  border: var(--border-strong);
   border-radius: 7px;
   box-shadow: 0 4px 0 var(--teal-dark);
   font: 900 15px/1 var(--display);
@@ -145,7 +145,7 @@
   align-items: center;
   color: var(--ink-soft);
   background: #f5f2ea;
-  border: 1px solid var(--line);
+  border: var(--border);
   border-radius: 7px;
   font-size: 11px;
   font-weight: 800;
@@ -180,5 +180,5 @@
 .attempt-copy strong { color: var(--ink); font: 900 15px/1.2 var(--display); }
 .attempt-copy p { margin: 3px 0 0; color: var(--ink-soft); font-size: 12px; }
 .attempt-result .era-unlocked, .attempt-result .insight-earned { margin-top: 5px; color: var(--teal-dark); font-weight: 900; }
-.circle-quiet { width: 100%; gap: 8px; justify-content: center; color: var(--ink-soft); }
+.circle-quiet { width: 100%; gap: var(--gap-sm); justify-content: center; color: var(--ink-soft); }
 .circle-quiet p { margin: 0; font-size: 11px; }

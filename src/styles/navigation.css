@@ -1,15 +1,15 @@
 .game-header {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: var(--layer-header);
   min-height: 72px;
   padding: 9px 22px;
   display: grid;
   grid-template-columns: auto auto minmax(240px, 1fr) auto auto;
-  gap: 12px;
+  gap: var(--gap-md);
   align-items: center;
   background: rgba(255, 253, 247, 0.96);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: var(--border-strong);
   box-shadow: 0 3px 0 rgba(38, 50, 56, 0.08);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -29,7 +29,7 @@
 
 .section-nav { display: flex; gap: 5px; grid-column: 2; grid-row: 1; }
 .section-nav button {
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 8px 12px;
   display: inline-flex;
   align-items: center;
@@ -37,24 +37,23 @@
   gap: 6px;
   color: var(--ink-soft);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: var(--border);
   border-radius: 6px;
   font: 800 13px/1.2 var(--ui);
   cursor: pointer;
 }
 .section-nav button:hover { color: var(--ink); border-color: var(--teal); }
-.section-nav button[data-active='true'] { color: #fff; background: var(--teal); border-color: var(--teal-dark); box-shadow: 0 3px 0 var(--teal-dark); }
-.section-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.section-nav button[data-active='true'] { color: var(--white); background: var(--teal); border-color: var(--teal-dark); box-shadow: 0 3px 0 var(--teal-dark); }
 
 .brand-mark {
   width: 44px;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--white);
   background: var(--coral);
-  border: 2px solid var(--ink);
-  border-radius: 8px;
+  border: var(--border-strong);
+  border-radius: var(--radius-card);
   box-shadow: 3px 3px 0 var(--yellow);
   transform: rotate(-3deg);
 }
@@ -122,7 +121,7 @@
 }
 
 .era-switcher button[data-active='true'] {
-  color: #fff;
+  color: var(--white);
   background: var(--teal);
   border-color: var(--teal-dark);
   box-shadow: 0 3px 0 var(--teal-dark);
