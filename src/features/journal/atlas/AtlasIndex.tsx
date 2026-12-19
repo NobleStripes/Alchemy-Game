@@ -23,6 +23,7 @@ export function AtlasIndex({ matches, query, setQuery, selectedId, onSelect }: {
       </label>
       <p id="history-search-help" className="detail-desc">
         Search names, historical topics, regions, dates, or cited sources. Every search word must match.
+        Capitalization and accents do not matter.
         Only discovered entries and their visible research are searched.
       </p>
       <p className="detail-desc" role="status" aria-live="polite" aria-atomic="true">

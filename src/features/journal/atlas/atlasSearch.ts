@@ -50,6 +50,16 @@ function historicalSearchText(record: HistoricalResearchRecord, discovered: Read
   ].join(' ')
 }
 
+function normalizeSearchText(text: string) {
+  return text.normalize('NFD')
+    .toLowerCase()
+    .replace(/\p{M}+/gu, '')
+    .replace(/\u03c2/g, '\u03c3')
+    .replace(/['\u2018\u2019\u02bb\u02bc\u02bf\u02be`]/gu, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+}
+
 export function createAtlasIndex(catalog: RuntimeCatalog, discovered: ReadonlySet<string>) {
   return catalog.elements
     .filter((element) => discovered.has(element.id))
@@ -57,11 +67,13 @@ export function createAtlasIndex(catalog: RuntimeCatalog, discovered: ReadonlySe
     .map((element) => {
       const record = catalog.researchByElementId.get(element.id)
       const notes = record ? historicalSearchText(record, discovered, catalog) : ''
-      return { element, text: (element.name + ' ' + notes).toLowerCase() }
+      return { element, text: normalizeSearchText(`${element.name} ${notes}`) }
     })
 }
 
 export function searchHistories(query: string, index: ReturnType<typeof createAtlasIndex>) {
-  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const normalized = normalizeSearchText(query)
+  if (!normalized && query.trim()) return []
+  const terms = normalized.split(' ')
   return index.filter(({ text }) => terms.every((term) => text.includes(term))).map(({ element }) => element)
 }

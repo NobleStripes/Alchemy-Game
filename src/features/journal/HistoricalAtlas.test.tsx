@@ -394,6 +394,19 @@ describe('Historical Encyclopedia', () => {
     expect(useGameStore.getState().readHistoricalElementIds).toEqual([])
   })
 
+  it('reuses indexed citations when changing a query or marking an article as read', async () => {
+    const lookup = vi.spyOn(useGameStore.getState().catalog.sourcesById, 'get')
+    render(<HistoricalAtlas />)
+    expect(lookup).toHaveBeenCalled()
+    lookup.mockClear()
+    const user = userEvent.setup()
+    await user.type(screen.getByRole('searchbox'), 'EMPÉDOCLES   ACRAGAS')
+    await selectEntry(user, 'Fire')
+    await user.click(screen.getByRole('button', { name: 'Mark Fire as read' }))
+    expect(screen.getByRole('button', { name: 'Open historical entry for Fire (read)' })).toBeVisible()
+    expect(lookup).not.toHaveBeenCalled()
+  })
+
   it('marks reading only on explicit request, for free, without changing rewards or worktable progress', async () => {
     useGameStore.getState().transmuteWith('stone', 'ember')
     useGameStore.setState({ insightCredits: 0 })

@@ -32,6 +32,8 @@ Research records and verified references remain content data, not navigation sta
 
 [`HistoricalAtlas.tsx`](../src/features/journal/HistoricalAtlas.tsx) retains the public handle, query, selection and focus management. The [Atlas components](../src/features/journal/atlas/) share the existing source presentation with the Guide. The search index includes discovered entries and only visible relationships and citations. Catalog or discovery changes rebuild it; reading markers and query edits do not. Bibliography numbering follows catalog source order.
 
+[Atlas search](../src/features/journal/atlas/atlasSearch.ts) ignores capitalization, diacritics and apostrophes. Hyphens, other punctuation and repeated whitespace separate words. All words must occur in the same visible entry, in any order. Greek final sigma matches ordinary sigma; search does not translate between scripts. Articles retain their original spelling.
+
 ## Research coverage
 
 The shipped catalog is base-only; DLC research is deferred.
