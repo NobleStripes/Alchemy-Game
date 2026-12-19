@@ -1,6 +1,7 @@
 import { soundEngine } from '../../audio/audioEngine'
 import { getNewlyCompletedCollectionIds } from '../../engine/collectionRules'
 import { reconcileEraProgress } from '../../engine/eraProgress'
+import { getNewUseIds } from '../../engine/newUses'
 import {
   awardInsight,
   isEraChallengeComplete,
@@ -15,6 +16,7 @@ import { triggerConfetti } from '../../fx/confetti'
 import { appendExperiment } from '../experimentHistory'
 import { snapshotProgress } from '../progressSnapshot'
 import { recentIngredients } from '../recentIngredients'
+import { formulaSlots } from './worktableActions'
 import type { GameActionContext, GameActions, PersistedState } from '../gameStateTypes'
 
 export function createCombinationActions(context: GameActionContext): Pick<GameActions, 'transmuteWith' | 'transmute'> {
@@ -23,9 +25,10 @@ export function createCombinationActions(context: GameActionContext): Pick<GameA
   return {
     transmuteWith: (firstId: string, secondId: string) => {
       if (operation.pending || !elementsById.has(firstId) || !elementsById.has(secondId)) return
+      const state = get()
       set({
-        firstSlotId: firstId, secondSlotId: secondId,
-        recentIngredientIds: recentIngredients(get(), [firstId, secondId]),
+        ...formulaSlots(state, firstId, secondId),
+        recentIngredientIds: recentIngredients(state, [firstId, secondId]),
       })
       get().transmute()
     },
@@ -48,6 +51,7 @@ export function createCombinationActions(context: GameActionContext): Pick<GameA
       }
 
       const recipe = resolveCombination(firstSlotId, secondSlotId, recipeIndex)
+      const key = pairKey(firstSlotId, secondSlotId)
       const result = recipe ? elementsById.get(recipe.result) : null
       if (result && !state.unlockedEraIds.includes(result.era)) {
         soundEngine.playFailure()
@@ -64,7 +68,9 @@ export function createCombinationActions(context: GameActionContext): Pick<GameA
           experimentHistory,
           persistenceError,
           revealedHintRecipeIds: nextOpenLeads,
-          secondSlotId: null,
+          lockedAttemptKeys: state.lockedAttemptKeys.includes(key)
+            ? state.lockedAttemptKeys : [...state.lockedAttemptKeys, key],
+          secondSlotId: state.secondSlotLocked ? secondSlotId : null,
           lastAttempt: {
             kind: 'failure',
             title: 'A later page',
@@ -76,10 +82,9 @@ export function createCombinationActions(context: GameActionContext): Pick<GameA
 
       if (!recipe || !result) {
         soundEngine.playFailure()
-        const failedKey = pairKey(firstSlotId, secondSlotId)
-        const isUniqueFailure = !state.failedPairKeys.includes(failedKey)
+        const isUniqueFailure = !state.failedPairKeys.includes(key)
         const nextFailedPairs = isUniqueFailure
-          ? [...state.failedPairKeys, failedKey]
+          ? [...state.failedPairKeys, key]
           : state.failedPairKeys
         const insight = recordUniqueFailure(
           {
@@ -102,7 +107,7 @@ export function createCombinationActions(context: GameActionContext): Pick<GameA
           failedPairKeys: nextFailedPairs,
           insightCredits: insight.credits,
           insightFailureProgress: insight.failureProgress,
-          secondSlotId: null,
+          secondSlotId: state.secondSlotLocked ? secondSlotId : null,
           lastAttempt: {
             kind: 'failure',
             title: 'No resonance',
@@ -122,19 +127,24 @@ export function createCombinationActions(context: GameActionContext): Pick<GameA
       const nextRecipeIds = state.discoveredRecipeIds.includes(recipe.id)
         ? state.discoveredRecipeIds
         : [...state.discoveredRecipeIds, recipe.id]
-      const successfulPairKey = pairKey(firstSlotId, secondSlotId)
-      const nextFailedPairKeys = state.failedPairKeys.filter(
-        (key) => key !== successfulPairKey,
-      )
+      const nextFailedPairKeys = state.failedPairKeys.filter((failed) => failed !== key)
       const nextEraProgress = reconcileEraProgress(
         nextDiscoveries,
         state.unlockedEraIds,
         elements,
         eras,
       )
-      const unlockedEraId = nextEraProgress.unlockedEraIds.find(
+      const unlocked = nextEraProgress.unlockedEraIds.filter(
         (eraId) => !state.unlockedEraIds.includes(eraId),
       )
+      const unlockedEraId = unlocked[0]
+      const newUseCounts = { ...state.newUseCounts }
+      const newUses = new Set(state.newUseIds)
+      for (const eraId of unlocked) {
+        const ids = getNewUseIds(catalog, state.discoveredIds, nextRecipeIds, [eraId])
+        newUseCounts[eraId] = ids.length
+        for (const id of ids) newUses.add(id)
+      }
       const nextActiveEraId = unlockedEraId ?? state.activeEraId
       const unlockedEra = unlockedEraId
         ? eras.find((era) => era.id === unlockedEraId)
@@ -206,9 +216,11 @@ export function createCombinationActions(context: GameActionContext): Pick<GameA
 
       set({
         ...progress,
+        newUseCounts,
+        newUseIds: [...newUses],
         persistenceError,
-        firstSlotId: null,
-        secondSlotId: null,
+        firstSlotId: state.firstSlotLocked ? firstSlotId : null,
+        secondSlotId: state.secondSlotLocked ? secondSlotId : null,
         lastAttempt: {
           kind: isNew ? 'discovery' : 'known',
           title: isNew ? `Discovered ${result.name}` : result.name,
@@ -217,6 +229,7 @@ export function createCombinationActions(context: GameActionContext): Pick<GameA
           unlockedEra: unlockedEra
             ? {
                 name: unlockedEra.name,
+                newUseCount: newUseCounts[unlockedEra.id],
                 grantNames: unlockedEra.grants
                   .map((elementId) => elementsById.get(elementId)?.name)
                   .filter((name) => name !== undefined),

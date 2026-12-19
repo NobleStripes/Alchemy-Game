@@ -94,6 +94,12 @@
 .empty-hint { color: #9a9f9c; font-size: 9px; }
 .clear-slot { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; color: var(--ink-soft); background: rgba(255, 255, 255, 0.74); border-color: rgba(38, 50, 56, 0.18); }
 .clear-slot:hover { color: #aa3028; border-color: var(--coral); }
+.table-slot[data-filled='true'] { padding-top: 44px; }
+.table-slot[data-locked='true'] { box-shadow: inset 0 0 0 3px var(--teal); }
+.lock-slot { position: absolute; top: 4px; left: 4px; width: 38px; height: 38px; }
+.lock-slot[aria-pressed='true'] { background: var(--yellow); color: var(--ink); }
+.pair-status { display: grid; min-height: 3.8em; align-content: center; text-align: center; font-size: 13px; }
+.pair-preference { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 13px; }
 
 .repeat-element {
   min-height: 28px;

@@ -1,5 +1,7 @@
 import { useDroppable } from '@dnd-kit/core'
-import { CopyPlus, FlaskConical, Sparkles, Trash2, X } from 'lucide-react'
+import { useState } from 'react'
+import { CopyPlus, FlaskConical, Lock, LockOpen, Sparkles, Trash2, X } from 'lucide-react'
+import { selectPairFeedback } from '../../game/state/experimentHistory'
 import { useGameStore } from '../../game/state/useGameStore'
 import { ElementIcon } from '../../components/ElementIcon'
 
@@ -14,13 +16,17 @@ function TableSlot({ name, elementId, canRepeat }: TableSlotProps) {
   const element = elementId ? elementsById.get(elementId) : null
   const clearSlot = useGameStore((state) => state.clearSlot)
   const placeElement = useGameStore((state) => state.placeElement)
-  const { isOver, setNodeRef } = useDroppable({ id: `slot-${name}` })
+  const locked = useGameStore((state) => state[`${name}SlotLocked`])
+  const toggleSlotLock = useGameStore((state) => state.toggleSlotLock)
+  const { isOver, setNodeRef } = useDroppable({ id: `slot-${name}`, disabled: locked })
+  const LockIcon = locked ? Lock : LockOpen
 
   return (
     <div
       ref={setNodeRef}
       className="table-slot"
       data-filled={Boolean(element)}
+      data-locked={locked}
       data-over={isOver}
     >
       {element ? (
@@ -34,6 +40,16 @@ function TableSlot({ name, elementId, canRepeat }: TableSlotProps) {
           </span>
           <strong className="slot-name">{element.name}</strong>
           <span className="slot-cat">{element.category}</span>
+          <button
+            type="button"
+            className="icon-button lock-slot"
+            aria-pressed={locked}
+            aria-label={`Lock ${element.name} in ${name} slot`}
+            title={locked ? 'Unlock ingredient' : 'Keep ingredient after mixing'}
+            onClick={() => toggleSlotLock(name)}
+          >
+            <LockIcon size={17} aria-hidden="true" />
+          </button>
           <button
             type="button"
             className="icon-button clear-slot"
@@ -77,6 +93,9 @@ export function Worktable() {
   const lastAttempt = useGameStore((state) => state.lastAttempt)
   const transmute = useGameStore((state) => state.transmute)
   const clearAllSlots = useGameStore((state) => state.clearAllSlots)
+  const bothLocked = useGameStore((state) => state.firstSlotLocked && state.secondSlotLocked)
+  const feedback = useGameStore(selectPairFeedback)
+  const [showFeedback, setShowFeedback] = useState(true)
   const result = lastAttempt?.resultId
     ? elementsById.get(lastAttempt.resultId)
     : null
@@ -114,6 +133,10 @@ export function Worktable() {
           />
         </div>
 
+        <div className="pair-status" role="status">
+          {bothLocked && <span>Both locked. Unlock a slot to replace it.</span>}
+          {showFeedback && feedback && <strong>{feedback}</strong>}
+        </div>
         <div className="altar-actions">
           <button
             type="button"
@@ -141,6 +164,10 @@ export function Worktable() {
         </div>
       </div>
 
+      <label className="pair-preference">
+        <input type="checkbox" checked={showFeedback} onChange={(event) => setShowFeedback(event.target.checked)} />
+        Show previous attempts
+      </label>
       <div
         className="attempt-result"
         data-kind={lastAttempt?.kind ?? 'idle'}
@@ -163,6 +190,7 @@ export function Worktable() {
               {lastAttempt.unlockedEra && (
                 <p className="era-unlocked">
                   ✨ {lastAttempt.unlockedEra.name} unlocked!
+                  {` ${lastAttempt.unlockedEra.newUseCount} previously discovered ingredients have new uses.`}
                   {lastAttempt.unlockedEra.grantNames.length > 0 &&
                     ` ${lastAttempt.unlockedEra.grantNames.join(', ')} added to the Atlas.`}
                 </p>

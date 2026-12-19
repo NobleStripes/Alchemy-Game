@@ -1,5 +1,5 @@
 import { BookOpen, FlaskConical, Lightbulb } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { CollectionDefinition } from '../../game/domain/types'
 import { isCollectionComplete } from '../../game/engine/collectionRules'
 import { areGlobalHintsUnlocked } from '../../game/engine/hintRules'
@@ -15,6 +15,9 @@ import {
 import { pairKey } from '../../game/engine/resolveCombination'
 import { useGameStore } from '../../game/state/useGameStore'
 import { RecipeHistory } from './RecipeHistory'
+import { AgeSummaries } from './AgeSummaries'
+import { RecentExperiments } from './RecentExperiments'
+import { DiscoveryTrail } from './DiscoveryTrail'
 import { ElementIcon } from '../../components/ElementIcon'
 
 interface JournalProps {
@@ -51,11 +54,23 @@ export function Journal({
   const unlockedEraIds = useGameStore((state) => state.unlockedEraIds)
   const requestHint = useGameStore((state) => state.requestHint)
   const prepareCombination = useGameStore((state) => state.prepareCombination)
-  const experimentHistory = useGameStore((state) => state.experimentHistory)
   const rewardedCollectionIds = useGameStore((state) => state.rewardedCollectionIds)
   const era = eras.find((candidate) => candidate.id === eraId)
-  const [selectedElementId, setSelectedElementId] = useState<string | null>(null)
+  const [selection, setSelection] = useState<{ id: string, page: string } | null>(null)
+  const selectedElementId = selection?.page === eraId ? selection.id : null
+  const research = useRef<HTMLDetailsElement>(null)
+  const newUseIds = useGameStore((state) => state.newUseIds)
+  const dismissNewUses = useGameStore((state) => state.dismissNewUses)
   const [formulaSearch, setFormulaSearch] = useState('')
+
+  function inspect(id: string) {
+    setSelection({ id, page: eraId })
+    if (newUseIds.includes(id)) dismissNewUses(id)
+    if (research.current) {
+      research.current.open = true
+      research.current.querySelector('summary')?.focus()
+    }
+  }
 
   function prepareButton(inputs: [string, string], requiredEraId?: string) {
     const firstInput = elementsById.get(inputs[0])
@@ -85,7 +100,7 @@ export function Journal({
     ? elementsById.get(selectedElementId)
     : null
   const selectedElement =
-    selectedCandidate?.era === eraId && discoveredIds.includes(selectedCandidate.id)
+    selectedCandidate && discoveredIds.includes(selectedCandidate.id)
       ? selectedCandidate : null
   const terminalIds = useGameStore(selectTerminalElements)
   const exhaustedIds = useGameStore(selectTemporarilyExhaustedElements)
@@ -314,6 +329,17 @@ export function Journal({
         )}
       </section>
 
+      <AgeSummaries />
+      {newUseIds.length > 0 && (
+        <details className="guide-section">
+          <summary>New Uses ({newUseIds.length})</summary>
+          {newUseIds.map((id) => (
+            <button key={id} type="button" className="journal-element-btn" onClick={() => inspect(id)}>
+              Inspect {elementsById.get(id)?.name} for new uses
+            </button>
+          ))}
+        </details>
+      )}
       {optionalLandmarks.length > 0 && (
         <details className="guide-section" open>
           <summary>Optional landmark track</summary>
@@ -361,7 +387,7 @@ export function Journal({
               className="journal-element-btn"
               data-selected={selectedElementId === element.id}
               aria-pressed={selectedElementId === element.id}
-              onClick={() => setSelectedElementId(element.id)}
+              onClick={() => inspect(element.id)}
               aria-label={`Inspect ${element.name}`}
             >
               <span className="journal-el-icon" aria-hidden="true">
@@ -406,40 +432,13 @@ export function Journal({
         )}
       </details>
 
-      <details className="guide-section experiment-section">
-        <summary>Recent Experiments</summary>
-        {experimentHistory.length === 0 ? (
-          <p className="journal-empty">No experiments recorded yet.</p>
-        ) : (
-          <ol className="experiment-list">
-            {[...experimentHistory].reverse().map((experiment) => {
-              const firstInput = elementsById.get(experiment.inputs[0])
-              const secondInput = elementsById.get(experiment.inputs[1])
-              if (!firstInput || !secondInput) return null
-              const requiredEra = experiment.outcome === 'locked'
-                ? eras.find((era) => era.id === experiment.lockedEraId)
-                : undefined
-              const result = experiment.outcome === 'discovery' || experiment.outcome === 'known'
-                ? elementsById.get(experiment.resultId ?? '')
-                : undefined
-              return (
-                <li key={experiment.id} className="experiment-row" data-outcome={experiment.outcome}>
-                  <span className="experiment-pair"><span>{firstInput.name}</span> + <span>{secondInput.name}</span></span>
-                  <span className="experiment-outcome">
-                    {experiment.outcome === 'discovery' ? `Discovery: ${result?.name ?? 'element'}`
-                      : experiment.outcome === 'known' ? `Known: ${result?.name ?? 'element'}`
-                        : experiment.outcome === 'no-reaction' ? 'No reaction'
-                          : `Requires ${requiredEra?.name ?? 'a later age'}`}
-                  </span>
-                  {prepareButton(experiment.inputs, experiment.outcome === 'locked' ? experiment.lockedEraId : undefined)}
-                </li>
-              )
-            })}
-          </ol>
-        )}
-      </details>
+      <RecentExperiments
+        prepareButton={prepareButton}
+        onViewHistory={onViewHistory}
+        onInspect={inspect}
+      />
 
-      <details className="guide-section research-section" open={Boolean(selectedElement)}>
+      <details ref={research} className="guide-section research-section" open={Boolean(selectedElement)}>
         <summary>Element research</summary>
         <section className="element-detail" aria-live="polite">
           {selectedElement ? (
@@ -471,6 +470,11 @@ export function Journal({
               </button>
             )}
 
+            <DiscoveryTrail
+              elementId={selectedElement.id}
+              onCombinationPrepared={onCombinationPrepared}
+              onViewHistory={onViewHistory}
+            />
             <h4>Recorded formulas</h4>
             {knownRecipes.length > 0 ? (
               <ul className="formula-list">

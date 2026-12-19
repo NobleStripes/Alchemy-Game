@@ -88,6 +88,11 @@ export function createProgressionActions(context: GameActionContext): Pick<GameA
         recentIngredientIds: [],
         firstSlotId: null,
         secondSlotId: null,
+        firstSlotLocked: false,
+        secondSlotLocked: false,
+        lockedAttemptKeys: [],
+        newUseIds: [],
+        newUseCounts: {},
         lastAttempt: null,
       })
     },

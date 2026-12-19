@@ -27,6 +27,24 @@ afterEach(() => {
 })
 
 describe('Guide preparation', () => {
+  it('revisits progress without spending Insight or disclosing missing results', async () => {
+    useGameStore.setState({
+      unlockedEraIds: ['first-light', 'stone-age'], newUseCounts: { 'stone-age': 3 },
+      discoveredIds: ['ember', 'tide', 'steam'], discoveredRecipeIds: ['first-vapor'],
+      readHistoricalElementIds: ['ember'],
+    })
+    render(<Journal {...props} />)
+    const before = useGameStore.getState()
+    const summary = screen.getByText('Origins progress summary')
+    expect(summary.parentElement).not.toHaveAttribute('open')
+    await userEvent.setup().click(summary)
+    expect(summary.parentElement).toHaveTextContent('Discoveries: 3/')
+    expect(summary.parentElement).toHaveTextContent('Formulas performed: 1')
+    expect(summary.parentElement).toHaveTextContent('Ingredients gaining new uses in Stone Age: 3')
+    expect(summary.parentElement).not.toHaveTextContent('Metal')
+    expect(useGameStore.getState()).toBe(before)
+  })
+
   it('separates optional landmark status, supporting discoveries and rewards from core page completion', () => {
     const age = eras[4]
     useGameStore.setState({
@@ -383,7 +401,7 @@ describe('Guide preparation', () => {
   })
 
   it('renders newest-first outcomes in a collapsed disclosure and gates locked history', async () => {
-    useGameStore.setState({ experimentHistory: [
+    useGameStore.setState({ discoveredIds: ['ember', 'tide', 'gale', 'stone', 'steam', 'heat'], experimentHistory: [
       { id: 1, inputs: ['ember', 'tide'], outcome: 'discovery', resultId: 'steam', recipeId: 'first-vapor' },
       { id: 2, inputs: ['ember', 'ember'], outcome: 'known', resultId: 'heat' },
       { id: 3, inputs: ['tide', 'gale'], outcome: 'no-reaction' },
@@ -401,8 +419,8 @@ describe('Guide preparation', () => {
     expect(experiments[1]).toHaveTextContent('No reaction')
     expect(experiments[2]).toHaveTextContent('Known: Heat')
     expect(experiments[3]).toHaveTextContent('Discovery: Steam')
-    expect(within(experiments[0] as HTMLElement).getByRole('button')).toBeDisabled()
-    await user.click(within(experiments[1] as HTMLElement).getByRole('button'))
+    expect(within(experiments[0] as HTMLElement).getByRole('button', { name: /^Prepare/ })).toBeDisabled()
+    await user.click(within(experiments[1] as HTMLElement).getByRole('button', { name: /^Prepare/ }))
     expect(useGameStore.getState()).toMatchObject({ firstSlotId: 'tide', secondSlotId: 'gale' })
   })
 

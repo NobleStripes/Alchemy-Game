@@ -11,6 +11,7 @@ interface AttemptResult {
   resultId?: string
   unlockedEra?: {
     name: string
+    newUseCount: number
     grantNames: string[]
   }
   insightEarned?: number
@@ -23,11 +24,18 @@ export interface GameState extends PersistedState, GameActions {
   recentIngredientIds: string[]
   firstSlotId: string | null
   secondSlotId: string | null
+  firstSlotLocked: boolean
+  secondSlotLocked: boolean
+  lockedAttemptKeys: string[]
+  newUseIds: string[]
+  newUseCounts: Record<string, number>
   lastAttempt: AttemptResult | null
   persistenceError: string | null
 }
 
 export interface GameActions {
+  toggleSlotLock: (slot: SlotName) => void
+  dismissNewUses: (id?: string) => void
   prepareCombination: (firstId: string, secondId: string) => boolean
   recordChallengeCompletion: (challengeId: string, attemptCount: number) => Promise<ChallengeSaveReceipt>
   toggleSound: () => void

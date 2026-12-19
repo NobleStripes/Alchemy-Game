@@ -1,0 +1,59 @@
+.discovery-trail {
+  margin-top: 12px;
+  border-block: var(--border);
+  color: var(--ink);
+  font: 12px/1.5 var(--ui);
+  overflow-wrap: anywhere;
+}
+
+.discovery-trail summary {
+  padding-block: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.discovery-trail p {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+}
+
+.trail-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-block: 6px;
+}
+
+.discovery-trail button {
+  min-height: var(--control-size);
+  max-width: 100%;
+  padding: 5px 8px;
+  background: var(--surface);
+  color: var(--teal-dark);
+  font-weight: 700;
+  border: var(--border);
+  border-radius: 5px;
+}
+
+.discovery-trail button:hover {
+  background: var(--surface-hover);
+  border-color: var(--teal);
+}
+
+.trail-route {
+  margin-block: 8px;
+  border-inline-start: 2px solid var(--teal);
+  padding: 6px 0 2px min(8px, 3%);
+  background: var(--surface-inset);
+}
+
+.trail-route > strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.trail-route .trail-node {
+  margin-top: 6px;
+  border-top: var(--border);
+}

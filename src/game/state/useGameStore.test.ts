@@ -6,6 +6,7 @@ import { soundEngine } from '../audio/audioEngine'
 import { collections, elements, elementsById, eras, recipes, starterElementIds } from '../content'
 import { learningChallenges } from '../content/challenges'
 import { pairKey } from '../engine/resolveCombination'
+import { selectPairFeedback } from './experimentHistory'
 import { triggerConfetti } from '../fx/confetti'
 import { exportProgress, loadProgress, MAX_EXPERIMENT_HISTORY, parseProgress, type SavedProgress } from './persistence'
 import { createGameStore, snapshotProgress, useGameStore } from './useGameStore'
@@ -586,6 +587,63 @@ describe('campaign state', () => {
     expect(state()).toMatchObject({ firstSlotId: 'tide', secondSlotId: null })
   })
 
+  it.each([[false, false], [true, false], [false, true], [true, true]])(
+    'keeps only locked slots on success (first %s, second %s)', (first, second) => {
+      state().prepareCombination('ember', 'tide')
+      if (first) state().toggleSlotLock('first')
+      if (second) state().toggleSlotLock('second')
+      expect(selectPairFeedback(state())).toBeNull()
+      state().transmute()
+      expect(state()).toMatchObject({ firstSlotId: first ? 'ember' : null, secondSlotId: second ? 'tide' : null })
+      state().prepareCombination('tide', 'ember')
+      expect(selectPairFeedback(state())).toBe('Known formula')
+      expect(state()).toMatchObject({ firstSlotLocked: first, secondSlotLocked: second })
+      expect(loadProgress()).not.toHaveProperty('firstSlotLocked')
+    },
+  )
+
+  it('protects locked drops and selections, handles failures, replacements and self-mixes', () => {
+    state().toggleSlotLock('first')
+    expect(state().firstSlotLocked).toBe(false)
+    state().prepareCombination('gale', 'tide')
+    state().toggleSlotLock('second')
+    state().placeElement('second', 'stone')
+    state().transmute()
+    expect(state()).toMatchObject({ firstSlotId: 'gale', secondSlotId: 'tide' })
+    state().selectElement('ember')
+    expect(state().firstSlotId).toBe('ember')
+    state().clearAllSlots()
+    state().prepareCombination('tide', 'gale')
+    expect(selectPairFeedback(state())).toBe('Previously attempted')
+    state().toggleSlotLock('first')
+    state().transmuteWith('ember', 'ember')
+    expect(state().firstSlotLocked).toBe(false)
+    state().prepareCombination('ember', 'ember')
+    state().toggleSlotLock('first')
+    state().toggleSlotLock('second')
+    state().selectElement('stone')
+    state().transmute()
+    expect(state()).toMatchObject({ firstSlotId: 'ember', secondSlotId: 'ember' })
+    state().clearSlot('second')
+    expect(state().secondSlotLocked).toBe(false)
+    state().resetProgress()
+    expect(state()).toMatchObject({ firstSlotLocked: false, lockedAttemptKeys: [], newUseIds: [], newUseCounts: {} })
+  })
+
+  it('recognizes an unavailable pair but not a hint alone, then offers a retry', () => {
+    const recipe = recipes.find((entry) => elementsById.get(entry.result)?.era === 'stone-age')!
+    useGameStore.setState({ discoveredIds: [...new Set([...starterElementIds, ...recipe.inputs])], revealedHintRecipeIds: [recipe.id] })
+    state().prepareCombination(...recipe.inputs)
+    state().toggleSlotLock('second')
+    expect(selectPairFeedback(state())).toBeNull()
+    state().transmute()
+    expect(selectPairFeedback(state())).toBe('Previously unavailable')
+    state().clearAllSlots()
+    state().prepareCombination(recipe.inputs[1], recipe.inputs[0])
+    useGameStore.setState({ unlockedEraIds: ['first-light', 'stone-age'], experimentHistory: [] })
+    expect(selectPairFeedback(state())).toBe('Ready to retry')
+  })
+
   it('records locked attempts and open leads without result or recipe spoilers', () => {
     const recipe = recipes.find((entry) => elementsById.get(entry.result)?.era === 'stone-age')!
     useGameStore.setState({ discoveredIds: [...new Set([...starterElementIds, ...recipe.inputs])] })
@@ -1136,8 +1194,19 @@ describe('campaign state', () => {
       unlockedEraIds: ['first-light', 'stone-age', 'bronze-age'], insightCredits: 0,
       favoriteIds: ['ember'], soundEnabled: false,
     })
+    const previous = state().discoveredIds
+    const gaining = previous.filter((id) => recipes.some((candidate) =>
+      candidate.inputs.includes(id) && elementsById.get(candidate.result)?.era === 'iron-age'))
     state().transmuteWith(...recipe.inputs)
     expect(state().activeEraId).toBe('iron-age')
+    expect(gaining.length).toBeGreaterThan(0)
+    expect(state().newUseIds).toEqual(gaining)
+    expect(state().lastAttempt?.unlockedEra?.newUseCount).toBe(gaining.length)
+    state().dismissNewUses(gaining[0])
+    expect(state().newUseIds).toEqual(gaining.slice(1))
+    state().dismissNewUses()
+    expect(state().newUseIds).toEqual([])
+    expect(state().newUseCounts['iron-age']).toBe(gaining.length)
     expect(state().discoveredIds).toContain('iron-ore')
     expect(state().insightCredits).toBe(1)
     expect(state().favoriteIds).toEqual(['ember'])

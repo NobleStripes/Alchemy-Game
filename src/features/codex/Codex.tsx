@@ -2,6 +2,7 @@ import { useDndContext, useDraggable } from '@dnd-kit/core'
 import { ArrowUpDown, ChevronDown, EyeOff, Layers, Search, Star, X } from 'lucide-react'
 import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import type { ElementCategory } from '../../game/domain/types'
+import { getNewUseIds } from '../../game/engine/newUses'
 import {
   selectDiscoveredElements, selectEraProgress, selectFavoriteElements,
   selectTerminalElements, selectTemporarilyExhaustedElements,
@@ -24,15 +25,20 @@ function EraShelf({ eraId, children }: { eraId: string; children: ReactNode }) {
 
 interface ElementTileProps {
   elementId: string
-  onSelected?: () => void
-  status?: 'Terminal' | 'Exhausted for now'
+  onSelected: (id: string) => void
+  status?: 'Terminal' | 'Exhausted for now' | 'New Uses'
+}
+
+const statusHelp = {
+  Terminal: 'No authored recipes use this element as an ingredient. You can still select it and read its history.',
+  'Exhausted for now': 'All outgoing formulas in unlocked ages have been performed. Another age may expose new uses.',
+  'New Uses': 'An unlocked age has new applications for this ingredient. Select to acknowledge.',
 }
 
 function ElementTile({ elementId, onSelected, status }: ElementTileProps) {
   const { elementsById } = useGameStore((state) => state.catalog)
   const element = elementsById.get(elementId)
   const elementEra = element?.era
-  const selectElement = useGameStore((state) => state.selectElement)
   const firstSlotId = useGameStore((state) => state.firstSlotId)
   const secondSlotId = useGameStore((state) => state.secondSlotId)
   const favoriteIds = useGameStore((state) => state.favoriteIds)
@@ -73,10 +79,7 @@ function ElementTile({ elementId, onSelected, status }: ElementTileProps) {
       data-category={element.category}
       data-dragging={isDragging}
       data-status={status}
-      onClick={() => {
-        selectElement(element.id)
-        onSelected?.()
-      }}
+      onClick={() => onSelected(element.id)}
       {...listeners}
       {...attributes}
       aria-describedby={[attributes['aria-describedby'], status ? `element-status-${element.id}` : ''].filter(Boolean).join(' ')}
@@ -85,8 +88,7 @@ function ElementTile({ elementId, onSelected, status }: ElementTileProps) {
         if (event.target !== event.currentTarget) return
         if (event.key === 'Enter' && !isDragging) {
           event.preventDefault()
-          selectElement(element.id)
-          onSelected?.()
+          onSelected(element.id)
         } else {
           listeners?.onKeyDown?.(event)
         }
@@ -98,9 +100,7 @@ function ElementTile({ elementId, onSelected, status }: ElementTileProps) {
       <span className="element-copy">
         <strong>{element.name}</strong>
         <small>{element.category}</small>
-        {status && <small id={`element-status-${element.id}`} className="element-status" title={status === 'Terminal'
-          ? 'No authored recipes use this element as an ingredient. You can still select it and read its history.'
-          : 'All outgoing formulas in unlocked ages have been performed. Another age may expose new uses.'}>{status}</small>}
+        {status && <small id={`element-status-${element.id}`} className="element-status" title={statusHelp[status]}>{status}</small>}
       </span>
       {slotLabel && (
         <span className="slot-badge" aria-hidden="true">{slotLabel}</span>
@@ -123,10 +123,12 @@ interface CodexProps {
   onElementSelected?: () => void
 }
 
-type SortOrder = 'alphabetical' | 'category' | 'recent'
+type SortOrder = 'age' | 'alphabetical' | 'reverse' | 'category' | 'recent' | 'used'
+type ShelfFilter = 'all' | 'new' | 'remaining' | 'terminal' | 'exhausted' | 'history' | 'unread'
 
 export function Codex({ onElementSelected }: CodexProps) {
-  const { elementsByCategory, elementsById, eras } = useGameStore((state) => state.catalog)
+  const catalog = useGameStore((state) => state.catalog)
+  const { elementsById, eras, researchByElementId } = catalog
   const elements = useGameStore(selectDiscoveredElements)
   const progress = useGameStore(selectEraProgress)
   const [query, setQuery] = useState('')
@@ -134,9 +136,20 @@ export function Codex({ onElementSelected }: CodexProps) {
   const [selectedAge, setSelectedAge] = useState('all')
   const [starredOnly, setStarredOnly] = useState(false)
   const [compact, setCompact] = useState(false)
-  const [sortOrder, setSortOrder] = useState<SortOrder>('alphabetical')
+  const [sortOrder, setSortOrder] = useState<SortOrder>('age')
+  const [filter, setFilter] = useState<ShelfFilter>('all')
   const deferredQuery = useDeferredValue(query.trim().toLowerCase())
   const discoveredIds = useGameStore((state) => state.discoveredIds)
+  const performed = useGameStore((state) => state.discoveredRecipeIds)
+  const unlocked = useGameStore((state) => state.unlockedEraIds)
+  const readIds = useGameStore((state) => state.readHistoricalElementIds)
+  const newUseIds = useGameStore((state) => state.newUseIds)
+  const dismissNewUses = useGameStore((state) => state.dismissNewUses)
+  const newUses = useMemo(() => new Set(newUseIds), [newUseIds])
+  const read = useMemo(() => new Set(readIds), [readIds])
+  const remaining = useMemo(() => filter === 'remaining'
+    ? new Set(getNewUseIds(catalog, discoveredIds, performed, unlocked)) : null,
+  [catalog, discoveredIds, performed, unlocked, filter])
   const favorites = useGameStore(selectFavoriteElements)
   const recentIngredientIds = useGameStore((state) => state.recentIngredientIds)
   const selectElement = useGameStore((state) => state.selectElement)
@@ -150,6 +163,12 @@ export function Codex({ onElementSelected }: CodexProps) {
   const terminalIds = useGameStore(selectTerminalElements)
   const exhaustedIds = useGameStore(selectTemporarilyExhaustedElements)
   const searching = Boolean(query.trim())
+  const showMastered = filter === 'terminal' || filter === 'exhausted'
+
+  function chooseIngredient(id: string) {
+    selectElement(id)
+    onElementSelected?.()
+  }
 
   const categories: Array<{ id: ElementCategory | 'all'; label: string }> = [
     { id: 'all', label: 'All' },
@@ -171,41 +190,59 @@ export function Codex({ onElementSelected }: CodexProps) {
       }
       if (starredOnly && !favorites.includes(element)) return false
       if (selectedAge !== 'all' && element.era !== selectedAge) return false
-      if (hideFinalElements && (terminalIds.has(element.id) || exhaustedIds.has(element.id))) return false
-
-      return true
+      const { id } = element
+      if (filter === 'terminal') return terminalIds.has(id)
+      if (filter === 'exhausted') return exhaustedIds.has(id)
+      if (hideFinalElements && (terminalIds.has(id) || exhaustedIds.has(id))) return false
+      switch (filter) {
+        case 'new': return newUses.has(id)
+        case 'remaining': return remaining?.has(id)
+        case 'history': return researchByElementId.has(id)
+        case 'unread': return researchByElementId.has(id) && !read.has(id)
+        default: return true
+      }
     })
   }, [elements, favorites, starredOnly, selectedAge,
+    filter, newUses, remaining, researchByElementId, read,
     deferredQuery, searching, hideFinalElements, terminalIds, exhaustedIds, draggedId])
 
   const visibleElements = useMemo(() => {
     const result = matchingElements.filter(
       (element) => searching || element.id === draggedId || selectedCategory === 'all' || element.category === selectedCategory,
     )
-    if (sortOrder === 'alphabetical') {
-      result.sort((a, b) => a.name.localeCompare(b.name))
+    if (sortOrder === 'recent' || sortOrder === 'used') {
+      const order = sortOrder === 'used' ? recentIngredientIds : [...discoveredIds].reverse()
+      const rank = new Map(order.map((id, index) => [id, index]))
+      result.sort((a, b) => (rank.get(a.id) ?? order.length) - (rank.get(b.id) ?? order.length) || a.name.localeCompare(b.name))
     } else if (sortOrder === 'category') {
       result.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name))
-    } else if (sortOrder === 'recent') {
-      result.sort((a, b) => discoveredIds.indexOf(b.id) - discoveredIds.indexOf(a.id))
+    } else {
+      result.sort((a, b) => sortOrder === 'reverse' ? b.name.localeCompare(a.name) : a.name.localeCompare(b.name))
     }
 
     return result
-  }, [matchingElements, selectedCategory, sortOrder, discoveredIds, searching, draggedId])
+  }, [matchingElements, selectedCategory, sortOrder, discoveredIds, recentIngredientIds, searching, draggedId])
 
   const recentElements = recentIngredientIds
     .filter((id) => discoveredIds.includes(id))
     .map((id) => elementsById.get(id))
     .filter((element) => element !== undefined)
-  const hasFilters = query !== '' || selectedAge !== 'all' ||
-    selectedCategory !== 'all' || starredOnly || hideFinalElements
+  const filterCount = [searching, selectedAge !== 'all', selectedCategory !== 'all',
+    starredOnly, hideFinalElements, filter !== 'all'].filter(Boolean).length
 
   function clearFilters() {
     setQuery('')
     setSelectedAge('all')
     setSelectedCategory('all')
+    setFilter('all')
     setStarredOnly(false)
     if (hideFinalElements) toggleHideFinalElements()
+  }
+
+  function renderTile({ id }: { id: string }) {
+    return <ElementTile key={id} elementId={id} onSelected={chooseIngredient}
+      status={terminalIds.has(id) ? 'Terminal' : exhaustedIds.has(id) ? 'Exhausted for now'
+        : newUses.has(id) ? 'New Uses' : undefined} />
   }
 
   return (
@@ -250,8 +287,11 @@ export function Codex({ onElementSelected }: CodexProps) {
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value as SortOrder)}
               >
+                <option value="age">Gameplay age</option>
                 <option value="alphabetical">A-Z</option>
-                <option value="recent">Recent</option>
+                <option value="reverse">Z-A</option>
+                <option value="recent">Discovery (newest first)</option>
+                <option value="used">Most recently used</option>
                 <option value="category">Category</option>
               </select>
             </div>
@@ -285,9 +325,7 @@ export function Codex({ onElementSelected }: CodexProps) {
                 ? matchingElements.length
                 : matchingElements.filter((element) => element.category === cat.id).length
 
-            if (cat.id !== 'all' && selectedCategory !== cat.id && !elementsByCategory.get(cat.id)?.some(
-              (element) => discoveredIds.includes(element.id),
-            )) return null
+            if (cat.id !== 'all' && selectedCategory !== cat.id && !elements.some((element) => element.category === cat.id)) return null
 
             return (
               <button
@@ -305,19 +343,35 @@ export function Codex({ onElementSelected }: CodexProps) {
             )
           })}
         </div>
-        <button type="button" className="category-tab mastered-toggle" aria-pressed={hideFinalElements} data-active={hideFinalElements}
-          aria-describedby="mastered-help" onClick={toggleHideFinalElements}>
-          <EyeOff size={14} aria-hidden="true" /> Hide Mastered
-        </button>
-        <p id="mastered-help" className="shelf-help">Hides Terminal and Exhausted for now. Selection and history stay available.</p>
+        <div className="codex-filter-row">
+          <label className="age-filter">
+            <span className="sr-only">Element status</span>
+            <select value={filter} onChange={(event) => setFilter(event.target.value as ShelfFilter)}>
+              <option value="all">All statuses</option>
+              <option value="new">New Uses ({newUses.size})</option>
+              <option value="remaining">Remaining uses</option>
+              <option value="terminal">Terminal</option>
+              <option value="exhausted">Exhausted for now</option>
+              <option value="history">With history</option>
+              <option value="unread">Unread history</option>
+            </select>
+          </label>
+          <button type="button" className="category-tab mastered-toggle" aria-pressed={hideFinalElements} data-active={hideFinalElements}
+            aria-describedby="mastered-help" onClick={toggleHideFinalElements}>
+            <EyeOff size={14} aria-hidden="true" /> Hide Mastered
+          </button>
+        </div>
+        <p id="mastered-help" className="shelf-help">{showMastered && hideFinalElements
+          ? 'This status temporarily overrides Hide Mastered.'
+          : 'Hides Terminal and Exhausted for now. Selection and history stay available.'}</p>
         {searching && <p className="shelf-help" role="status">Searching all discovered elements; filters and drawer collapse are temporarily bypassed.</p>}
 
         <div className="codex-results-row">
           <p className="codex-results-count" role="status" aria-label="Element filter results" aria-live="polite" aria-atomic="true">
-            {visibleElements.length} of {discoveredIds.length} discovered elements
+            {visibleElements.length} of {discoveredIds.length} discovered elements · {filterCount} {filterCount === 1 ? 'filter' : 'filters'}
           </p>
-          <button type="button" className="codex-clear-filters" onClick={clearFilters} disabled={!hasFilters}>
-            Clear filters
+          <button type="button" className="codex-clear-filters" onClick={clearFilters} disabled={!filterCount}>
+            Reset filters
           </button>
         </div>
         <button
@@ -330,6 +384,9 @@ export function Codex({ onElementSelected }: CodexProps) {
         >
           Compact layout
         </button>
+        {newUses.size > 0 && <button type="button" className="category-tab" onClick={() => dismissNewUses()}>
+          Dismiss all New Uses ({newUses.size})
+        </button>}
         {recentElements.length > 0 && (
           <section className="recent-ingredients" aria-labelledby="recent-ingredients-title">
             <h3 id="recent-ingredients-title">Recently used <small>Across all filters</small></h3>
@@ -340,10 +397,7 @@ export function Codex({ onElementSelected }: CodexProps) {
                   type="button"
                   className="category-tab"
                   aria-label={`Use recent ingredient ${element.name}`}
-                  onClick={() => {
-                    selectElement(element.id)
-                    onElementSelected?.()
-                  }}
+                  onClick={() => chooseIngredient(element.id)}
                 >
                   <span aria-hidden="true"><ElementIcon element={element} /></span>
                   {element.name}
@@ -356,7 +410,11 @@ export function Codex({ onElementSelected }: CodexProps) {
 
       <div className="codex-results" role="region" aria-label="Matching discovered elements" tabIndex={0}>
         <div id="codex-elements" className="era-shelves">
-          {eras.map((era) => {
+          {sortOrder !== 'age' ? (
+            <div className="element-list" data-layout={compact ? 'compact' : 'tiles'}>
+              {visibleElements.map(renderTile)}
+            </div>
+          ) : eras.map((era) => {
             const members = visibleElements.filter((element) => element.era === era.id)
             if (!members.length) return null
             const { discovered, total } = progress.get(era.id)!
@@ -374,17 +432,17 @@ export function Codex({ onElementSelected }: CodexProps) {
                 </button>
               </h3>
               <div id={`shelf-body-${era.id}`} hidden={!expanded} className="element-list" data-layout={compact ? 'compact' : 'tiles'}>
-                {expanded && members.map((element) => <ElementTile key={element.id} elementId={element.id}
-                  status={terminalIds.has(element.id) ? 'Terminal' : exhaustedIds.has(element.id) ? 'Exhausted for now' : undefined}
-                  onSelected={onElementSelected} />)}
+                {expanded && members.map(renderTile)}
               </div>
             </EraShelf>
           })}
           {visibleElements.length === 0 && (
             <p className="empty-note">
               {query.trim()
-                ? `No discovered element matches “${query.trim()}”.`
-                : 'No discovered elements match these filters.'}
+                ? `No discovered element matches “${query.trim()}”. Try another name or category.`
+                : filter === 'new' && !newUses.size
+                  ? 'No unacknowledged new uses. Unlock another age to find more.'
+                  : 'No discovered elements match these filters. Reset filters to show all discoveries.'}
             </p>
           )}
         </div>

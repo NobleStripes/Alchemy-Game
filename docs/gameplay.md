@@ -34,7 +34,9 @@ Challenge cards show **Not completed** or **Completed** and the best saved attem
 
 ## Finding ingredients
 
-The Element shelf defaults to **All Ages**, because earlier ingredients remain useful for cross-age combinations. Choose Origins, Stone Age, Bronze Age, Iron Age, or Classical Antiquity to filter the shelf without changing the playable age. Search, category tabs, and the independent **Starred** toggle combine; none exposes undiscovered ingredients. The counter shows matching discoveries out of the whole collection. **Clear filters** resets search, age, category, and Starred while retaining the selected sort and layout.
+The Element shelf defaults to **All Ages**, because earlier ingredients remain useful for cross-age combinations. Filter by age without changing the playable age. Combine search, category, Starred and status filters to find new or remaining uses, terminal or temporarily exhausted ingredients, and available or unread histories. The counter shows matching discoveries and the number of active filters. **Reset filters** clears these filters and turns off Hide Mastered while retaining sort, layout and drawer preferences.
+
+When an age opens, **New Uses** marks previously discovered ingredients with unperformed formulas in that age, including ingredients previously hidden as mastered. Inspect them in the Guide without changing the table, choose or drop one to acknowledge it, or dismiss all badges on the shelf. Badges and unlock counts are session-only. Expand the Guide's age summaries to revisit discovery, formula, collection and reading progress. They never interrupt play, award Insight or require reading.
 
 The catalog is base-only; no Region filter or enabled packs are present.
 The header tracks discoveries out of 235, independently of the selected age's
@@ -51,7 +53,17 @@ Category filters stay in a single horizontal row with a visible scrollbar rather
 
 On mobile viewports no taller than 650 pixels, the whole Element shelf scrolls so the toolbar cannot crowd out the ingredient list. Taller mobile and desktop layouts keep the controls stationary while the ingredient list scrolls independently. Horizontal category and Recently Used scrolling remain available in either layout.
 
-**Recently used** offers the last eight distinct ingredients selected in this campaign session, newest first. Selecting again moves an ingredient to the front. Drops, repeated inputs, prepared formulas, and immediate combinations also update this list. Its shortcuts span all shelf filters and return mobile players to Combine as usual. This differs from **Recent** sorting, which still orders elements by discovery. Clearing slots or visiting Atlas does not clear the shortcuts; reload or campaign reset does. Neither selections nor shelf controls spend Insight or trigger a save.
+**Recently used** offers the last eight distinct ingredients selected in this campaign session, newest first. Selecting again moves an ingredient to the front. Drops, repeated inputs, prepared formulas, and immediate combinations also update this list. Its shortcuts span all shelf filters and return mobile players to Combine as usual. Sort by most recently used, recorded discovery order (newest first), gameplay age, category, A-Z or Z-A. Clearing slots or visiting Atlas does not clear the shortcuts; reload or campaign reset does.
+
+## Repeating experiments
+
+Lock either occupied slot to keep it after mixing. Taps and drops cannot overwrite a lock. Unlocking leaves the ingredient in place; removing it or clearing the table removes its lock. Success clears unlocked ingredients. A failed or age-locked mix still keeps the first ingredient. Preparing a formula keeps matching locks, even in reverse order, and drops incompatible locks. Locks are never saved.
+
+**Show previous attempts** labels pairs you have tried, including reversed pairs. Known formulas, unsuccessful experiments and previously unavailable pairs have distinct labels. **Ready to retry** means the required age is open. Untested combinations get no label, even when a hint exists. Feedback never disables mixing.
+
+In **Recent Experiments**, filter by outcome or ingredient, search ingredient and discovered result names, change chronological order or group repeated pairs. These views leave the original records intact. Inspect an ingredient or result, open its Atlas entry, or prepare a pair without spending Insight.
+
+In **Element research**, expand **How I Discovered This** to follow performed formulas, inspect prerequisites, return to previous selections or open the Atlas. Routes describe gameplay, not a first discovery, historical chronology or cultural transmission. Only explicit preparation changes the table.
 
 ## Five gameplay pages
 

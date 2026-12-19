@@ -15,8 +15,13 @@ export function createProgressSynchronization(
     const next = persistence.synchronize(snapshotProgress(current))
     if (!next) return
     soundEngine.setEnabled(next.soundEnabled)
+    const lostProgress = current.discoveredIds.some((id) => !next.discoveredIds.includes(id))
     store.setState({
       ...snapshotProgress(next),
+      ...(lostProgress && {
+        firstSlotLocked: false, secondSlotLocked: false,
+        lockedAttemptKeys: [], newUseIds: [], newUseCounts: {},
+      }),
       recentIngredientIds: current.recentIngredientIds.filter((id) => next.discoveredIds.includes(id)),
       firstSlotId: current.firstSlotId && next.discoveredIds.includes(current.firstSlotId) ? current.firstSlotId : null,
       secondSlotId: current.secondSlotId && next.discoveredIds.includes(current.secondSlotId) ? current.secondSlotId : null,

@@ -60,6 +60,30 @@ function challengeRoute(challenge) {
   return route
 }
 
+test('keyboard locks, feedback and experiment navigation at double-scale reflow', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 450 })
+  await page.goto('/')
+  await select(page, 'ember', { keyboard: true })
+  const lock = page.getByRole('button', { name: 'Lock Fire in first slot' })
+  await lock.press('Space')
+  await expect(lock).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Use Fire again' }).press('Enter')
+  await page.getByRole('button', { name: 'Lock Fire in second slot' }).press('Enter')
+  const status = page.locator('.worktable [role=status]')
+  await expect(status).toContainText('Both locked')
+  await page.getByRole('button', { name: 'Combine', exact: true }).press('Enter')
+  await expect(status).toContainText('Known formula')
+  await page.getByLabel('Show previous attempts').press('Space')
+  await expect(status).not.toContainText('Known formula')
+  await expectNoOverflow(page.locator('.worktable'))
+  await page.getByRole('button', { name: 'Show Guide panel' }).press('Enter')
+  await page.getByText('Recent Experiments', { exact: true }).press('Enter')
+  await expectNoOverflow(page.locator('.experiment-section'))
+  await page.getByRole('button', { name: 'Inspect Heat from experiment' }).press('Enter')
+  await expect(page.locator('.research-section summary').first()).toBeFocused()
+  await expect(page.locator('.element-detail h3').first()).toHaveText('Heat')
+})
+
 test('fresh campaign: keyboard discovery, failures, leads, formulas, Atlas, settings and reset', async ({ page }) => {
   await page.goto('/')
   await expect(shelf(page).locator('.element-tile')).toHaveCount(4)
@@ -151,7 +175,7 @@ test('shelf preferences, repeat, pointer dragging and keyboard dragging reach bo
   await page.getByRole('button', { name: 'Remove Water', exact: true }).first().click()
   await expect(page.locator('.table-slot[data-filled="true"]')).toHaveCount(1)
   await page.getByRole('button', { name: 'Clear table', exact: true }).click()
-  await shelf(page).getByRole('button', { name: 'Clear filters', exact: true }).click()
+  await shelf(page).getByRole('button', { name: 'Reset filters', exact: true }).click()
   await expect(shelf(page).locator('.element-tile')).toHaveCount(4)
   await shelf(page).getByRole('button', { name: 'Hide Mastered', exact: true }).click()
   const drawer = shelf(page).getByRole('button', { name: /^Origins/ })
@@ -160,7 +184,7 @@ test('shelf preferences, repeat, pointer dragging and keyboard dragging reach bo
   await page.reload()
   await expect(shelf(page).getByRole('button', { name: 'Hide Mastered', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await expect(shelf(page).getByRole('button', { name: /^Origins/ })).toHaveAttribute('aria-expanded', 'false')
-  await shelf(page).getByRole('button', { name: 'Clear filters', exact: true }).click()
+  await shelf(page).getByRole('button', { name: 'Reset filters', exact: true }).click()
   await shelf(page).getByRole('button', { name: /^Origins/ }).click()
 
   const tile = shelf(page).getByRole('button', { name: 'Fire', exact: true })
@@ -404,6 +428,12 @@ for (const [width, height] of viewports) {
       await expectNoOverflow(page.locator('.altar-actions'))
       expect(await page.locator('canvas').count(), 'no confetti under reduced motion').toBe(0)
       if (viewport.width < 741) {
+        await select(page, 'ember', { touch: true })
+        const lock = page.getByRole('button', { name: 'Lock Fire in first slot' })
+        await lock.tap()
+        await expect(lock).toHaveAttribute('aria-pressed', 'true')
+        await lock.tap()
+        await expect(lock).toHaveAttribute('aria-pressed', 'false')
         await expect(page.getByRole('navigation', { name: 'Game panels' }).getByRole('button')).toHaveCount(3)
         await page.getByRole('button', { name: 'Show Guide panel' }).click()
       }

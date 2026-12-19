@@ -14,6 +14,7 @@ afterEach(cleanup)
 
 const results = () => within(screen.getByRole('region', { name: 'Matching discovered elements' }))
 const counter = () => screen.getByRole('status', { name: 'Element filter results' })
+const statusFilter = () => screen.getByRole('combobox', { name: 'Element status' })
 const craftForAge = (index: number) => elements.find((element) => element.era === eras[index].id && element.category === 'craft')!
 
 function renderShelf(onElementSelected?: () => void) {
@@ -29,6 +30,72 @@ function ShelfHarness({ onElementSelected }: { onElementSelected?: () => void })
 }
 
 describe('element shelf', () => {
+  it('shows newly useful ingredients without spoilers and acknowledges individually or together', async () => {
+    const user = userEvent.setup()
+    useGameStore.setState({ newUseIds: ['ember', 'tide'], hideFinalElements: true })
+    renderShelf()
+    await user.selectOptions(statusFilter(), 'new')
+    expect(counter()).toHaveTextContent('2 of 4 discovered elements · 2 filters')
+    const fire = results().getByRole('button', { name: 'Fire' })
+    expect(fire).toHaveAccessibleDescription(/New Uses/)
+    expect(results().queryByText('Steam')).not.toBeInTheDocument()
+    fire.focus()
+    await user.keyboard('{Enter}')
+    expect(useGameStore.getState().newUseIds).toEqual(['tide'])
+    expect(counter()).toHaveTextContent('1 of 4')
+    await user.click(screen.getByRole('button', { name: /Dismiss all New Uses/ }))
+    expect(results().getByText(/No unacknowledged new uses/)).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Reset filters' }))
+    expect(statusFilter()).toHaveValue('all')
+    expect(results().getByRole('button', { name: 'Water' })).not.toHaveAccessibleDescription(/New Uses/)
+  })
+
+  it('filters unlocked applications, mastered status and historical reading progress, with search override', async () => {
+    const user = userEvent.setup()
+    useGameStore.setState({
+      discoveredIds: [...starterElementIds, 'heat', 'bread'],
+      discoveredRecipeIds: recipes.filter((recipe) => recipe.inputs.includes('ember')).map(({ id }) => id),
+      readHistoricalElementIds: ['ember'],
+    })
+    renderShelf()
+    await user.selectOptions(statusFilter(), 'remaining')
+    expect(results().queryByRole('button', { name: 'Fire' })).not.toBeInTheDocument()
+    expect(results().getByRole('button', { name: 'Water' })).toBeVisible()
+    await user.selectOptions(statusFilter(), 'terminal')
+    expect(results().getByRole('button', { name: 'Bread' })).toBeVisible()
+    await user.selectOptions(statusFilter(), 'exhausted')
+    expect(results().getByRole('button', { name: 'Fire' })).toBeVisible()
+    await user.selectOptions(statusFilter(), 'history')
+    expect(results().queryByRole('button', { name: 'Heat' })).not.toBeInTheDocument()
+    expect(results().getByRole('button', { name: 'Fire' })).toBeVisible()
+    await user.selectOptions(statusFilter(), 'unread')
+    expect(results().queryByRole('button', { name: 'Fire' })).not.toBeInTheDocument()
+    expect(results().getByRole('button', { name: 'Water' })).toBeVisible()
+    await user.type(screen.getByRole('searchbox'), 'fire')
+    expect(results().getByRole('button', { name: 'Fire' })).toBeVisible()
+  })
+
+  it('sorts globally across ages and restores drawer preferences in gameplay age order', async () => {
+    const user = userEvent.setup()
+    useGameStore.setState({
+      discoveredIds: ['ember', 'bread', 'tide'], recentIngredientIds: ['tide', 'bread'],
+      collapsedShelves: ['stone-age'],
+    })
+    renderShelf()
+    const sort = screen.getByRole('combobox', { name: 'Sort elements' })
+    const names = () => results().getAllByRole('button').filter((button) => button.classList.contains('element-tile'))
+      .map((button) => button.getAttribute('aria-label'))
+    await user.selectOptions(sort, 'alphabetical')
+    expect(names()).toEqual(['Bread', 'Fire', 'Water'])
+    await user.selectOptions(sort, 'reverse')
+    expect(names()).toEqual(['Water', 'Fire', 'Bread'])
+    await user.selectOptions(sort, 'used')
+    expect(names()).toEqual(['Water', 'Bread', 'Fire'])
+    await user.selectOptions(sort, 'age')
+    expect(names()).toEqual(['Fire', 'Water'])
+    expect(results().getByRole('button', { name: /Stone Age/ })).toHaveAttribute('aria-expanded', 'false')
+  })
+
   it('groups eras chronologically, keeps completion counts stable and remembers collapsed drawers', async () => {
     const user = userEvent.setup()
     useGameStore.setState({ discoveredIds: [...starterElementIds, 'bread'], unlockedEraIds: eras.slice(0, 2).map((era) => era.id) })
@@ -219,7 +286,7 @@ describe('element shelf', () => {
     await user.click(screen.getByRole('button', { name: 'Compact layout' }))
     expect(counter()).toHaveTextContent('0 of 4 discovered elements')
     expect(results().queryByRole('button', { name: 'Writing' })).not.toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Clear filters' }))
+    await user.click(screen.getByRole('button', { name: 'Reset filters' }))
     expect(screen.getByRole('searchbox')).toHaveValue('')
     expect(screen.getByRole('combobox', { name: 'Age' })).toHaveValue('all')
     expect(screen.getByRole('tab', { name: /^All/ })).toHaveAttribute('aria-selected', 'true')
@@ -227,7 +294,7 @@ describe('element shelf', () => {
     expect(screen.getByRole('combobox', { name: 'Sort elements' })).toHaveValue('recent')
     expect(screen.getByRole('button', { name: 'Compact layout' })).toHaveAttribute('aria-pressed', 'true')
     expect(counter()).toHaveTextContent('4 of 4 discovered elements')
-    expect(screen.getByRole('button', { name: 'Clear filters' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Reset filters' })).toBeDisabled()
   })
 
   it('recalls ingredients across filters, moves repeated inputs first and preserves discovery sorting', async () => {
@@ -250,7 +317,7 @@ describe('element shelf', () => {
       firstSlotId: 'ember', secondSlotId: 'ember', recentIngredientIds: ['ember', 'tide'],
     })
     expect(onSelected).toHaveBeenCalledTimes(3)
-    await user.click(screen.getByRole('button', { name: 'Clear filters' }))
+    await user.click(screen.getByRole('button', { name: 'Reset filters' }))
     expect(names()).toEqual(discoveryOrder)
   })
 
