@@ -2,15 +2,15 @@ import { collections, elements, eras, recipes } from '../../src/game/content/ind
 import { getGraphMetrics } from '../../src/game/engine/elementStatus.ts'
 import type { RuntimeCatalog } from '../../src/game/content/runtimeCatalog.ts'
 import { isEraChallengeComplete } from '../../src/game/engine/insightRules.ts'
-import { findReachableContent, validateContent } from '../../src/game/engine/validateContent.ts'
+import { validateContent } from '../../src/game/engine/validateContent.ts'
+import { analyzeReachability } from '../../src/game/engine/analyzeReachability.ts'
 
 export function individuallyOptional(catalog: RuntimeCatalog) {
   const automatic = new Set([...catalog.starterElementIds, ...catalog.eras.flatMap((era) => era.grants)])
   const optional = new Set<string>()
   for (const id of catalog.recipesByResult.keys()) {
     if (automatic.has(id)) continue
-    const remaining = catalog.recipes.filter((recipe) => recipe.result !== id)
-    const { reachable, unlockedEras } = findReachableContent(catalog.elements, remaining, catalog.eras)
+    const { reachable, unlockedEras } = analyzeReachability(catalog.elements, catalog.recipes, catalog.eras, id)
     const ids = [...reachable]
     if (catalog.eras.every((era) => unlockedEras.has(era.id) && isEraChallengeComplete(era, ids, catalog.elements))) {
       optional.add(id)

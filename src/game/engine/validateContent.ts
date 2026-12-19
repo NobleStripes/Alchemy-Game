@@ -6,6 +6,9 @@ import type {
 } from '../domain/types.ts'
 import { pairKey } from './resolveCombination.ts'
 import { getExhaustedElements } from './elementStatus.ts'
+import { analyzeReachability } from './analyzeReachability.ts'
+
+export { analyzeReachability as findReachableContent }
 
 export function validateContent(
   elements: ElementDefinition[],
@@ -130,7 +133,7 @@ export function validateContent(
     }
   }
 
-  const { reachable, unlockedEras } = findReachableContent(elements, recipes, eras)
+  const { reachable, unlockedEras } = analyzeReachability(elements, recipes, eras)
   if (eras.length === 0) errors.push('Content must define at least one era.')
   if (!elements.some((element) => element.starter)) errors.push('Content must define at least one starter element.')
 
@@ -159,55 +162,4 @@ export function validateContent(
   }
 
   return errors
-}
-
-export function findReachableContent(
-  elements: readonly ElementDefinition[],
-  recipes: readonly RecipeDefinition[],
-  eras: readonly EraDefinition[],
-) {
-  const elementEraById = new Map(
-    elements.map((element) => [element.id, element.era]),
-  )
-  const reachable = new Set(
-    elements.filter((element) => element.starter).map((element) => element.id),
-  )
-  const unlockedEras = new Set([eras[0]?.id].filter(Boolean))
-  let changed = true
-
-  while (changed) {
-    changed = false
-
-    for (const era of eras) {
-      if (
-        !unlockedEras.has(era.id) &&
-        era.unlockRequires.every((elementId) => reachable.has(elementId))
-      ) {
-        unlockedEras.add(era.id)
-        changed = true
-      }
-
-      if (unlockedEras.has(era.id)) {
-        for (const grantedId of era.grants) {
-          if (!reachable.has(grantedId)) {
-            reachable.add(grantedId)
-            changed = true
-          }
-        }
-      }
-    }
-
-    for (const recipe of recipes) {
-      if (
-        unlockedEras.has(elementEraById.get(recipe.result) ?? '') &&
-        recipe.inputs.every((input) => reachable.has(input)) &&
-        !reachable.has(recipe.result)
-      ) {
-        reachable.add(recipe.result)
-        changed = true
-      }
-    }
-  }
-
-  return { reachable, unlockedEras }
 }
