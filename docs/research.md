@@ -74,7 +74,7 @@ Seven passage-specific receipts cover Paleolithic grinding, UCL's Egyptian texti
 
 The spindle-free Yarn route keeps early strand production independent of the Bronze Age Spindle example. Raw Fibre, prepared Yarn, Loom and finished Textile remain distinct; not every yarn was draft-spun or every loom weighted. Mud Brick remains dried earth despite its legacy recipe ID; Fired Brick represents firing suitable shaped clay, not every earth mixture. Tin Ore remains a pre-existing geological resource, distinct from reduction to metal and subsequent alloying. Tin deliberately has no unsupported dates or ancient provenance. All eleven formulas have individual cautions and retain the previous 232 routes.
 
-Milestones pair 200, 210, 225, 235 and 250 elements with at least 97, 117, 147, 167 and 197 full histories. The implemented 235/167 batch meets the latest paired threshold; reaching 250/197 requires at most fifteen additions and at least thirty further histories. Each batch must cover all new elements and reduce the original backlog by at least one full history per addition. Source and dated-entry counts are not quality quotas, and independent scholarly review remains pending.
+Milestones pair 200, 210, 225, 235 and 250 elements with at least 97, 117, 147, 167 and 197 full histories. The 235/167 checkpoint left 68 gaps and needed 30 more histories to reach 197. The 235/182 checkpoint leaves 53 gaps and needs 15 more histories to reach 197. The Atlas batch supplied the 15 paired old-gap histories in advance; every new discovery still requires its own history. Source and dated-entry counts are not quality quotas, and independent scholarly review remains pending.
 
 ### Phase 9I natural resources and phenomena
 

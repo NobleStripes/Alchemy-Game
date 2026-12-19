@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { z } from 'zod'
 import { runReport } from './lib/reportFormatting.ts'
+import { compareReleases, difference } from './lib/releaseComparison.ts'
 
 const ids = z.array(z.string().min(1))
 const baselineSchema = z.object({
@@ -9,25 +10,26 @@ const baselineSchema = z.object({
 })
 
 await runReport('compare', async (baseline) => {
-  const { catalogMetrics } = await import('./lib/catalogMetrics.ts')
-  const current = catalogMetrics()
-  const previous = baseline === undefined
-    ? await import('../docs/baseline/fixtures/v7-full.json', { with: { type: 'json' } }).then(({ default: save }) => ({
-      elementIds: save.discoveredIds, recipeIds: save.discoveredRecipeIds,
-    }))
-    : baselineSchema.parse(JSON.parse(await readFile(baseline, 'utf8'))).lists
-  function difference(left: string[], right: string[]) {
-    const known = new Set(right)
-    return left.filter((id) => !known.has(id)).sort()
+  const { releaseSnapshot, snapshotSchema } = await import('./lib/releaseSnapshot.ts')
+  const current = releaseSnapshot()
+  const raw: unknown = JSON.parse(await readFile(baseline ?? new URL('../docs/baselines/catalog-235-311-182.json', import.meta.url), 'utf8'))
+  const legacy = baselineSchema.safeParse(raw)
+  if (!legacy.success) {
+    const lists = compareReleases(snapshotSchema.parse(raw), current)
+    const changed = Object.values(lists).filter((rows) => rows.length).length
+    return { summary: { changedGroups: changed }, lists }
   }
+  const previous = legacy.data.lists
+  const elements = Object.keys(current.elements)
+  const recipes = Object.keys(current.recipes)
   const lists = {
-    addedElementIds: difference(current.lists.elementIds, previous.elementIds),
-    removedElementIds: difference(previous.elementIds, current.lists.elementIds),
-    addedRecipeIds: difference(current.lists.recipeIds, previous.recipeIds),
-    removedRecipeIds: difference(previous.recipeIds, current.lists.recipeIds),
+    addedElementIds: difference(elements, previous.elementIds),
+    removedElementIds: difference(previous.elementIds, elements),
+    addedRecipeIds: difference(recipes, previous.recipeIds),
+    removedRecipeIds: difference(previous.recipeIds, recipes),
   }
   return {
     summary: Object.fromEntries(Object.entries(lists).map(([key, values]) => [key, values.length])),
-    lists, errors: current.errors,
+    lists, warnings: ['Legacy catalog report: comparing ID membership only.'],
   }
 })

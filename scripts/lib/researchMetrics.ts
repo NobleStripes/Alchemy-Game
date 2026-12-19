@@ -6,7 +6,7 @@ export function researchMetrics() {
   const missingHistoryIds = catalog.elements.filter(({ id }) => !catalog.researchByElementId.has(id))
     .map(({ id }) => id).sort()
   const summary = {
-    histories: catalog.histories.length,
+    histories: catalog.researchByElementId.size,
     missingHistories: missingHistoryIds.length,
     chronologyEntries: catalog.histories.reduce((count, record) => count + record.approximateDates.length, 0),
     verifiedSources: catalog.sources.length - pendingSourceIds.length,

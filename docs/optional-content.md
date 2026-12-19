@@ -54,7 +54,7 @@ The latest base-game batch adds **ten discoveries and twenty recipes** within th
 - Iron Age: **Loom Weight and Lever**.
 - Classical Antiquity: **Winch, Sundial and Dome**.
 
-The graph now contains **235 discoveries, 311 recipes, 193 ingredients, 42 terminals and zero unused nodes**. Needle, Salt and Textile gain their first outgoing recipes. Each addition has an onward use and a full history; ten original gaps also gain histories: Needle, Hide, Clothing, Meat, Food, Storage, Sail, Boat, Trade and Merchant. There are **167 histories and 68 remaining gaps**.
+The graph now contains **235 discoveries, 311 recipes, 193 ingredients, 42 terminals and zero unused nodes**. Needle, Salt and Textile gain their first outgoing recipes. Each addition has an onward use and a full history; ten original gaps also gain histories: Needle, Hide, Clothing, Meat, Food, Storage, Sail, Boat, Trade and Merchant. That batch ended with **167 histories and 68 remaining gaps**. The subsequent Atlas update brought coverage to **182 histories and 53 remaining gaps** without changing the recipe graph.
 
 These are optional routes, not new age requirements. The older 225/291 graph still completes every age; goals, grants, landmarks, collections, labs, rewards and v7 save fields are unchanged. Existing exhausted ingredients can become useful again under Hide Mastered. New formula notes appear only after their particular formula is performed.
 

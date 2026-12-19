@@ -193,7 +193,8 @@ test('shelf preferences, repeat, pointer dragging and keyboard dragging reach bo
 })
 
 test('a fresh campaign can perform every formula and complete all five ages through rendered controls', async ({ page }) => {
-  test.setTimeout(360_000)
+  // Each formula drives two shelf searches and a combination through rendered controls.
+  test.setTimeout(60_000 + recipes.length * 2_000)
   await page.goto('/')
   const known = new Set(elements.filter((element) => element.starter).map((element) => element.id))
   const unlocked = new Set([eras[0].id])

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ElementDefinition, EraDefinition, RecipeDefinition } from '../domain/types'
 import { validateContent } from './validateContent'
+import { analyzeReachability } from './analyzeReachability'
 
 function fixture() {
   const elements: ElementDefinition[] = [
@@ -21,6 +22,18 @@ function fixture() {
 }
 
 describe('graph authoring validation', () => {
+  it('reports blocked gates and prevents disabled starters, products and grants from returning', () => {
+    const { elements, recipes, eras } = fixture()
+    const blocked = analyzeReachability(elements, recipes, eras, 'tool')
+    expect(blocked.blockedRequirements).toEqual(new Map([['late', ['tool']]]))
+    expect(blocked.unreachable).toEqual(new Set(['tool', 'ore', 'product']))
+    expect(analyzeReachability(elements, recipes, eras, 'seed').reachable.size).toBe(0)
+    const noGrant = analyzeReachability(elements, recipes, eras, 'ore')
+    expect(noGrant.unlockedEras).toEqual(new Set(['early', 'late']))
+    expect(noGrant.reachableRecipes).toEqual(new Set(['make-tool']))
+    expect(analyzeReachability(elements, recipes, eras).reachable.size).toBe(4)
+  })
+
   it('accepts reusable self-pairs, cross-era tools, granted ore, and terminal products', () => {
     const { elements, recipes, eras } = fixture()
     expect(validateContent(elements, recipes, eras)).toEqual([])

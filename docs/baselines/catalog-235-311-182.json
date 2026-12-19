@@ -1,0 +1,3478 @@
+{
+  "schemaVersion": 1,
+  "kind": "catalog-release",
+  "totals": {
+    "elements": 235,
+    "recipes": 311,
+    "eras": 5,
+    "collections": 14,
+    "ingredients": 193,
+    "terminal": 42,
+    "unused": 0,
+    "categories": 8,
+    "starters": 4,
+    "granted": 3,
+    "craftable": 228,
+    "singleUse": 80,
+    "multiUse": 113,
+    "selfCombinations": 11,
+    "multipleRouteResults": 55,
+    "alternativeRoutes": 83,
+    "crossAgeRecipes": 197,
+    "challenges": 12,
+    "histories": 182,
+    "reviews": 311,
+    "missingHistories": 53,
+    "chronologyEntries": 210,
+    "verifiedSources": 190,
+    "pendingSources": 2,
+    "recipeReviews": 311,
+    "saveVersion": 7
+  },
+  "elements": {
+    "academy": {
+      "name": "Academy",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "adhesive": {
+      "name": "Adhesive",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "adze": {
+      "name": "Adze",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "agora": {
+      "name": "Agora",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "algae": {
+      "name": "Algae",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "alphabet": {
+      "name": "Alphabet",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "amphitheater": {
+      "name": "Amphitheater",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "amphora": {
+      "name": "Amphora",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "anchor": {
+      "name": "Anchor",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "animal": {
+      "name": "Animal",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "annealing": {
+      "name": "Annealing",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "anvil": {
+      "name": "Anvil",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "aqueduct": {
+      "name": "Aqueduct",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "arch": {
+      "name": "Arch",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "archive": {
+      "name": "Archive",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "art": {
+      "name": "Art",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "ash": {
+      "name": "Ash",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "axe": {
+      "name": "Axe",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "balance": {
+      "name": "Balance",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "basket": {
+      "name": "Basket",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "beacon": {
+      "name": "Beacon",
+      "era": "stone-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "bellows": {
+      "name": "Bellows",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "bird": {
+      "name": "Bird",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "bird-inquiry": {
+      "name": "Bird Inquiry",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "blacksmith": {
+      "name": "Blacksmith",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "bloom": {
+      "name": "Bloom",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "bloomery": {
+      "name": "Bloomery",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "boat": {
+      "name": "Boat",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "bone": {
+      "name": "Bone",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "bread": {
+      "name": "Bread",
+      "era": "stone-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "brick": {
+      "name": "Mud Brick",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "bridge": {
+      "name": "Bridge",
+      "era": "iron-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "bronze": {
+      "name": "Bronze",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "bronze-tool": {
+      "name": "Bronze Tool",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "camp": {
+      "name": "Camp",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "canal": {
+      "name": "Canal",
+      "era": "bronze-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "caravan-route": {
+      "name": "Caravan Route",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "cart": {
+      "name": "Cart",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "cartography": {
+      "name": "Cartography",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "cave-painting": {
+      "name": "Cave Painting",
+      "era": "stone-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "charcoal": {
+      "name": "Charcoal",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "chariot": {
+      "name": "Chariot",
+      "era": "bronze-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "citizenship": {
+      "name": "Citizenship",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "city": {
+      "name": "City",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "clay": {
+      "name": "Clay",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "clay-tablet": {
+      "name": "Clay Tablet",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "clinical-observation": {
+      "name": "Clinical Observation",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "clothing": {
+      "name": "Clothing",
+      "era": "stone-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "cloud": {
+      "name": "Cloud",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "coin": {
+      "name": "Coin",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "coinage": {
+      "name": "Coinage",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "commentary": {
+      "name": "Commentary",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "compass": {
+      "name": "Wayfinding",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "concrete": {
+      "name": "Concrete",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "cooked-meat": {
+      "name": "Cooked Meat",
+      "era": "stone-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "copper": {
+      "name": "Copper",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "copper-ore": {
+      "name": "Copper Ore",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "cordage": {
+      "name": "Cordage",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "crop": {
+      "name": "Crop",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "crucible": {
+      "name": "Crucible",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "cultural-exchange": {
+      "name": "Cultural Exchange",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "customs-duty": {
+      "name": "Customs Duty",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "diplomatic-mission": {
+      "name": "Diplomatic Mission",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "dome": {
+      "name": "Dome",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "dough": {
+      "name": "Dough",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "dugout-canoe": {
+      "name": "Dugout Canoe",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "dust": {
+      "name": "Dust",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "ember": {
+      "name": "Fire",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "empire": {
+      "name": "Empire",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "fibre": {
+      "name": "Fibre",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "field": {
+      "name": "Field",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "fired-brick": {
+      "name": "Fired Brick",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "fish": {
+      "name": "Fish",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "fishhook": {
+      "name": "Fishhook",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "fishing-weir": {
+      "name": "Fishing Weir",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "flour": {
+      "name": "Flour",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "flute": {
+      "name": "Flute",
+      "era": "stone-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "food": {
+      "name": "Food",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "forest": {
+      "name": "Forest",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "forge": {
+      "name": "Forge",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "forum": {
+      "name": "Forum",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "fossil": {
+      "name": "Fossil",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "fossil-collection": {
+      "name": "Fossil Collection",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "fossil-inquiry": {
+      "name": "Fossil Inquiry",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "gale": {
+      "name": "Air",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "geometry": {
+      "name": "Geometry",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "glass": {
+      "name": "Glass",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "gouge": {
+      "name": "Gouge",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "granary": {
+      "name": "Granary",
+      "era": "bronze-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "grinding-stone": {
+      "name": "Grinding Stone",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "harbor": {
+      "name": "Harbor",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "hearth": {
+      "name": "Hearth",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "heat": {
+      "name": "Heat",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "hide": {
+      "name": "Hide",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "historical-writing": {
+      "name": "Historical Writing",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "home": {
+      "name": "Home",
+      "era": "stone-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "house": {
+      "name": "House",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "human": {
+      "name": "Human",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "hunt": {
+      "name": "Hunt",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "imperial-bureaucracy": {
+      "name": "Imperial Bureaucracy",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "ink": {
+      "name": "Ink",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "iron": {
+      "name": "Iron",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "iron-chisel": {
+      "name": "Iron Chisel",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "iron-ore": {
+      "name": "Iron Ore",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "iron-tool": {
+      "name": "Iron Tool",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "irrigation": {
+      "name": "Irrigation",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "kiln": {
+      "name": "Kiln",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "knowledge": {
+      "name": "Knowledge",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "lake": {
+      "name": "Lake",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "lamp": {
+      "name": "Lamp",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "land": {
+      "name": "Land",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "lathe": {
+      "name": "Lathe",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "law": {
+      "name": "Law",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "leather": {
+      "name": "Leather",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "lens": {
+      "name": "Lens",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "lever": {
+      "name": "Lever",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "library": {
+      "name": "Library",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "life": {
+      "name": "Life",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "lightning": {
+      "name": "Lightning",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "lime-mortar": {
+      "name": "Lime Mortar",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "limestone": {
+      "name": "Limestone",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "logic": {
+      "name": "Logic",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "loom": {
+      "name": "Loom",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "loom-weight": {
+      "name": "Loom Weight",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "lyceum": {
+      "name": "Lyceum",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "magnet": {
+      "name": "Lodestone",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "manuscript": {
+      "name": "Manuscript",
+      "era": "iron-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "map": {
+      "name": "Map",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "maritime-trade": {
+      "name": "Maritime Trade",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "market": {
+      "name": "Market",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "masonry": {
+      "name": "Masonry",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "mathematical-astronomy": {
+      "name": "Mathematical Astronomy",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "meal": {
+      "name": "Meal",
+      "era": "stone-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "meat": {
+      "name": "Meat",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "merchant": {
+      "name": "Merchant",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "merchant-network": {
+      "name": "Merchant Network",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "metal": {
+      "name": "Metal",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "mint": {
+      "name": "Mint",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "mist": {
+      "name": "Mist",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "mold": {
+      "name": "Mold",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "mud": {
+      "name": "Mud",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "nail": {
+      "name": "Nail",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "nation": {
+      "name": "Polity",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "natural-classification": {
+      "name": "Natural Classification",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "natural-inquiry": {
+      "name": "Natural Inquiry",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "natural-philosophy": {
+      "name": "Natural Philosophy",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "needle": {
+      "name": "Needle",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "net": {
+      "name": "Net",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "observation": {
+      "name": "Observation",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "paddle": {
+      "name": "Paddle",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "papyrus": {
+      "name": "Papyrus",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "pigment": {
+      "name": "Pigment",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "plant": {
+      "name": "Plant",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "plow": {
+      "name": "Ard",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "plumb-line": {
+      "name": "Plumb Line",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "pottery": {
+      "name": "Pottery",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "pottery-wheel": {
+      "name": "Pottery Wheel",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "primordial-soup": {
+      "name": "Primordial Soup",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "provincial-government": {
+      "name": "Provincial Government",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "public-bath": {
+      "name": "Public Bath",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "pulley": {
+      "name": "Pulley",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "quarry": {
+      "name": "Quarry",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "quicklime": {
+      "name": "Quicklime",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "quill": {
+      "name": "Writing Reed",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "rain": {
+      "name": "Rain",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "reed": {
+      "name": "Reed",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "republic": {
+      "name": "Republic",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "resin": {
+      "name": "Resin",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "rhetoric": {
+      "name": "Rhetoric",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "river": {
+      "name": "River",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "road": {
+      "name": "Road",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "road-network": {
+      "name": "Road Network",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "rock": {
+      "name": "Rock",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "rotary-quern": {
+      "name": "Rotary Quern",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "sail": {
+      "name": "Sail",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "sailcloth": {
+      "name": "Sailcloth",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "salt": {
+      "name": "Salt",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "salted-meat": {
+      "name": "Salted Meat",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "sand": {
+      "name": "Sand",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "saw": {
+      "name": "Saw",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "scribe": {
+      "name": "Scribe",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "scroll": {
+      "name": "Scroll",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "sea": {
+      "name": "Sea",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "seal": {
+      "name": "Seal",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "sealed-tablet": {
+      "name": "Sealed Tablet",
+      "era": "bronze-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "seed": {
+      "name": "Seed",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "senate": {
+      "name": "Senate",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "sewing": {
+      "name": "Sewing",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "shelter": {
+      "name": "Shelter",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "sickle": {
+      "name": "Sickle",
+      "era": "iron-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "slaked-lime": {
+      "name": "Slaked Lime",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "smelting-furnace": {
+      "name": "Smelting Furnace",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "soil": {
+      "name": "Soil",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "spark": {
+      "name": "Spark",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "spear": {
+      "name": "Spear",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "spindle": {
+      "name": "Spindle",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "steam": {
+      "name": "Steam",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "steel": {
+      "name": "Steel",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "stoa": {
+      "name": "Stoa",
+      "era": "classical-antiquity",
+      "terminal": true,
+      "ingredient": false
+    },
+    "stone": {
+      "name": "Earth",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "stone-tool": {
+      "name": "Stone Tool",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "storage": {
+      "name": "Storage",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "storm": {
+      "name": "Storm",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "sundial": {
+      "name": "Sundial",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "swamp": {
+      "name": "Swamp",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "sword": {
+      "name": "Sword",
+      "era": "bronze-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "tent": {
+      "name": "Tent",
+      "era": "stone-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "textile": {
+      "name": "Textile",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "tide": {
+      "name": "Water",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "timber": {
+      "name": "Timber",
+      "era": "iron-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "tin": {
+      "name": "Tin",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "tin-ore": {
+      "name": "Tin Ore",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "tool": {
+      "name": "Metal Tool",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "town": {
+      "name": "Town",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "trade": {
+      "name": "Trade",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "tree": {
+      "name": "Tree",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "vault": {
+      "name": "Vault",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "village": {
+      "name": "Village",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "volcanic-ash": {
+      "name": "Volcanic Ash",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "voyage": {
+      "name": "Voyage",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "wagon": {
+      "name": "Wagon",
+      "era": "iron-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "wall": {
+      "name": "Wall",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "water-screw": {
+      "name": "Water Screw",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "watermill": {
+      "name": "Watermill",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "waterwheel": {
+      "name": "Waterwheel",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "wax-tablet": {
+      "name": "Wax Tablet",
+      "era": "iron-age",
+      "terminal": true,
+      "ingredient": false
+    },
+    "wedge": {
+      "name": "Wedge",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "weight-standard": {
+      "name": "Standardized Weights",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "wheel": {
+      "name": "Wheel",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "wick": {
+      "name": "Wick",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "wildfire": {
+      "name": "Wildfire",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "winch": {
+      "name": "Winch",
+      "era": "classical-antiquity",
+      "terminal": false,
+      "ingredient": true
+    },
+    "wind": {
+      "name": "Wind",
+      "era": "first-light",
+      "terminal": false,
+      "ingredient": true
+    },
+    "writing": {
+      "name": "Writing",
+      "era": "bronze-age",
+      "terminal": false,
+      "ingredient": true
+    },
+    "yarn": {
+      "name": "Yarn",
+      "era": "stone-age",
+      "terminal": false,
+      "ingredient": true
+    }
+  },
+  "recipes": {
+    "adhesive-hafting": {
+      "pair": "adhesive::stone-tool",
+      "result": "axe",
+      "classification": "symbolic"
+    },
+    "aligned-masonry-wall": {
+      "pair": "masonry::plumb-line",
+      "result": "wall",
+      "classification": "symbolic"
+    },
+    "alloyed-bronze": {
+      "pair": "copper::tin",
+      "result": "bronze",
+      "classification": "simplified-process"
+    },
+    "alphabetic-manuscript": {
+      "pair": "alphabet::papyrus",
+      "result": "manuscript",
+      "classification": "simplified-process"
+    },
+    "alphabetic-signs": {
+      "pair": "scribe::writing",
+      "result": "alphabet",
+      "classification": "symbolic"
+    },
+    "amphora-voyage": {
+      "pair": "amphora::voyage",
+      "result": "maritime-trade",
+      "classification": "symbolic"
+    },
+    "anchored-harbor": {
+      "pair": "anchor::village",
+      "result": "harbor",
+      "classification": "symbolic"
+    },
+    "annealed-copper-working": {
+      "pair": "annealing::copper",
+      "result": "tool",
+      "classification": "symbolic"
+    },
+    "archived-fossil": {
+      "pair": "archive::fossil",
+      "result": "fossil-collection",
+      "classification": "symbolic"
+    },
+    "arena-and-arches": {
+      "pair": "arch::city",
+      "result": "amphitheater",
+      "classification": "symbolic"
+    },
+    "athenian-agora": {
+      "pair": "city::market",
+      "result": "agora",
+      "classification": "symbolic"
+    },
+    "attentive-care": {
+      "pair": "human::observation",
+      "result": "clinical-observation",
+      "classification": "symbolic"
+    },
+    "attentive-cloud": {
+      "pair": "cloud::human",
+      "result": "observation",
+      "classification": "symbolic"
+    },
+    "authenticated-clay-document": {
+      "pair": "clay-tablet::seal",
+      "result": "sealed-tablet",
+      "classification": "simplified-process"
+    },
+    "authorized-coins": {
+      "pair": "coin::law",
+      "result": "coinage",
+      "classification": "symbolic"
+    },
+    "authorized-envoys": {
+      "pair": "nation::rhetoric",
+      "result": "diplomatic-mission",
+      "classification": "symbolic"
+    },
+    "avian-lineage": {
+      "pair": "animal::gale",
+      "result": "bird",
+      "classification": "symbolic"
+    },
+    "awakened-current": {
+      "pair": "gale::gale",
+      "result": "wind",
+      "classification": "symbolic"
+    },
+    "baked-dough": {
+      "pair": "dough::heat",
+      "result": "bread",
+      "classification": "material-process"
+    },
+    "balanced-pans": {
+      "pair": "bronze::cordage",
+      "result": "balance",
+      "classification": "simplified-process"
+    },
+    "banked-wood": {
+      "pair": "ember::tree",
+      "result": "charcoal",
+      "classification": "simplified-process"
+    },
+    "bloomery-workshop": {
+      "pair": "bellows::forge",
+      "result": "bloomery",
+      "classification": "symbolic"
+    },
+    "blooming-life": {
+      "pair": "bloom::life",
+      "result": "plant",
+      "classification": "symbolic"
+    },
+    "bone-line-hook": {
+      "pair": "bone::cordage",
+      "result": "fishhook",
+      "classification": "simplified-process"
+    },
+    "bone-melody": {
+      "pair": "bone::gale",
+      "result": "flute",
+      "classification": "simplified-process"
+    },
+    "bone-point": {
+      "pair": "bone::stone-tool",
+      "result": "needle",
+      "classification": "simplified-process"
+    },
+    "bound-scroll": {
+      "pair": "cordage::papyrus",
+      "result": "scroll",
+      "classification": "simplified-process"
+    },
+    "brick-city": {
+      "pair": "brick::town",
+      "result": "city",
+      "classification": "symbolic"
+    },
+    "broad-foundation": {
+      "pair": "stone::stone",
+      "result": "land",
+      "classification": "symbolic"
+    },
+    "bronze-anvil": {
+      "pair": "bronze::forge",
+      "result": "anvil",
+      "classification": "simplified-process"
+    },
+    "bronze-seal": {
+      "pair": "bronze::clay",
+      "result": "seal",
+      "classification": "simplified-process"
+    },
+    "butchered-game": {
+      "pair": "animal::stone-tool",
+      "result": "meat",
+      "classification": "simplified-process"
+    },
+    "calcined-lime": {
+      "pair": "heat::limestone",
+      "result": "quicklime",
+      "classification": "simplified-process"
+    },
+    "calibrated-exchange": {
+      "pair": "trade::weight-standard",
+      "result": "merchant",
+      "classification": "symbolic"
+    },
+    "calibrated-trade-weights": {
+      "pair": "balance::rock",
+      "result": "weight-standard",
+      "classification": "symbolic"
+    },
+    "canoe-net-fishing": {
+      "pair": "dugout-canoe::net",
+      "result": "food",
+      "classification": "symbolic"
+    },
+    "canoe-paddle-equipment": {
+      "pair": "dugout-canoe::tree",
+      "result": "paddle",
+      "classification": "symbolic"
+    },
+    "carbon-tempered-iron": {
+      "pair": "charcoal::iron",
+      "result": "steel",
+      "classification": "simplified-process"
+    },
+    "carried-trade": {
+      "pair": "cart::village",
+      "result": "trade",
+      "classification": "symbolic"
+    },
+    "cast-bronze-tool": {
+      "pair": "bronze::stone-tool",
+      "result": "bronze-tool",
+      "classification": "simplified-process"
+    },
+    "cast-sword": {
+      "pair": "bronze::mold",
+      "result": "sword",
+      "classification": "simplified-process"
+    },
+    "casting-mold": {
+      "pair": "anvil::clay",
+      "result": "mold",
+      "classification": "symbolic"
+    },
+    "charged-cloud": {
+      "pair": "cloud::spark",
+      "result": "storm",
+      "classification": "symbolic"
+    },
+    "charged-metal": {
+      "pair": "lightning::metal",
+      "result": "magnet",
+      "classification": "symbolic"
+    },
+    "charted-border": {
+      "pair": "law::map",
+      "result": "nation",
+      "classification": "symbolic"
+    },
+    "charted-voyage": {
+      "pair": "map::merchant",
+      "result": "voyage",
+      "classification": "symbolic"
+    },
+    "charted-world": {
+      "pair": "charcoal::papyrus",
+      "result": "map",
+      "classification": "simplified-process"
+    },
+    "chisel-worked-masonry": {
+      "pair": "iron-chisel::rock",
+      "result": "masonry",
+      "classification": "symbolic"
+    },
+    "city-archives": {
+      "pair": "town::writing",
+      "result": "archive",
+      "classification": "symbolic"
+    },
+    "city-of-texts": {
+      "pair": "archive::city",
+      "result": "library",
+      "classification": "symbolic"
+    },
+    "city-waterway": {
+      "pair": "city::stone",
+      "result": "aqueduct",
+      "classification": "symbolic"
+    },
+    "civic-membership": {
+      "pair": "human::law",
+      "result": "citizenship",
+      "classification": "symbolic"
+    },
+    "cleaned-bone": {
+      "pair": "meat::rock",
+      "result": "bone",
+      "classification": "simplified-process"
+    },
+    "codified-law": {
+      "pair": "seal::writing",
+      "result": "law",
+      "classification": "symbolic"
+    },
+    "coin-workshop": {
+      "pair": "coin::forge",
+      "result": "mint",
+      "classification": "symbolic"
+    },
+    "community-granary": {
+      "pair": "storage::village",
+      "result": "granary",
+      "classification": "symbolic"
+    },
+    "compared-birds": {
+      "pair": "bird::observation",
+      "result": "natural-classification",
+      "classification": "symbolic"
+    },
+    "concentrated-flame": {
+      "pair": "ember::ember",
+      "result": "heat",
+      "classification": "symbolic"
+    },
+    "connected-merchants": {
+      "pair": "merchant::road-network",
+      "result": "merchant-network",
+      "classification": "symbolic"
+    },
+    "connected-routes": {
+      "pair": "map::road",
+      "result": "road-network",
+      "classification": "symbolic"
+    },
+    "contained-fire": {
+      "pair": "ember::rock",
+      "result": "hearth",
+      "classification": "simplified-process"
+    },
+    "copied-manuscript": {
+      "pair": "scroll::writing",
+      "result": "manuscript",
+      "classification": "simplified-process"
+    },
+    "copper-heat-treatment": {
+      "pair": "copper::heat",
+      "result": "annealing",
+      "classification": "simplified-process"
+    },
+    "council-and-law": {
+      "pair": "forum::law",
+      "result": "senate",
+      "classification": "symbolic"
+    },
+    "crucible-bronze-casting": {
+      "pair": "bronze::crucible",
+      "result": "bronze-tool",
+      "classification": "simplified-process"
+    },
+    "crucible-copper": {
+      "pair": "copper-ore::crucible",
+      "result": "copper",
+      "classification": "simplified-process"
+    },
+    "cultivated-land": {
+      "pair": "land::stone-tool",
+      "result": "field",
+      "classification": "simplified-process"
+    },
+    "curved-carpentry-edge": {
+      "pair": "adze::iron-tool",
+      "result": "gouge",
+      "classification": "symbolic"
+    },
+    "curved-roof-design": {
+      "pair": "geometry::vault",
+      "result": "dome",
+      "classification": "symbolic"
+    },
+    "cut-canal": {
+      "pair": "irrigation::stone-tool",
+      "result": "canal",
+      "classification": "simplified-process"
+    },
+    "deep-root": {
+      "pair": "seed::soil",
+      "result": "tree",
+      "classification": "simplified-process"
+    },
+    "delegated-rule": {
+      "pair": "city::imperial-bureaucracy",
+      "result": "provincial-government",
+      "classification": "symbolic"
+    },
+    "distant-merchant": {
+      "pair": "human::trade",
+      "result": "merchant",
+      "classification": "symbolic"
+    },
+    "domed-bath-space": {
+      "pair": "concrete::dome",
+      "result": "public-bath",
+      "classification": "symbolic"
+    },
+    "drawn-chariot": {
+      "pair": "animal::cart",
+      "result": "chariot",
+      "classification": "symbolic"
+    },
+    "drying-sea": {
+      "pair": "sea::wind",
+      "result": "salt",
+      "classification": "material-process"
+    },
+    "dugout-voyage": {
+      "pair": "dugout-canoe::paddle",
+      "result": "voyage",
+      "classification": "symbolic"
+    },
+    "earth-color": {
+      "pair": "ash::tide",
+      "result": "pigment",
+      "classification": "simplified-process"
+    },
+    "encountered-ideas": {
+      "pair": "diplomatic-mission::knowledge",
+      "result": "cultural-exchange",
+      "classification": "symbolic"
+    },
+    "eruptive-fragments": {
+      "pair": "heat::rock",
+      "result": "volcanic-ash",
+      "classification": "symbolic"
+    },
+    "examined-argument": {
+      "pair": "knowledge::rhetoric",
+      "result": "logic",
+      "classification": "symbolic"
+    },
+    "examined-remains": {
+      "pair": "fossil::observation",
+      "result": "fossil-inquiry",
+      "classification": "symbolic"
+    },
+    "extended-arched-span": {
+      "pair": "arch::masonry",
+      "result": "vault",
+      "classification": "symbolic"
+    },
+    "falling-water": {
+      "pair": "cloud::tide",
+      "result": "rain",
+      "classification": "simplified-process"
+    },
+    "fertile-silt": {
+      "pair": "dust::tide",
+      "result": "soil",
+      "classification": "simplified-process"
+    },
+    "field-plow": {
+      "pair": "bronze-tool::field",
+      "result": "plow",
+      "classification": "symbolic"
+    },
+    "fired-brick-wall": {
+      "pair": "fired-brick::fired-brick",
+      "result": "wall",
+      "classification": "simplified-process"
+    },
+    "fired-building-unit": {
+      "pair": "brick::kiln",
+      "result": "fired-brick",
+      "classification": "simplified-process"
+    },
+    "fired-mud": {
+      "pair": "ember::mud",
+      "result": "brick",
+      "classification": "simplified-process"
+    },
+    "firing-workshop": {
+      "pair": "hearth::pottery",
+      "result": "kiln",
+      "classification": "symbolic"
+    },
+    "first-broth": {
+      "pair": "sea::stone",
+      "result": "primordial-soup",
+      "classification": "symbolic"
+    },
+    "first-camp": {
+      "pair": "human::land",
+      "result": "camp",
+      "classification": "symbolic"
+    },
+    "first-edge": {
+      "pair": "human::rock",
+      "result": "stone-tool",
+      "classification": "simplified-process"
+    },
+    "first-vapor": {
+      "pair": "ember::tide",
+      "result": "steam",
+      "classification": "material-process"
+    },
+    "first-wall": {
+      "pair": "brick::brick",
+      "result": "wall",
+      "classification": "simplified-process"
+    },
+    "flooded-land": {
+      "pair": "land::rain",
+      "result": "swamp",
+      "classification": "simplified-process"
+    },
+    "forest-fire": {
+      "pair": "forest::wildfire",
+      "result": "ash",
+      "classification": "material-process"
+    },
+    "forged-fastener": {
+      "pair": "blacksmith::iron",
+      "result": "nail",
+      "classification": "simplified-process"
+    },
+    "forged-tool": {
+      "pair": "forge::metal",
+      "result": "tool",
+      "classification": "simplified-process"
+    },
+    "forged-workshop": {
+      "pair": "bronze-tool::hearth",
+      "result": "forge",
+      "classification": "symbolic"
+    },
+    "fossilized-remains": {
+      "pair": "bone::rock",
+      "result": "fossil",
+      "classification": "symbolic"
+    },
+    "furnace-copper": {
+      "pair": "copper-ore::smelting-furnace",
+      "result": "copper",
+      "classification": "simplified-process"
+    },
+    "furnace-tin": {
+      "pair": "smelting-furnace::tin-ore",
+      "result": "tin",
+      "classification": "simplified-process"
+    },
+    "gathered-homes": {
+      "pair": "house::house",
+      "result": "village",
+      "classification": "symbolic"
+    },
+    "gathered-mist": {
+      "pair": "gale::mist",
+      "result": "cloud",
+      "classification": "simplified-process"
+    },
+    "gathered-scrolls": {
+      "pair": "scroll::scroll",
+      "result": "archive",
+      "classification": "symbolic"
+    },
+    "gathered-waters": {
+      "pair": "tide::tide",
+      "result": "sea",
+      "classification": "symbolic"
+    },
+    "geometric-dial-study": {
+      "pair": "geometry::sundial",
+      "result": "knowledge",
+      "classification": "symbolic"
+    },
+    "gouged-wooden-vessel": {
+      "pair": "gouge::timber",
+      "result": "boat",
+      "classification": "symbolic"
+    },
+    "green-answer": {
+      "pair": "soil::tide",
+      "result": "bloom",
+      "classification": "symbolic"
+    },
+    "green-cinders": {
+      "pair": "ember::plant",
+      "result": "ash",
+      "classification": "material-process"
+    },
+    "ground-glass": {
+      "pair": "glass::tool",
+      "result": "lens",
+      "classification": "simplified-process"
+    },
+    "guided-voyage": {
+      "pair": "boat::compass",
+      "result": "voyage",
+      "classification": "simplified-process"
+    },
+    "hafted-stone-axe": {
+      "pair": "cordage::stone-tool",
+      "result": "axe",
+      "classification": "symbolic"
+    },
+    "hammered-sword": {
+      "pair": "anvil::bronze-tool",
+      "result": "sword",
+      "classification": "simplified-process"
+    },
+    "hand-ground-flour": {
+      "pair": "crop::grinding-stone",
+      "result": "flour",
+      "classification": "material-process"
+    },
+    "hand-twisted-yarn": {
+      "pair": "fibre::human",
+      "result": "yarn",
+      "classification": "simplified-process"
+    },
+    "harbor-winding-gear": {
+      "pair": "anchor::winch",
+      "result": "harbor",
+      "classification": "symbolic"
+    },
+    "harvest-edge": {
+      "pair": "crop::iron-tool",
+      "result": "sickle",
+      "classification": "symbolic"
+    },
+    "harvested-forest-resin": {
+      "pair": "forest::stone-tool",
+      "result": "resin",
+      "classification": "symbolic"
+    },
+    "heated-water": {
+      "pair": "heat::tide",
+      "result": "steam",
+      "classification": "material-process"
+    },
+    "hollowed-tree-canoe": {
+      "pair": "axe::forest",
+      "result": "dugout-canoe",
+      "classification": "symbolic"
+    },
+    "human-expression": {
+      "pair": "human::pigment",
+      "result": "art",
+      "classification": "symbolic"
+    },
+    "hunted-meat": {
+      "pair": "animal::hunt",
+      "result": "meat",
+      "classification": "symbolic"
+    },
+    "impressed-clay": {
+      "pair": "clay::reed",
+      "result": "writing",
+      "classification": "simplified-process"
+    },
+    "inland-lake": {
+      "pair": "land::river",
+      "result": "lake",
+      "classification": "simplified-process"
+    },
+    "inscribed-clay-support": {
+      "pair": "clay::quill",
+      "result": "clay-tablet",
+      "classification": "simplified-process"
+    },
+    "interpreted-text": {
+      "pair": "logic::scroll",
+      "result": "commentary",
+      "classification": "symbolic"
+    },
+    "iron-specialist": {
+      "pair": "human::iron-tool",
+      "result": "blacksmith",
+      "classification": "symbolic"
+    },
+    "joined-cities": {
+      "pair": "city::city",
+      "result": "nation",
+      "classification": "symbolic"
+    },
+    "kept-flame": {
+      "pair": "brick::spark",
+      "result": "beacon",
+      "classification": "symbolic"
+    },
+    "kiln-mold": {
+      "pair": "clay::forge",
+      "result": "mold",
+      "classification": "simplified-process"
+    },
+    "kiln-work": {
+      "pair": "clay::ember",
+      "result": "brick",
+      "classification": "simplified-process"
+    },
+    "kindled-air": {
+      "pair": "ember::gale",
+      "result": "spark",
+      "classification": "symbolic"
+    },
+    "knotted-net": {
+      "pair": "cordage::reed",
+      "result": "net",
+      "classification": "simplified-process"
+    },
+    "lake-green": {
+      "pair": "lake::life",
+      "result": "algae",
+      "classification": "symbolic"
+    },
+    "lamplit-home": {
+      "pair": "house::lamp",
+      "result": "home",
+      "classification": "symbolic"
+    },
+    "lashed-boat": {
+      "pair": "cordage::tree",
+      "result": "boat",
+      "classification": "simplified-process"
+    },
+    "lawful-realm": {
+      "pair": "city::law",
+      "result": "nation",
+      "classification": "symbolic"
+    },
+    "levered-quarry-stone": {
+      "pair": "lever::rock",
+      "result": "quarry",
+      "classification": "symbolic"
+    },
+    "lime-and-sand": {
+      "pair": "sand::slaked-lime",
+      "result": "lime-mortar",
+      "classification": "simplified-process"
+    },
+    "line-fishing-food": {
+      "pair": "fish::fishhook",
+      "result": "food",
+      "classification": "symbolic"
+    },
+    "long-reach": {
+      "pair": "stone-tool::tree",
+      "result": "spear",
+      "classification": "simplified-process"
+    },
+    "loose-rock": {
+      "pair": "land::stone",
+      "result": "rock",
+      "classification": "symbolic"
+    },
+    "lyceum-studies": {
+      "pair": "academy::animal",
+      "result": "lyceum",
+      "classification": "symbolic"
+    },
+    "magnetic-north": {
+      "pair": "magnet::metal",
+      "result": "compass",
+      "classification": "symbolic"
+    },
+    "mapped-territory": {
+      "pair": "city::map",
+      "result": "nation",
+      "classification": "symbolic"
+    },
+    "marine-stone": {
+      "pair": "rock::sea",
+      "result": "limestone",
+      "classification": "simplified-process"
+    },
+    "maritime-trade": {
+      "pair": "harbor::merchant",
+      "result": "trade",
+      "classification": "symbolic"
+    },
+    "market-currency": {
+      "pair": "bronze::market",
+      "result": "coin",
+      "classification": "symbolic"
+    },
+    "market-surplus": {
+      "pair": "plow::trade",
+      "result": "town",
+      "classification": "symbolic"
+    },
+    "market-town": {
+      "pair": "trade::village",
+      "result": "town",
+      "classification": "symbolic"
+    },
+    "marsh-reed": {
+      "pair": "plant::swamp",
+      "result": "reed",
+      "classification": "symbolic"
+    },
+    "measured-heavens": {
+      "pair": "geometry::observation",
+      "result": "mathematical-astronomy",
+      "classification": "symbolic"
+    },
+    "metallurgical-vessel": {
+      "pair": "kiln::pottery",
+      "result": "crucible",
+      "classification": "symbolic"
+    },
+    "milled-crop": {
+      "pair": "crop::tool",
+      "result": "flour",
+      "classification": "material-process"
+    },
+    "mixed-dough": {
+      "pair": "flour::tide",
+      "result": "dough",
+      "classification": "material-process"
+    },
+    "molten-sand": {
+      "pair": "heat::sand",
+      "result": "glass",
+      "classification": "simplified-process"
+    },
+    "moving-life": {
+      "pair": "land::life",
+      "result": "animal",
+      "classification": "symbolic"
+    },
+    "muddy-vapor": {
+      "pair": "dust::steam",
+      "result": "mud",
+      "classification": "simplified-process"
+    },
+    "nature-and-record": {
+      "pair": "observation::scribe",
+      "result": "natural-philosophy",
+      "classification": "symbolic"
+    },
+    "north-memory": {
+      "pair": "gale::metal",
+      "result": "compass",
+      "classification": "symbolic"
+    },
+    "observed-shadow-time": {
+      "pair": "mathematical-astronomy::observation",
+      "result": "sundial",
+      "classification": "symbolic"
+    },
+    "observed-space": {
+      "pair": "map::observation",
+      "result": "geometry",
+      "classification": "symbolic"
+    },
+    "opened-road": {
+      "pair": "iron-tool::land",
+      "result": "road",
+      "classification": "simplified-process"
+    },
+    "opened-stone": {
+      "pair": "stone::stone-tool",
+      "result": "quarry",
+      "classification": "simplified-process"
+    },
+    "ordered-archive": {
+      "pair": "scribe::scroll",
+      "result": "archive",
+      "classification": "symbolic"
+    },
+    "ore-reduction-workshop": {
+      "pair": "charcoal::kiln",
+      "result": "smelting-furnace",
+      "classification": "symbolic"
+    },
+    "overland-caravans": {
+      "pair": "land::merchant",
+      "result": "caravan-route",
+      "classification": "symbolic"
+    },
+    "paddled-voyage": {
+      "pair": "boat::paddle",
+      "result": "voyage",
+      "classification": "symbolic"
+    },
+    "painted-rock": {
+      "pair": "art::rock",
+      "result": "cave-painting",
+      "classification": "simplified-process"
+    },
+    "plant-fibre": {
+      "pair": "plant::stone-tool",
+      "result": "fibre",
+      "classification": "simplified-process"
+    },
+    "plowed-field": {
+      "pair": "field::plow",
+      "result": "crop",
+      "classification": "simplified-process"
+    },
+    "plumbed-stonework": {
+      "pair": "plumb-line::rock",
+      "result": "masonry",
+      "classification": "symbolic"
+    },
+    "port-commerce": {
+      "pair": "city::harbor",
+      "result": "trade",
+      "classification": "symbolic"
+    },
+    "pozzolanic-building": {
+      "pair": "lime-mortar::volcanic-ash",
+      "result": "concrete",
+      "classification": "simplified-process"
+    },
+    "prepared-fibre-wick": {
+      "pair": "cordage::fibre",
+      "result": "wick",
+      "classification": "symbolic"
+    },
+    "prepared-grindstone": {
+      "pair": "rock::stone-tool",
+      "result": "grinding-stone",
+      "classification": "symbolic"
+    },
+    "prepared-harvest": {
+      "pair": "crop::heat",
+      "result": "food",
+      "classification": "simplified-process"
+    },
+    "prepared-leather": {
+      "pair": "ash::hide",
+      "result": "leather",
+      "classification": "simplified-process"
+    },
+    "prepared-resin-adhesive": {
+      "pair": "heat::resin",
+      "result": "adhesive",
+      "classification": "simplified-process"
+    },
+    "prepared-sail-textile": {
+      "pair": "boat::textile",
+      "result": "sailcloth",
+      "classification": "symbolic"
+    },
+    "pressed-reed": {
+      "pair": "reed::tool",
+      "result": "papyrus",
+      "classification": "simplified-process"
+    },
+    "public-persuasion": {
+      "pair": "agora::human",
+      "result": "rhetoric",
+      "classification": "symbolic"
+    },
+    "pulley-assisted-building": {
+      "pair": "pulley::quarry",
+      "result": "masonry",
+      "classification": "symbolic"
+    },
+    "questions-of-nature": {
+      "pair": "knowledge::observation",
+      "result": "natural-inquiry",
+      "classification": "symbolic"
+    },
+    "quickened-matter": {
+      "pair": "heat::primordial-soup",
+      "result": "life",
+      "classification": "symbolic"
+    },
+    "rain-cut-river": {
+      "pair": "rain::rock",
+      "result": "river",
+      "classification": "simplified-process"
+    },
+    "rain-fed-bloom": {
+      "pair": "rain::soil",
+      "result": "bloom",
+      "classification": "simplified-process"
+    },
+    "rainy-harvest": {
+      "pair": "field::rain",
+      "result": "crop",
+      "classification": "simplified-process"
+    },
+    "reasoned-maps": {
+      "pair": "geometry::map",
+      "result": "cartography",
+      "classification": "symbolic"
+    },
+    "reasoning-about-nature": {
+      "pair": "human::natural-inquiry",
+      "result": "natural-philosophy",
+      "classification": "symbolic"
+    },
+    "recognized-tin-ore": {
+      "pair": "quarry::rock",
+      "result": "tin-ore",
+      "classification": "symbolic"
+    },
+    "recorded-academy": {
+      "pair": "archive::scribe",
+      "result": "academy",
+      "classification": "symbolic"
+    },
+    "recorded-rule": {
+      "pair": "empire::scribe",
+      "result": "imperial-bureaucracy",
+      "classification": "symbolic"
+    },
+    "recorded-voyage": {
+      "pair": "archive::voyage",
+      "result": "map",
+      "classification": "symbolic"
+    },
+    "reduced-tin-ore": {
+      "pair": "charcoal::tin-ore",
+      "result": "tin",
+      "classification": "simplified-process"
+    },
+    "refined-ink": {
+      "pair": "charcoal::pigment",
+      "result": "ink",
+      "classification": "simplified-process"
+    },
+    "regulated-cargo": {
+      "pair": "law::maritime-trade",
+      "result": "customs-duty",
+      "classification": "symbolic"
+    },
+    "reinforced-wagon": {
+      "pair": "cart::nail",
+      "result": "wagon",
+      "classification": "symbolic"
+    },
+    "remembered-direction": {
+      "pair": "human::wind",
+      "result": "compass",
+      "classification": "symbolic"
+    },
+    "remembered-past": {
+      "pair": "knowledge::scribe",
+      "result": "historical-writing",
+      "classification": "symbolic"
+    },
+    "renewed-earth": {
+      "pair": "ash::soil",
+      "result": "bloom",
+      "classification": "simplified-process"
+    },
+    "republican-institutions": {
+      "pair": "city::senate",
+      "result": "republic",
+      "classification": "symbolic"
+    },
+    "rigged-sailcloth": {
+      "pair": "cordage::sailcloth",
+      "result": "sail",
+      "classification": "simplified-process"
+    },
+    "rising-city": {
+      "pair": "masonry::village",
+      "result": "city",
+      "classification": "symbolic"
+    },
+    "river-driven-wheel": {
+      "pair": "river::wheel",
+      "result": "waterwheel",
+      "classification": "symbolic"
+    },
+    "roads-of-empire": {
+      "pair": "nation::road",
+      "result": "empire",
+      "classification": "symbolic"
+    },
+    "roadside-market": {
+      "pair": "road::town",
+      "result": "market",
+      "classification": "symbolic"
+    },
+    "roasted-meat": {
+      "pair": "ember::meat",
+      "result": "cooked-meat",
+      "classification": "material-process"
+    },
+    "roman-civic-space": {
+      "pair": "agora::law",
+      "result": "forum",
+      "classification": "symbolic"
+    },
+    "rooted-life": {
+      "pair": "life::stone",
+      "result": "plant",
+      "classification": "symbolic"
+    },
+    "rope-guiding-wheel": {
+      "pair": "cordage::wheel",
+      "result": "pulley",
+      "classification": "symbolic"
+    },
+    "rope-winding-winch": {
+      "pair": "cordage::lever",
+      "result": "winch",
+      "classification": "symbolic"
+    },
+    "rotary-flour": {
+      "pair": "crop::rotary-quern",
+      "result": "flour",
+      "classification": "material-process"
+    },
+    "rotating-grindstone": {
+      "pair": "rock::wheel",
+      "result": "rotary-quern",
+      "classification": "symbolic"
+    },
+    "rotating-pottery-workshop": {
+      "pair": "pottery::wheel",
+      "result": "pottery-wheel",
+      "classification": "symbolic"
+    },
+    "rotating-water-lift": {
+      "pair": "irrigation::lathe",
+      "result": "water-screw",
+      "classification": "symbolic"
+    },
+    "salt-preserved-meat": {
+      "pair": "meat::salt",
+      "result": "salted-meat",
+      "classification": "simplified-process"
+    },
+    "sawn-timber": {
+      "pair": "saw::tree",
+      "result": "timber",
+      "classification": "material-process"
+    },
+    "scattered-bloom": {
+      "pair": "bloom::wind",
+      "result": "seed",
+      "classification": "simplified-process"
+    },
+    "screw-lifted-irrigation": {
+      "pair": "river::water-screw",
+      "result": "irrigation",
+      "classification": "symbolic"
+    },
+    "scribe-quill": {
+      "pair": "animal::scribe",
+      "result": "quill",
+      "classification": "symbolic"
+    },
+    "sea-mist": {
+      "pair": "gale::sea",
+      "result": "mist",
+      "classification": "simplified-process"
+    },
+    "served-food": {
+      "pair": "food::pottery",
+      "result": "meal",
+      "classification": "symbolic"
+    },
+    "settled-fields": {
+      "pair": "field::house",
+      "result": "village",
+      "classification": "symbolic"
+    },
+    "settled-hearth": {
+      "pair": "hearth::shelter",
+      "result": "home",
+      "classification": "symbolic"
+    },
+    "sewn-hide-clothing": {
+      "pair": "hide::sewing",
+      "result": "clothing",
+      "classification": "simplified-process"
+    },
+    "shaped-clay": {
+      "pair": "clay::hearth",
+      "result": "pottery",
+      "classification": "simplified-process"
+    },
+    "shaped-purpose": {
+      "pair": "metal::stone-tool",
+      "result": "tool",
+      "classification": "simplified-process"
+    },
+    "shaped-wooden-shelter": {
+      "pair": "adze::tree",
+      "result": "shelter",
+      "classification": "symbolic"
+    },
+    "shaped-writing-reed": {
+      "pair": "reed::scribe",
+      "result": "quill",
+      "classification": "simplified-process"
+    },
+    "shared-learning": {
+      "pair": "archive::human",
+      "result": "knowledge",
+      "classification": "symbolic"
+    },
+    "sheltered-colonnade": {
+      "pair": "agora::masonry",
+      "result": "stoa",
+      "classification": "symbolic"
+    },
+    "sheltered-harbor": {
+      "pair": "sea::village",
+      "result": "harbor",
+      "classification": "symbolic"
+    },
+    "sheltered-space": {
+      "pair": "wall::wall",
+      "result": "house",
+      "classification": "symbolic"
+    },
+    "shore-sand": {
+      "pair": "dust::sea",
+      "result": "sand",
+      "classification": "simplified-process"
+    },
+    "sky-quarrel": {
+      "pair": "gale::spark",
+      "result": "storm",
+      "classification": "symbolic"
+    },
+    "slaked-quicklime": {
+      "pair": "quicklime::tide",
+      "result": "slaked-lime",
+      "classification": "material-process"
+    },
+    "smelted-copper": {
+      "pair": "copper-ore::ember",
+      "result": "copper",
+      "classification": "simplified-process"
+    },
+    "smelted-iron": {
+      "pair": "bloomery::iron-ore",
+      "result": "iron",
+      "classification": "simplified-process"
+    },
+    "smelting-air": {
+      "pair": "gale::hide",
+      "result": "bellows",
+      "classification": "simplified-process"
+    },
+    "sown-field": {
+      "pair": "field::seed",
+      "result": "crop",
+      "classification": "simplified-process"
+    },
+    "spanning-masonry": {
+      "pair": "aqueduct::masonry",
+      "result": "arch",
+      "classification": "symbolic"
+    },
+    "spanning-road": {
+      "pair": "road::timber",
+      "result": "bridge",
+      "classification": "simplified-process"
+    },
+    "spear-hunt": {
+      "pair": "animal::spear",
+      "result": "hunt",
+      "classification": "symbolic"
+    },
+    "specialized-iron-edge": {
+      "pair": "iron-tool::rock",
+      "result": "iron-chisel",
+      "classification": "symbolic"
+    },
+    "spinning-tool": {
+      "pair": "fibre::stone-tool",
+      "result": "spindle",
+      "classification": "symbolic"
+    },
+    "split-construction-timber": {
+      "pair": "tree::wedge",
+      "result": "timber",
+      "classification": "simplified-process"
+    },
+    "stationary-fish-barrier": {
+      "pair": "basket::river",
+      "result": "fishing-weir",
+      "classification": "symbolic"
+    },
+    "stitched-material": {
+      "pair": "fibre::needle",
+      "result": "sewing",
+      "classification": "simplified-process"
+    },
+    "stitched-woven-clothing": {
+      "pair": "needle::textile",
+      "result": "clothing",
+      "classification": "simplified-process"
+    },
+    "stonecraft": {
+      "pair": "quarry::tool",
+      "result": "masonry",
+      "classification": "simplified-process"
+    },
+    "stored-harvest": {
+      "pair": "basket::crop",
+      "result": "storage",
+      "classification": "simplified-process"
+    },
+    "stored-salted-provisions": {
+      "pair": "pottery::salted-meat",
+      "result": "storage",
+      "classification": "symbolic"
+    },
+    "storm-bolt": {
+      "pair": "ember::storm",
+      "result": "lightning",
+      "classification": "symbolic"
+    },
+    "studied-birds": {
+      "pair": "bird::natural-inquiry",
+      "result": "bird-inquiry",
+      "classification": "symbolic"
+    },
+    "sun-warmed-sea": {
+      "pair": "heat::sea",
+      "result": "primordial-soup",
+      "classification": "symbolic"
+    },
+    "supplied-bathing": {
+      "pair": "aqueduct::heat",
+      "result": "public-bath",
+      "classification": "symbolic"
+    },
+    "supported-timber-lever": {
+      "pair": "rock::timber",
+      "result": "lever",
+      "classification": "symbolic"
+    },
+    "surveyed-world": {
+      "pair": "compass::lens",
+      "result": "map",
+      "classification": "symbolic"
+    },
+    "suspended-vertical-reference": {
+      "pair": "cordage::rock",
+      "result": "plumb-line",
+      "classification": "symbolic"
+    },
+    "swamp-broth": {
+      "pair": "heat::swamp",
+      "result": "primordial-soup",
+      "classification": "symbolic"
+    },
+    "swimming-life": {
+      "pair": "algae::animal",
+      "result": "fish",
+      "classification": "symbolic"
+    },
+    "threaded-frame": {
+      "pair": "fibre::tree",
+      "result": "loom",
+      "classification": "simplified-process"
+    },
+    "tidal-marsh": {
+      "pair": "sea::soil",
+      "result": "swamp",
+      "classification": "simplified-process"
+    },
+    "tied-hide": {
+      "pair": "cordage::hide",
+      "result": "clothing",
+      "classification": "simplified-process"
+    },
+    "tied-tent": {
+      "pair": "cordage::leather",
+      "result": "tent",
+      "classification": "simplified-process"
+    },
+    "toothed-steel": {
+      "pair": "blacksmith::steel",
+      "result": "saw",
+      "classification": "simplified-process"
+    },
+    "trading-agora": {
+      "pair": "city::trade",
+      "result": "agora",
+      "classification": "symbolic"
+    },
+    "trained-scribe": {
+      "pair": "human::writing",
+      "result": "scribe",
+      "classification": "symbolic"
+    },
+    "transport-amphora": {
+      "pair": "pottery::trade",
+      "result": "amphora",
+      "classification": "symbolic"
+    },
+    "transverse-woodworking-edge": {
+      "pair": "axe::stone-tool",
+      "result": "adze",
+      "classification": "symbolic"
+    },
+    "turned-wheel": {
+      "pair": "rock::tool",
+      "result": "wheel",
+      "classification": "symbolic"
+    },
+    "turning-workshop": {
+      "pair": "timber::wheel",
+      "result": "lathe",
+      "classification": "symbolic"
+    },
+    "twisted-fibre": {
+      "pair": "fibre::fibre",
+      "result": "cordage",
+      "classification": "material-process"
+    },
+    "twisted-yarn": {
+      "pair": "fibre::spindle",
+      "result": "yarn",
+      "classification": "simplified-process"
+    },
+    "vaulted-bath-space": {
+      "pair": "concrete::vault",
+      "result": "public-bath",
+      "classification": "symbolic"
+    },
+    "vein-of-ore": {
+      "pair": "ember::stone",
+      "result": "metal",
+      "classification": "symbolic"
+    },
+    "warmed-mist": {
+      "pair": "heat::mist",
+      "result": "steam",
+      "classification": "material-process"
+    },
+    "washed-tin": {
+      "pair": "quarry::tide",
+      "result": "tin",
+      "classification": "simplified-process"
+    },
+    "water-powered-milling": {
+      "pair": "rotary-quern::waterwheel",
+      "result": "watermill",
+      "classification": "simplified-process"
+    },
+    "watered-fields": {
+      "pair": "field::river",
+      "result": "irrigation",
+      "classification": "simplified-process"
+    },
+    "watered-land": {
+      "pair": "land::tide",
+      "result": "soil",
+      "classification": "simplified-process"
+    },
+    "watermill-flour": {
+      "pair": "crop::watermill",
+      "result": "flour",
+      "classification": "simplified-process"
+    },
+    "waterside-stem": {
+      "pair": "plant::tide",
+      "result": "reed",
+      "classification": "symbolic"
+    },
+    "waxed-writing-board": {
+      "pair": "timber::writing",
+      "result": "wax-tablet",
+      "classification": "symbolic"
+    },
+    "weathered-stone": {
+      "pair": "gale::stone",
+      "result": "dust",
+      "classification": "simplified-process"
+    },
+    "weighted-anchor": {
+      "pair": "boat::metal",
+      "result": "anchor",
+      "classification": "symbolic"
+    },
+    "weighted-loom-equipment": {
+      "pair": "clay::loom",
+      "result": "loom-weight",
+      "classification": "symbolic"
+    },
+    "weighted-warp-weaving": {
+      "pair": "loom-weight::yarn",
+      "result": "textile",
+      "classification": "simplified-process"
+    },
+    "weir-fishing-food": {
+      "pair": "fish::fishing-weir",
+      "result": "food",
+      "classification": "symbolic"
+    },
+    "wheel-assisted-pottery": {
+      "pair": "clay::pottery-wheel",
+      "result": "pottery",
+      "classification": "simplified-process"
+    },
+    "wheeled-cart": {
+      "pair": "tree::wheel",
+      "result": "cart",
+      "classification": "simplified-process"
+    },
+    "wicked-pottery-lamp": {
+      "pair": "pottery::wick",
+      "result": "lamp",
+      "classification": "simplified-process"
+    },
+    "wind-fed-fire": {
+      "pair": "ember::wind",
+      "result": "wildfire",
+      "classification": "simplified-process"
+    },
+    "windblown-sand": {
+      "pair": "sand::wind",
+      "result": "dust",
+      "classification": "simplified-process"
+    },
+    "windborne-future": {
+      "pair": "forest::wind",
+      "result": "seed",
+      "classification": "simplified-process"
+    },
+    "windborne-voyage": {
+      "pair": "boat::sail",
+      "result": "voyage",
+      "classification": "simplified-process"
+    },
+    "wooden-shelter": {
+      "pair": "camp::tree",
+      "result": "shelter",
+      "classification": "simplified-process"
+    },
+    "wooden-splitting-tool": {
+      "pair": "axe::tree",
+      "result": "wedge",
+      "classification": "simplified-process"
+    },
+    "woodland-rise": {
+      "pair": "land::plant",
+      "result": "forest",
+      "classification": "symbolic"
+    },
+    "worked-hide": {
+      "pair": "animal::rock",
+      "result": "hide",
+      "classification": "simplified-process"
+    },
+    "worked-iron": {
+      "pair": "anvil::iron",
+      "result": "iron-tool",
+      "classification": "simplified-process"
+    },
+    "woven-reeds": {
+      "pair": "reed::stone-tool",
+      "result": "basket",
+      "classification": "simplified-process"
+    },
+    "woven-sail": {
+      "pair": "fibre::hide",
+      "result": "sail",
+      "classification": "simplified-process"
+    },
+    "woven-textile": {
+      "pair": "fibre::loom",
+      "result": "textile",
+      "classification": "material-process"
+    },
+    "woven-yarn": {
+      "pair": "loom::yarn",
+      "result": "textile",
+      "classification": "simplified-process"
+    },
+    "written-marks": {
+      "pair": "papyrus::pigment",
+      "result": "writing",
+      "classification": "simplified-process"
+    },
+    "written-script": {
+      "pair": "ink::quill",
+      "result": "writing",
+      "classification": "simplified-process"
+    },
+    "yielding-earth": {
+      "pair": "stone::tide",
+      "result": "clay",
+      "classification": "simplified-process"
+    }
+  },
+  "ages": {
+    "first-light": {
+      "unlockRequires": [],
+      "grants": [],
+      "landmarkIds": [
+        "life",
+        "land",
+        "tree",
+        "rock",
+        "animal"
+      ],
+      "discoveryGoal": 18
+    },
+    "stone-age": {
+      "unlockRequires": [
+        "life",
+        "land",
+        "tree",
+        "rock",
+        "animal"
+      ],
+      "grants": [
+        "human"
+      ],
+      "landmarkIds": [
+        "stone-tool",
+        "hearth",
+        "art",
+        "village"
+      ],
+      "discoveryGoal": 16
+    },
+    "bronze-age": {
+      "unlockRequires": [
+        "village",
+        "pottery",
+        "metal",
+        "quarry"
+      ],
+      "grants": [
+        "copper-ore"
+      ],
+      "landmarkIds": [
+        "bronze",
+        "wheel",
+        "writing",
+        "city",
+        "forge",
+        "law",
+        "voyage"
+      ],
+      "discoveryGoal": 23
+    },
+    "iron-age": {
+      "unlockRequires": [
+        "bronze",
+        "forge",
+        "law",
+        "city"
+      ],
+      "grants": [
+        "iron-ore"
+      ],
+      "landmarkIds": [
+        "iron",
+        "iron-tool",
+        "road",
+        "market"
+      ],
+      "discoveryGoal": 6
+    },
+    "classical-antiquity": {
+      "unlockRequires": [
+        "iron",
+        "iron-tool",
+        "road",
+        "market"
+      ],
+      "grants": [],
+      "landmarkIds": [
+        "agora",
+        "academy",
+        "lyceum",
+        "natural-philosophy",
+        "fossil-inquiry"
+      ],
+      "discoveryGoal": 6
+    }
+  },
+  "historyIds": [
+    "academy",
+    "adhesive",
+    "adze",
+    "agora",
+    "alphabet",
+    "amphitheater",
+    "amphora",
+    "anchor",
+    "annealing",
+    "aqueduct",
+    "arch",
+    "archive",
+    "axe",
+    "balance",
+    "basket",
+    "bellows",
+    "bird",
+    "bird-inquiry",
+    "blacksmith",
+    "bloomery",
+    "boat",
+    "bone",
+    "bread",
+    "brick",
+    "bronze",
+    "bronze-tool",
+    "canal",
+    "caravan-route",
+    "cart",
+    "cartography",
+    "cave-painting",
+    "chariot",
+    "citizenship",
+    "clay",
+    "clay-tablet",
+    "clinical-observation",
+    "clothing",
+    "cloud",
+    "coin",
+    "coinage",
+    "commentary",
+    "compass",
+    "concrete",
+    "copper",
+    "copper-ore",
+    "cordage",
+    "crop",
+    "crucible",
+    "cultural-exchange",
+    "customs-duty",
+    "diplomatic-mission",
+    "dome",
+    "dugout-canoe",
+    "ember",
+    "fibre",
+    "fired-brick",
+    "fishhook",
+    "fishing-weir",
+    "flour",
+    "food",
+    "forge",
+    "forum",
+    "fossil",
+    "fossil-collection",
+    "fossil-inquiry",
+    "gale",
+    "geometry",
+    "glass",
+    "gouge",
+    "granary",
+    "grinding-stone",
+    "harbor",
+    "hearth",
+    "hide",
+    "historical-writing",
+    "house",
+    "imperial-bureaucracy",
+    "ink",
+    "iron",
+    "iron-chisel",
+    "iron-ore",
+    "iron-tool",
+    "irrigation",
+    "kiln",
+    "knowledge",
+    "lamp",
+    "lathe",
+    "law",
+    "lens",
+    "lever",
+    "library",
+    "lightning",
+    "lime-mortar",
+    "limestone",
+    "logic",
+    "loom",
+    "loom-weight",
+    "lyceum",
+    "map",
+    "maritime-trade",
+    "market",
+    "masonry",
+    "mathematical-astronomy",
+    "meat",
+    "merchant",
+    "merchant-network",
+    "metal",
+    "mint",
+    "mist",
+    "mold",
+    "mud",
+    "nation",
+    "natural-classification",
+    "natural-inquiry",
+    "natural-philosophy",
+    "needle",
+    "net",
+    "observation",
+    "paddle",
+    "papyrus",
+    "pigment",
+    "plow",
+    "plumb-line",
+    "pottery",
+    "pottery-wheel",
+    "provincial-government",
+    "public-bath",
+    "pulley",
+    "quarry",
+    "quicklime",
+    "quill",
+    "rain",
+    "republic",
+    "resin",
+    "rhetoric",
+    "road",
+    "road-network",
+    "rock",
+    "rotary-quern",
+    "sail",
+    "sailcloth",
+    "salt",
+    "salted-meat",
+    "sand",
+    "scribe",
+    "scroll",
+    "sea",
+    "seal",
+    "sealed-tablet",
+    "senate",
+    "sewing",
+    "sickle",
+    "slaked-lime",
+    "smelting-furnace",
+    "soil",
+    "spindle",
+    "steam",
+    "stoa",
+    "stone",
+    "stone-tool",
+    "storage",
+    "sundial",
+    "textile",
+    "tide",
+    "timber",
+    "tin",
+    "tin-ore",
+    "trade",
+    "tree",
+    "vault",
+    "volcanic-ash",
+    "water-screw",
+    "watermill",
+    "waterwheel",
+    "wax-tablet",
+    "wedge",
+    "weight-standard",
+    "wheel",
+    "wick",
+    "winch",
+    "writing",
+    "yarn"
+  ],
+  "sources": {
+    "aha-amphora-trade": "verified",
+    "aia-jortveit-hook": "verified",
+    "alexandria-loom-weights": "verified",
+    "antrea-net-environment": "verified",
+    "ascsa-agora": "verified",
+    "ba-reed-pen": "verified",
+    "bakker-wheeled-vehicles": "verified",
+    "barbegal-carbonates": "verified",
+    "barbegal-hydraulics": "verified",
+    "bc-carbonate-rocks": "verified",
+    "bc-clastic-sediment": "verified",
+    "bc-magma-crystallization": "verified",
+    "bc-metal-deposits": "verified",
+    "bc-rock-cycle": "verified",
+    "bc-soil-formation": "verified",
+    "berg-potters-wheel": "verified",
+    "blombos-ochre-workshop": "verified",
+    "bm-nimrud": "verified",
+    "bm-scribal-palette": "pending",
+    "bmcr-asian-customs": "verified",
+    "bmimages-world-tablet": "verified",
+    "cdli-ur-namma-collection": "verified",
+    "columbia-examinations": "verified",
+    "csu-asoka-edicts": "verified",
+    "dhra-predomestication-storage": "verified",
+    "drents-pesse-canoe": "verified",
+    "el-argar-crucible": "verified",
+    "epa-lime-manufacturing": "verified",
+    "eretz-copper-furnaces": "verified",
+    "flintbek-cart-tracks": "verified",
+    "friesem-lime-plaster": "verified",
+    "gem-plumb-level": "verified",
+    "getty-metallography": "verified",
+    "girsu-canal-radiocarbon": "verified",
+    "hallstatt-meat-industry": "verified",
+    "hamburg-papyrus-support": "verified",
+    "harappa-brick-summary": "verified",
+    "harappa-kiln-summary": "verified",
+    "harappa-weight-comparison": "verified",
+    "harappa-weight-series": "verified",
+    "herodotus-egypt-shells": "verified",
+    "herodotus-winged-serpents": "verified",
+    "iaa-murabbaat-basket-briefing": "verified",
+    "iaa-murabbaat-cave-four-chapter": "pending",
+    "iberian-crucible-smelting": "verified",
+    "ifao-wadi-el-jarf": "verified",
+    "indus-brick-chronology": "verified",
+    "isac-fortification": "verified",
+    "isac-nippur-neighborhoods": "verified",
+    "krakow-bronocice-vase": "verified",
+    "latium-resin-hafting": "verified",
+    "lindner-steppe-chariots": "verified",
+    "louvre-hammurabi-stele": "verified",
+    "louvre-tablet-envelope": "verified",
+    "mactutor-aryabhata": "verified",
+    "mactutor-euclid": "verified",
+    "mactutor-nine-chapters": "verified",
+    "mactutor-ptolemy": "verified",
+    "mactutor-sulbasutras": "verified",
+    "manchester-palmyra-tariff": "verified",
+    "maras-cord-fragment": "verified",
+    "met-amphora-bronze": "verified",
+    "met-barley-account": "verified",
+    "met-glass-vase": "verified",
+    "met-lisht-plumb-bob": "verified",
+    "met-scribe-palette": "verified",
+    "met-tawilan-iron-sickle": "verified",
+    "met-transport-amphora": "verified",
+    "mgml-wheel-axle": "verified",
+    "mit-aristotle-animals": "verified",
+    "mit-aristotle-animals-one": "verified",
+    "mit-aristotle-elements": "verified",
+    "mpm-oil-lamps": "verified",
+    "mycenae-fossil-study": "verified",
+    "natmus-broksoe-dugout": "verified",
+    "natmus-stone-age-paddles": "verified",
+    "nhm-bird-evolution": "verified",
+    "nhm-dinosaur-extinction": "verified",
+    "nhm-first-birds": "verified",
+    "nhm-fossil-formation": "verified",
+    "nhm-fossils": "verified",
+    "nhm-hallstatt-picks": "verified",
+    "nlm-smith-papyrus": "verified",
+    "northampton-quern": "verified",
+    "nps-bloomery": "verified",
+    "nws-lightning-overview": "verified",
+    "ohalo-brush-hut-study": "verified",
+    "ohalo-composite-sickles": "verified",
+    "openstax-bone-structure": "verified",
+    "openstax-combustion": "verified",
+    "openstax-matter": "verified",
+    "openstax-woody-stems": "verified",
+    "oracc-cuneiform-clay": "verified",
+    "oracc-writing-media": "verified",
+    "penn-alphabet": "verified",
+    "penn-metallurgy": "verified",
+    "penn-nippur-field-map": "verified",
+    "penn-tin": "verified",
+    "plos-la-prele-needles": "verified",
+    "pnas-paleolithic-grinding": "verified",
+    "prehistoric-bread": "verified",
+    "rbi-ancient-coins": "verified",
+    "rmg-compass": "verified",
+    "rmg-wayfinding": "verified",
+    "roman-hot-mixing": "verified",
+    "sardis-early-coins": "verified",
+    "sep-aristotle": "verified",
+    "sep-aristotle-logic": "verified",
+    "sep-aristotle-politics": "verified",
+    "sep-aristotle-rhetoric": "verified",
+    "sep-chinese-metaphysics": "verified",
+    "sep-empedocles": "verified",
+    "sep-mohist-canons": "verified",
+    "sep-naturalism-india": "verified",
+    "sep-philosophy-chemistry": "verified",
+    "sep-presocratics": "verified",
+    "shanghai-numismatics": "verified",
+    "sibudu-compound-adhesives": "verified",
+    "sion-ploughing": "verified",
+    "sitry-lathe-pivots": "verified",
+    "smithsonian-cultivation": "verified",
+    "smithsonian-glass-bowl": "verified",
+    "smithsonian-hearths": "verified",
+    "smithsonian-ostrich": "verified",
+    "smithsonian-stone-tools": "verified",
+    "stone-tools-adze": "verified",
+    "sulawesi-scene-2024": "verified",
+    "sulawesi-stencils-2014": "verified",
+    "sweet-track": "verified",
+    "syltholm-fishing-structures": "verified",
+    "tallet-marouard-jarf-anchors": "verified",
+    "tebtunis-ink-analysis": "verified",
+    "tel-tsaf-metallurgy": "verified",
+    "topoi-babylonian-astronomy": "verified",
+    "ucl-metal-casting": "verified",
+    "ucl-pottery-kilns": "verified",
+    "ucl-pottery-production": "verified",
+    "ucl-quarries": "verified",
+    "ucl-textile-other-uses": "verified",
+    "ucl-textile-tools": "verified",
+    "um-papyrus": "verified",
+    "unesco-lumbini": "verified",
+    "unesco-persian-qanat": "verified",
+    "usgs-clays": "verified",
+    "usgs-condensation": "verified",
+    "usgs-evaporation": "verified",
+    "usgs-precipitation": "verified",
+    "usgs-tin-resource": "verified",
+    "usgs-volcanic-ash": "verified",
+    "usgs-water-cycle": "verified",
+    "va-woodturning": "verified",
+    "vitruvius-levers": "verified",
+    "vitruvius-machines": "verified",
+    "vitruvius-sundials": "verified",
+    "vitruvius-watermills": "verified",
+    "waikato-carbonate-chemistry": "verified",
+    "waikato-lime-chemical": "verified",
+    "wales-glascoed-bronze-sickle": "verified",
+    "wales-iron-carpentry": "verified",
+    "wales-iron-chisel": "verified",
+    "whe-alchemy": "verified",
+    "whe-amphitheatre": "verified",
+    "whe-aqueduct": "verified",
+    "whe-babylonian-map": "verified",
+    "whe-behistun": "verified",
+    "whe-etruscan-architecture": "verified",
+    "whe-greek-archaic": "verified",
+    "whe-greek-architecture": "verified",
+    "whe-greek-coinage": "verified",
+    "whe-hellenistic-period": "verified",
+    "whe-herodotus": "verified",
+    "whe-library-alexandria": "verified",
+    "whe-library-ashurbanipal": "verified",
+    "whe-persian-governor": "verified",
+    "whe-qin": "verified",
+    "whe-roman-architecture": "verified",
+    "whe-roman-baths": "verified",
+    "whe-roman-coinage": "verified",
+    "whe-roman-engineering": "verified",
+    "whe-roman-forum": "verified",
+    "whe-roman-government": "verified",
+    "whe-roman-republic": "verified",
+    "whe-roman-roads": "verified",
+    "whe-roman-senate": "verified",
+    "whe-roman-trade": "verified",
+    "whe-silk-road": "verified",
+    "whe-sima-qian": "verified",
+    "whe-trade": "verified",
+    "whe-uruk": "verified",
+    "witton-hing-griffin": "verified",
+    "writing-origins": "verified",
+    "xianrendong-pottery": "verified"
+  },
+  "fingerprints": {
+    "elements": "c1685e2b627827a98d306c172f3912429307a55f4b3fd1986d0468847d423d36",
+    "recipes": "1eb3ee6110673df2e3c12f1a650514e9517dd49251e4713c4672b1754ea63a04",
+    "eras": "3d526226733e65e43b32c5bea4722fc0ab3629b90a152164b04f59edb4c63884",
+    "collections": "b20aca4746af9d8ecb130655e3ce55da7235e6085ed5507e8078cf8fd3923d29",
+    "challenges": "8dd980ca91cd1f6592b797023c4fafdd7acebbafba3845ffb97e8dbf4ad2c0b1",
+    "histories": "4e9d65aee8fe652b811bd70d3a565d85dea735e89701470675431b10ac893a9c",
+    "sources": "d86d2743303ba6a97e215b9bd13c4bc85d787b0a2399baa4f956f4d3625ea02a",
+    "recipeReviews": "4f6bd51e78c08510e2247c53f48cf649f3b55fae08d5f189871b772883f21df4"
+  }
+}

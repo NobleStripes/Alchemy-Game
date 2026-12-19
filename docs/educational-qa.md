@@ -73,7 +73,7 @@ The earlier 17 October 2026 run compared actual 215/270 and 225/291 snapshots:
 
 Warmup, JIT, GC and shared-machine load affect these observations. Shelf and Guide queries now reuse catalog indexes through [memoized selectors](../src/game/state/selectors.ts); no player progress is stored in the catalog. Re-measure after subsequent batches; keep the existing 500 kB build warning threshold and review research chunks as histories grow. Vitest reports its benchmark API as experimental; that warning does not affect production behavior.
 
-The [next gated milestone](catalog-plan.md#paired-element-and-research-milestones) is **235 discoveries / at least 167 histories**, paired with ten original-gap histories, before proceeding to 250/197. It approves no deferred candidate or unsupported claim.
+The [paired milestone](catalog-plan.md#paired-element-and-research-milestones) reached 235/167 with ten original-gap histories. The later Atlas update reached 235/182. The 250/197 target now needs 15 more histories to reach 197, not the 30 required at the earlier checkpoint. It approves no deferred candidate or unsupported claim.
 
 ### Additional recipe connections and research sign-off
 

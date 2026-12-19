@@ -1,12 +1,12 @@
 import { coreRuntimeCatalog as catalog } from '../../src/game/content/runtimeCatalog.ts'
-import { findReachableContent } from '../../src/game/engine/validateContent.ts'
+import { analyzeReachability } from '../../src/game/engine/analyzeReachability.ts'
 import { analyzeGraph, individuallyOptional } from './graphAnalysis.ts'
 import { recipeMetrics } from './recipeMetrics.ts'
 
 export function catalogMetrics() {
   const graph = analyzeGraph()
   const { selfCombinationIds, multipleRouteResultIds } = recipeMetrics().lists
-  const { reachable } = findReachableContent(catalog.elements, catalog.recipes, catalog.eras)
+  const { reachable } = analyzeReachability(catalog.elements, catalog.recipes, catalog.eras)
   const optional = graph.errors.length ? null : individuallyOptional(catalog)
   const elementIds = [...catalog.elementsById.keys()].sort()
   const recipeIds = [...catalog.recipesById.keys()].sort()

@@ -21,7 +21,7 @@ The [campaign characterization tests](../src/game/state/useGameStore.test.ts) di
 
 For real-browser regression checks, install Chromium with `npx playwright install chromium`, then run `npm run test:e2e`. The suite builds a production preview with isolated browser storage. It plays all 311 formulas from a fresh campaign, checks all five age and collection receipts, completes all twelve isolated challenges, exercises pointer/keyboard dragging and touch selection, and checks desktop/short-mobile layouts, reduced motion, cross-tab updates, save-error recovery and actual backup restoration. It does not use a player profile or a deployed save. Chromium touch emulation is not physical-device or cross-browser verification.
 
-Phase 9 also verifies the fifth-age selector, keyboard activation, per-age discovery/category/formula counters, optional collection views, and Age V gate reconciliation for saves from versions 1 through 7. The age row scrolls without clipping its first button when all five ages exceed the available width.
+The original Age V compatibility tests also verify the fifth-age selector, keyboard activation, per-age discovery/category/formula counters, optional collection views, and Age V gate reconciliation for saves from versions 1 through 7. The age row scrolls without clipping its first button when all five ages exceed the available width.
 
 Production builds separate dependencies and static Atlas research into vendor, research-content and craft-research-content chunks using Vite's Rolldown configuration. The research appendix preserves complete articles while keeping individual chunks below the unchanged 500 kB warning threshold. These payloads remain independently cacheable and eagerly available, not fetched on demand or loaded as optional packs.
 
@@ -33,26 +33,58 @@ Production builds separate dependencies and static Atlas research into vendor, r
 | --- | --- |
 | `validate:content` | Check content schemas, references, pair uniqueness and gated reachability. |
 | `validate:research` | Validate combined Atlas data, source references and recipe reviews. |
-| `docs:check` | Check current catalog counts in the README and six guides, not historical checkpoints. |
+| `docs:check` | Read-only check of the generated README table and current claims in seven documents. |
 | `report:catalog` | Show graph counts and per-age statistics. JSON includes sorted IDs, ingredient usage, alternate routes and cross-age formulas. |
-| `report:research` | Show coverage, chronology totals, missing histories and pending sources. |
+| `report:research` | Audit historical coverage, changes since release, claims, source receipts and recipe reviews. |
 | `report:recipes` | Show review classifications, self-pairs and results with multiple routes. |
-| `report:compare` | Compare element and recipe ID membership with the full Phase 0 v7 fixture or a prior catalog JSON report. Changes to definitions under the same ID are not compared. |
+| `report:graph` | Analyze discovery depth, shared prerequisites, alternative routes and simulated removals. |
+| `report:compare` | Compare the working catalog with the [release snapshot](baselines/README.md). Older catalog reports support ID membership only. |
 
-All seven commands default to terminal text. Use `--format text`, `json` or `markdown` after npm's `--`. Schema v1 separates `summary`, `lists`, `warnings` and `errors`. Validation errors exit nonzero; pending sources and incomplete coverage are warnings. `--output` creates parent directories and refuses to overwrite existing files. Use `--silent` for clean JSON on stdout:
+All reporting and validation commands default to terminal text. Use `--format text`, `json` or `markdown` after npm's `--`. Schema v1 separates `summary`, `lists`, `warnings` and `errors`. Validation errors exit nonzero; pending sources and incomplete coverage are warnings. `--output` creates parent directories and refuses to overwrite existing files. Use `--silent` for clean JSON on stdout:
 
 ```sh
 npm run --silent report:catalog -- --format json
-npm run report:catalog -- --format json --output reports/baseline.json
-npm run report:compare -- --baseline reports/baseline.json
+npm run report:compare -- --baseline docs/baselines/catalog-235-311-182.json
 npm run report:research -- --format markdown
 ```
+
+`npm run docs:update` updates only the README table between the `catalog-stats` markers. Both commands reject missing, duplicate or reversed markers. Review the prose separately and run `npm run docs:check` before release. `npm run snapshot:catalog` emits deterministic release JSON; use `-- --output reports/candidate.json` to save a new candidate.
 
 Run `npm run report:catalog -- --output-dir reports` for both catalog summaries plus Markdown tables for ingredient usage, terminal elements, single-use ingredients, alternate recipes and cross-age recipes. Use a fresh directory for each run; existing files are protected. Routine reports are ignored by Git. Keep any deliberately selected release snapshots in separate commits.
 
 The inventory includes every element, including those with no outgoing recipes. A self-pair counts once per ingredient. Recipe counts use the result's age; cross-age uses count each distinct ingredient used outside its own age once per recipe. Alternate routes count formulas beyond the first per result, while the alternate table lists **all** routes for those results. Coverage is the share of elements with Atlas records.
 
 An individually optional discovery is a non-starter, non-grant result whose removal still allows all ages, landmarks and discovery goals to be reached. This tests each omission independently, not which discoveries can be skipped together. Collections and isolated challenges are not age requirements.
+
+### Historical research audit
+
+```sh
+npm run report:research -- --output-dir reports/research
+npm run report:research -- --baseline 5d1776c --format json --output reports/research-audit.json
+```
+
+The eight Markdown reports cover coverage and release changes, missing histories, pending leads, limited access, bibliography review, uncited recipes, chronology and the editorial backlog. Use a fresh output directory. Comparison defaults to the 167-history checkpoint `5d1776c`. Pass a local Git commit SHA with `--baseline` to compare another release containing both historical datasets. The commit must be available locally; the audit never fetches history or visits URLs. `npm run validate:research` needs no Git history.
+
+The runtime schemas validate the combined database and recipe reviews first. Unknown or duplicate IDs, orphan histories, invalid evidence classifications, missing required citations, invalid related discoveries and misplaced pending sources block reporting. The audit compares parsed record fields, including chronology sources, regional qualifiers, placement explanations, disputed evidence and uncertainty text. A difference prompts review; it is not a judgment about accuracy.
+
+Claim counts exclude further-research leads. A source is unused only if no claim, lead or recipe cites it. Potential duplicate URLs ignore protocol, fragments and trailing slashes; distinct passages can legitimately share a page. A record with one claim source or any abstract-only citation merits review. Missing authors and publication dates are metadata prompts, not validation failures.
+
+Uncited recipes are grouped by result age and classification. Material processes without citations or supported only by abstracts are flagged. A symbolic caution under eight words or without a recognizable abstraction or contrast cue is flagged for a human reader. Uncited symbolic recipes remain valid. The generated backlog starts at Pending; it does not store review decisions. Humans remain responsible for reading sources, judging credibility, dating, interpreting causality and historical context, assessing recipe plausibility and approving changes.
+
+### Recipe graph analysis
+
+```sh
+npm run report:graph -- --format markdown --output reports/recipe-graph.md
+npm run report:graph -- --format json --output reports/recipe-graph.json
+```
+
+These development-only simulations never change a save or run during a production build. The [validator and report share the same gated reachability rules](../src/game/engine/analyzeReachability.ts).
+
+- **Depth** measures the longest dependency chain along a shallowest route, not the number of experiments. Ungated starters and grants have depth zero. In gated mode an age opens at the maximum depth of its required discoveries; its grants arrive immediately. A recipe costs one level beyond the maximum of both inputs and the result's gate. Improvements propagate through alternate routes and seeded cycles. Unreachable depths are `null` and excluded from averages. Rankings show ten positive depths at each end. Shortcuts compare viable first-discovery routes with the target itself unavailable.
+- **Dependencies** follow recipe edges, not gates. Transitive counts exclude the starting node and deduplicate paths. Multi-age means results in at least three ages. A single result category is a thematic proxy, not a claim of historical connection. `singleCollectionIngredients` lists ingredients whose direct results all fit exactly one common authored collection.
+- **Alternatives** exclude recipes that cannot produce the first copy under gates. For these eligible final pairs, `shared` lists unavoidable ingredients in the recipe-only graph. `independentPairs` requires disjoint ingredient trees, including roots; `distinctCraftChains` allows shared starters and grants. These tests ignore gate dependencies inside the trees. `gatedPrerequisites` separately lists all removals that make the result unreachable in actual gated progression.
+- **Removal** suppresses one ID everywhere, including starters, grants and recipe results. Losses are relative to the unmodified catalog and include the removed discovery itself. A blocked age cannot unlock; a lost completion can also mean a goal or landmark is no longer attainable. Explicit gate and landmark IDs are distinguished from automatic resources and indirect crafted bottlenecks. Review these before changing recipes; critical does not mean unintended.
+- **Severity:** validation errors block success. Unused nodes are warnings unless already prohibited by validation. Terminal and single-use lists are brainstorming prompts, not defects. Editorial flags use 10 or more outgoing recipes, shortcuts of at least five levels, or individually optional chains at gated depth 22 or more. These are review heuristics, not release gates.
 
 ## Styles and responsive checks
 
