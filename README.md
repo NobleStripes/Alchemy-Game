@@ -83,7 +83,7 @@ Production builds separate dependencies and static Atlas research into vendor, r
 | `validate:content` | Check content schemas, references, pair uniqueness and gated reachability. |
 | `validate:research` | Validate combined Atlas data, source references and recipe reviews. |
 | `docs:check` | Check current catalog counts in the README and five guides, not historical checkpoints. |
-| `report:catalog` | Show graph counts and sorted element, recipe and terminal IDs. |
+| `report:catalog` | Show graph counts and per-age statistics. JSON includes sorted IDs, ingredient usage, alternate routes and cross-age formulas. |
 | `report:research` | Show coverage, chronology totals, missing histories and pending sources. |
 | `report:recipes` | Show review classifications, self-pairs and results with multiple routes. |
 | `report:compare` | Compare element and recipe ID membership with the full Phase 0 v7 fixture or a prior catalog JSON report. Changes to definitions under the same ID are not compared. |
@@ -96,6 +96,12 @@ npm run report:catalog -- --format json --output reports/baseline.json
 npm run report:compare -- --baseline reports/baseline.json
 npm run report:research -- --format markdown
 ```
+
+Run `npm run report:catalog -- --output-dir reports` for both catalog summaries plus Markdown tables for ingredient usage, terminal elements, single-use ingredients, alternate recipes and cross-age recipes. Use a fresh directory for each run; existing files are protected. Routine reports are ignored by Git. Keep any deliberately selected release snapshots in separate commits.
+
+The inventory includes every element, including those with no outgoing recipes. A self-pair counts once per ingredient. Recipe counts use the result's age; cross-age uses count each distinct ingredient used outside its own age once per recipe. Alternate routes count formulas beyond the first per result, while the alternate table lists **all** routes for those results. Coverage is the share of elements with Atlas records.
+
+An individually optional discovery is a non-starter, non-grant result whose removal still allows all ages, landmarks and discovery goals to be reached. This tests each omission independently, not which discoveries can be skipped together. Collections and isolated challenges are not age requirements.
 
 ## Styles and responsive checks
 
