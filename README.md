@@ -17,7 +17,7 @@ Empedocles' fifth-century BCE roots and Aristotle's fourth-century BCE elemental
 
 Historical explanations are free; **Insight reveals recipe leads, never factual information**. The core Atlas has **182 researched entries** and **190 verified sources plus two pending leads**. Natural-history coverage includes Clay, Rock, Sand, Limestone, ores, Salt, Bone, Tree, Timber, Soil, Mud, Sea and five water/weather phenomena. Water's philosophical history also distinguishes the modern water cycle. Natural formation is distinguished from human manufacture; flint and obsidian remain examples under Rock, not new elements. Citizenship distinguishes political membership from residence and equal participation, without treating Greek and Roman institutions as interchangeable. Intellectual histories compare Greek, Mesopotamian, Egyptian, Indian and Chinese examples without equating ancient inquiry with modern science. Fossil and Bird link to optional historical inquiry; the disputed griffin proposal is not established history. Four optional core Age V collections and four isolated labs cover civic life, engineering, commerce, and inquiry.
 
-The [catalog plan toward 250](docs/catalog-plan.md#milestone-235-everyday-crafts-and-practical-engineering) pairs element milestones with research milestones and separates core, regional and research-only proposals. The latest batch adds **Sewing, Salted Meat, Loom Weight, Sailcloth, Wick, Lamp, Lever, Winch, Sundial and Dome**, with twenty optional recipes using underused ingredients such as Needle, Salt and Textile. Ten existing discoveries also gain histories. **68 catalog elements** still lack a full history; 19 active candidates and four displaced proposals remain deferred, with room for at most fifteen toward 250. Source receipts disclose access limits, and automated checks are not historical peer review.
+The [catalog plan toward 250](docs/catalog-plan.md#milestone-235-everyday-crafts-and-practical-engineering) pairs element milestones with research milestones and separates core, regional and research-only proposals. The latest batch adds **Sewing, Salted Meat, Loom Weight, Sailcloth, Wick, Lamp, Lever, Winch, Sundial and Dome**, with twenty optional recipes using underused ingredients such as Needle, Salt and Textile. Ten existing discoveries also gain histories. **53 catalog elements** still lack a full history; 19 active candidates and four displaced proposals remain deferred, with room for at most fifteen toward 250. Source receipts disclose access limits, and automated checks are not historical peer review.
 
 The earlier [additional-connections audit](docs/catalog-plan.md#additional-recipe-connections-and-research-sign-off) added three optional routes without overwriting existing results. All previous recipes and histories remain intact; new equipment never becomes a prerequisite for the older clothing, textile, sailing, quarrying or bathing routes.
 
@@ -55,6 +55,8 @@ npm run dev
 
 ## Validate
 
+Use Node.js 24.15+ on the 24.x line (tested with npm 11). The installed jsdom also supports Node 22.22.2+ on 22.x and Node 26+. Run `npm ci` for a clean checkout. The maintenance scripts use the development-only `tsx` runner for the project's extensionless TypeScript and JSON imports.
+
 ```powershell
 npm run typecheck
 npm run lint
@@ -71,6 +73,29 @@ For real-browser regression checks, install Chromium with `npx playwright instal
 Phase 9 also verifies the fifth-age selector, keyboard activation, per-age discovery/category/formula counters, optional collection views, and Age V gate reconciliation for saves from versions 1 through 7. The age row scrolls without clipping its first button when all five ages exceed the available width.
 
 Production builds separate dependencies and static Atlas research into vendor, research-content and craft-research-content chunks using Vite's Rolldown configuration. The research appendix preserves complete articles while keeping individual chunks below the unchanged 500 kB warning threshold. These payloads remain independently cacheable and eagerly available, not fetched on demand or loaded as optional packs.
+
+## Catalog maintenance
+
+`npm run check` runs the type checker, ESLint and Vitest with two workers. `npm run check:release` additionally runs both validators, documentation checks, the production build and Playwright (install Chromium first). For narrower suites use `npm run test:content` or `npm run test:persistence`.
+
+| npm run | Purpose |
+| --- | --- |
+| `validate:content` | Check content schemas, references, pair uniqueness and gated reachability. |
+| `validate:research` | Validate combined Atlas data, source references and recipe reviews. |
+| `docs:check` | Check current catalog counts in the README and five guides, not historical checkpoints. |
+| `report:catalog` | Show graph counts and sorted element, recipe and terminal IDs. |
+| `report:research` | Show coverage, chronology totals, missing histories and pending sources. |
+| `report:recipes` | Show review classifications, self-pairs and results with multiple routes. |
+| `report:compare` | Compare element and recipe ID membership with the full Phase 0 v7 fixture or a prior catalog JSON report. Changes to definitions under the same ID are not compared. |
+
+All seven commands default to terminal text. Use `--format text`, `json` or `markdown` after npm's `--`. Schema v1 separates `summary`, `lists`, `warnings` and `errors`. Validation errors exit nonzero; pending sources and incomplete coverage are warnings. `--output` creates parent directories and refuses to overwrite existing files. Use `--silent` for clean JSON on stdout:
+
+```sh
+npm run --silent report:catalog -- --format json
+npm run report:catalog -- --format json --output reports/baseline.json
+npm run report:compare -- --baseline reports/baseline.json
+npm run report:research -- --format markdown
+```
 
 ## Styles and responsive checks
 

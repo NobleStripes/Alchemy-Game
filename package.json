@@ -11,7 +11,18 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "npm run typecheck && npm run lint && npm run test -- --maxWorkers=2",
+    "check:release": "npm run check && npm run validate:content && npm run validate:research && npm run docs:check && npm run build && npm run test:e2e",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "validate:research": "tsx scripts/validate-research.ts",
+    "report:catalog": "tsx scripts/report-catalog.ts",
+    "report:research": "tsx scripts/report-research.ts",
+    "report:recipes": "tsx scripts/report-recipes.ts",
+    "report:compare": "tsx scripts/compare-catalog.ts",
+    "docs:check": "tsx scripts/check-documentation.ts",
+    "test:content": "vitest run src/game/content src/game/engine",
+    "test:persistence": "vitest run src/game/state"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -36,6 +47,7 @@
     "eslint-plugin-react-refresh": "^0.5.4",
     "globals": "^17.11.0",
     "jsdom": "^30.0.1",
+    "tsx": "^4.20.6",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.67.0",
     "vite": "^8.2.2",
