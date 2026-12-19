@@ -326,10 +326,13 @@ describe('Historical Encyclopedia', () => {
       expect(screen.getByText('No matching discovered entries.')).toBeVisible()
       expect(screen.getByRole('status')).toHaveTextContent('0 discovered entries found.')
     }
-    act(() => { discover('metal', 'writing') })
     await user.clear(search)
     await user.type(search, 'Hiddenregionalcontext')
+    expect(screen.getByText('No matching discovered entries.')).toBeVisible()
+    act(() => { discover('metal', 'writing') })
     expect(screen.getByRole('button', { name: 'Open historical entry for Metal' })).toBeVisible()
+    act(() => { useGameStore.setState({ discoveredIds: ['metal'] }) })
+    expect(screen.getByText('No matching discovered entries.')).toBeVisible()
   })
 
   it('shows absent optional chronology and geography without a fabricated date or empty region label', async () => {

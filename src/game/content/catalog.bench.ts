@@ -1,7 +1,7 @@
 import { bench, describe, expect } from 'vitest'
 import { collections, elements, eras, recipes } from '.'
 import { getExhaustedElements, getTemporarilyExhaustedElements } from '../engine/elementStatus'
-import { searchHistories } from '../engine/historicalSearch'
+import { createAtlasIndex, searchHistories } from '../../features/journal/atlas/atlasSearch'
 import { coreRuntimeCatalog, createRuntimeCatalog } from './runtimeCatalog'
 import { selectHintRecipe } from '../engine/hintRules'
 import { createRecipeIndex, resolveCombination } from '../engine/resolveCombination'
@@ -90,8 +90,9 @@ for (const size of [235, 250, 500, 1000]) {
       researchByElementId: scanningLookup(catalog.histories, (record) => record.elementId),
       elementsById: scanningLookup(items, (item) => item.id),
     }
-    const search = () => searchHistories('water', items, ids, catalog)
-    const scanSearch = () => searchHistories('water', items, ids, scanningCatalog)
+    const search = () => searchHistories('water', createAtlasIndex(catalog, discovered))
+    const scanSearch = () => searchHistories('water', createAtlasIndex(scanningCatalog, discovered))
+    const index = createAtlasIndex(catalog, discovered)
     expect(search().length).toBeGreaterThan(0)
     expect(search()).toEqual(scanSearch())
 
@@ -106,6 +107,7 @@ for (const size of [235, 250, 500, 1000]) {
     bench('exhausted indexed', () => { exhausted() }, options)
     bench('history scan', () => { scanSearch() }, options)
     bench('history indexed', () => { search() }, options)
+    bench('history cached query', () => { searchHistories('water', index) }, options)
     if (size === 235) {
       bench('build pair index', () => { createRecipeIndex(graph) }, options)
       bench('validate gated reachability', () => { validateContent(elements, recipes, eras, collections) }, options)
