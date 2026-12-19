@@ -37,9 +37,10 @@ Production builds separate dependencies and static Atlas research into vendor, r
 | `report:catalog` | Show graph counts and per-age statistics. JSON includes sorted IDs, ingredient usage, alternate routes and cross-age formulas. |
 | `report:research` | Show coverage, chronology totals, missing histories and pending sources. |
 | `report:recipes` | Show review classifications, self-pairs and results with multiple routes. |
+| `report:graph` | Analyze discovery depth, shared prerequisites, alternative routes and simulated removals. |
 | `report:compare` | Compare element and recipe ID membership with the full Phase 0 v7 fixture or a prior catalog JSON report. Changes to definitions under the same ID are not compared. |
 
-All seven commands default to terminal text. Use `--format text`, `json` or `markdown` after npm's `--`. Schema v1 separates `summary`, `lists`, `warnings` and `errors`. Validation errors exit nonzero; pending sources and incomplete coverage are warnings. `--output` creates parent directories and refuses to overwrite existing files. Use `--silent` for clean JSON on stdout:
+All reporting and validation commands default to terminal text. Use `--format text`, `json` or `markdown` after npm's `--`. Schema v1 separates `summary`, `lists`, `warnings` and `errors`. Validation errors exit nonzero; pending sources and incomplete coverage are warnings. `--output` creates parent directories and refuses to overwrite existing files. Use `--silent` for clean JSON on stdout:
 
 ```sh
 npm run --silent report:catalog -- --format json
@@ -53,6 +54,21 @@ Run `npm run report:catalog -- --output-dir reports` for both catalog summaries 
 The inventory includes every element, including those with no outgoing recipes. A self-pair counts once per ingredient. Recipe counts use the result's age; cross-age uses count each distinct ingredient used outside its own age once per recipe. Alternate routes count formulas beyond the first per result, while the alternate table lists **all** routes for those results. Coverage is the share of elements with Atlas records.
 
 An individually optional discovery is a non-starter, non-grant result whose removal still allows all ages, landmarks and discovery goals to be reached. This tests each omission independently, not which discoveries can be skipped together. Collections and isolated challenges are not age requirements.
+
+### Recipe graph analysis
+
+```sh
+npm run report:graph -- --format markdown --output reports/recipe-graph.md
+npm run report:graph -- --format json --output reports/recipe-graph.json
+```
+
+These development-only simulations never change a save or run during a production build. The [validator and report share the same gated reachability rules](../src/game/engine/analyzeReachability.ts).
+
+- **Depth** measures the longest dependency chain along a shallowest route, not the number of experiments. Ungated starters and grants have depth zero. In gated mode an age opens at the maximum depth of its required discoveries; its grants arrive immediately. A recipe costs one level beyond the maximum of both inputs and the result's gate. Improvements propagate through alternate routes and seeded cycles. Unreachable depths are `null` and excluded from averages. Rankings show ten positive depths at each end. Shortcuts compare viable first-discovery routes with the target itself unavailable.
+- **Dependencies** follow recipe edges, not gates. Transitive counts exclude the starting node and deduplicate paths. Multi-age means results in at least three ages. A single result category is a thematic proxy, not a claim of historical connection. `singleCollectionIngredients` lists ingredients whose direct results all fit exactly one common authored collection.
+- **Alternatives** exclude recipes that cannot produce the first copy under gates. For these eligible final pairs, `shared` lists unavoidable ingredients in the recipe-only graph. `independentPairs` requires disjoint ingredient trees, including roots; `distinctCraftChains` allows shared starters and grants. These tests ignore gate dependencies inside the trees. `gatedPrerequisites` separately lists all removals that make the result unreachable in actual gated progression.
+- **Removal** suppresses one ID everywhere, including starters, grants and recipe results. Losses are relative to the unmodified catalog and include the removed discovery itself. A blocked age cannot unlock; a lost completion can also mean a goal or landmark is no longer attainable. Explicit gate and landmark IDs are distinguished from automatic resources and indirect crafted bottlenecks. Review these before changing recipes; critical does not mean unintended.
+- **Severity:** validation errors block success. Unused nodes are warnings unless already prohibited by validation. Terminal and single-use lists are brainstorming prompts, not defects. Editorial flags use 10 or more outgoing recipes, shortcuts of at least five levels, or individually optional chains at gated depth 22 or more. These are review heuristics, not release gates.
 
 ## Styles and responsive checks
 

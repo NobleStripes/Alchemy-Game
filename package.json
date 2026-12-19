@@ -19,6 +19,7 @@
     "report:catalog": "tsx scripts/report-catalog.ts",
     "report:research": "tsx scripts/report-research.ts",
     "report:recipes": "tsx scripts/report-recipes.ts",
+    "report:graph": "tsx scripts/report-graph.ts",
     "report:compare": "tsx scripts/compare-catalog.ts",
     "docs:check": "tsx scripts/check-documentation.ts",
     "test:content": "vitest run src/game/content src/game/engine",

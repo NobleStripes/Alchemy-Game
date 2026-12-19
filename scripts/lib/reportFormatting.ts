@@ -10,7 +10,7 @@ function table(rows: Row[], markdown: boolean) {
   const line = (cells: string[]) => `| ${cells.map((cell) => cell.replaceAll('|', '\\|')).join(' | ')} |`
   const values = rows.map((row) => keys.map((key) => {
     const value = row[key]
-    return Array.isArray(value) ? value.join(', ') : String(value)
+    return Array.isArray(value) ? value.join(', ') : value === null ? 'unreachable' : String(value)
   }))
   if (!markdown) {
     return values.flatMap(([id, ...cells]) => [
@@ -42,6 +42,9 @@ export function formatReport(report: Report, format: Format): string {
   })) {
     if (!items.length) continue
     lines.push('', `${markdown ? '## ' : ''}${name}`, ...items.map((item) => `- ${item}`))
+  }
+  for (const [name, rows] of Object.entries(report.sections ?? {})) {
+    lines.push('', `${markdown ? '## ' : ''}${name}`, ...table(rows, markdown))
   }
   return lines.join('\n') + '\n'
 }
