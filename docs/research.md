@@ -30,7 +30,9 @@ Application regression tests load an existing complete v7 campaign and check eve
 
 Research records and verified references remain content data, not navigation state. Regression coverage checks that rendering, reading markers and reset do not mutate the research database. The existing discovered-only search, related-entry filtering, zero-Insight reading and challenge focus tests remain in place.
 
-[`HistoricalAtlas.tsx`](../src/features/journal/HistoricalAtlas.tsx) remains in `src/features/journal` for this update. A future `src/features/atlas` directory could clarify ownership as independent Atlas features grow, but moving files now would add import churn without changing behavior. The Guide already has no encyclopedia import; its recipe disclosures and shared source presentation remain gameplay features. No old embedded-encyclopedia disclosure styles remain; shared historical-context styles still serve Atlas, recipe notes and Learning Labs. Timelines and bibliography browsing remain outside this interface update; all Classical Antiquity research entries use the existing discovered-only Atlas experience.
+[`HistoricalAtlas.tsx`](../src/features/journal/HistoricalAtlas.tsx) retains the public handle, query, selection and focus management. The [Atlas components](../src/features/journal/atlas/) share the existing source presentation with the Guide. The search index includes discovered entries and only visible relationships and citations. Catalog or discovery changes rebuild it; reading markers and query edits do not. Bibliography numbering follows catalog source order.
+
+[Atlas search](../src/features/journal/atlas/atlasSearch.ts) ignores capitalization, diacritics and apostrophes. Hyphens, other punctuation and repeated whitespace separate words. All words must occur in the same visible entry, in any order. Greek final sigma matches ordinary sigma; search does not translate between scripts. Articles retain their original spelling.
 
 ## Research coverage
 

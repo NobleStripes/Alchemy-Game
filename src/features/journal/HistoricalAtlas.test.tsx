@@ -326,10 +326,13 @@ describe('Historical Encyclopedia', () => {
       expect(screen.getByText('No matching discovered entries.')).toBeVisible()
       expect(screen.getByRole('status')).toHaveTextContent('0 discovered entries found.')
     }
-    act(() => { discover('metal', 'writing') })
     await user.clear(search)
     await user.type(search, 'Hiddenregionalcontext')
+    expect(screen.getByText('No matching discovered entries.')).toBeVisible()
+    act(() => { discover('metal', 'writing') })
     expect(screen.getByRole('button', { name: 'Open historical entry for Metal' })).toBeVisible()
+    act(() => { useGameStore.setState({ discoveredIds: ['metal'] }) })
+    expect(screen.getByText('No matching discovered entries.')).toBeVisible()
   })
 
   it('shows absent optional chronology and geography without a fabricated date or empty region label', async () => {
@@ -389,6 +392,19 @@ describe('Historical Encyclopedia', () => {
     await user.click(entry)
     expect(screen.getByRole('heading', { name: 'Writing', level: 3 })).toHaveFocus()
     expect(useGameStore.getState().readHistoricalElementIds).toEqual([])
+  })
+
+  it('reuses indexed citations when changing a query or marking an article as read', async () => {
+    const lookup = vi.spyOn(useGameStore.getState().catalog.sourcesById, 'get')
+    render(<HistoricalAtlas />)
+    expect(lookup).toHaveBeenCalled()
+    lookup.mockClear()
+    const user = userEvent.setup()
+    await user.type(screen.getByRole('searchbox'), 'EMPÉDOCLES   ACRAGAS')
+    await selectEntry(user, 'Fire')
+    await user.click(screen.getByRole('button', { name: 'Mark Fire as read' }))
+    expect(screen.getByRole('button', { name: 'Open historical entry for Fire (read)' })).toBeVisible()
+    expect(lookup).not.toHaveBeenCalled()
   })
 
   it('marks reading only on explicit request, for free, without changing rewards or worktable progress', async () => {

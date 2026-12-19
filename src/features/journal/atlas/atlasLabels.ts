@@ -1,0 +1,19 @@
+export const dateLabels = {
+  'dated-evidence': 'Dated evidence',
+  'earliest-known-evidence': 'Earliest known evidence, not an invention date',
+  'regional-development': 'Regional development',
+  'widespread-adoption': 'Widespread adoption',
+  undated: 'Undated',
+}
+export const evidenceLabels = {
+  attested: 'Documented evidence',
+  hypothesis: 'Hypothesis',
+  disputed: 'Contested interpretation',
+}
+
+export const placementLabels = {
+  'earlier-precedents': 'Predates its gameplay age: earlier precedents',
+  'regional-gameplay-placement': 'Regional gameplay placement',
+  'fictional-prologue': 'Undated, symbolic gameplay prologue',
+  'historical-model': 'Historical model: documented natural philosophy',
+}
