@@ -33,21 +33,22 @@ Production builds separate dependencies and static Atlas research into vendor, r
 | --- | --- |
 | `validate:content` | Check content schemas, references, pair uniqueness and gated reachability. |
 | `validate:research` | Validate combined Atlas data, source references and recipe reviews. |
-| `docs:check` | Check current catalog counts in the README and six guides, not historical checkpoints. |
+| `docs:check` | Read-only check of the generated README table and current claims in seven documents. |
 | `report:catalog` | Show graph counts and per-age statistics. JSON includes sorted IDs, ingredient usage, alternate routes and cross-age formulas. |
 | `report:research` | Audit historical coverage, changes since release, claims, source receipts and recipe reviews. |
 | `report:recipes` | Show review classifications, self-pairs and results with multiple routes. |
 | `report:graph` | Analyze discovery depth, shared prerequisites, alternative routes and simulated removals. |
-| `report:compare` | Compare element and recipe ID membership with the full Phase 0 v7 fixture or a prior catalog JSON report. Changes to definitions under the same ID are not compared. |
+| `report:compare` | Compare the working catalog with the [release snapshot](baselines/README.md). Older catalog reports support ID membership only. |
 
 All reporting and validation commands default to terminal text. Use `--format text`, `json` or `markdown` after npm's `--`. Schema v1 separates `summary`, `lists`, `warnings` and `errors`. Validation errors exit nonzero; pending sources and incomplete coverage are warnings. `--output` creates parent directories and refuses to overwrite existing files. Use `--silent` for clean JSON on stdout:
 
 ```sh
 npm run --silent report:catalog -- --format json
-npm run report:catalog -- --format json --output reports/baseline.json
-npm run report:compare -- --baseline reports/baseline.json
+npm run report:compare -- --baseline docs/baselines/catalog-235-311-182.json
 npm run report:research -- --format markdown
 ```
+
+`npm run docs:update` updates only the README table between the `catalog-stats` markers. Both commands reject missing, duplicate or reversed markers. Review the prose separately and run `npm run docs:check` before release. `npm run snapshot:catalog` emits deterministic release JSON; use `-- --output reports/candidate.json` to save a new candidate.
 
 Run `npm run report:catalog -- --output-dir reports` for both catalog summaries plus Markdown tables for ingredient usage, terminal elements, single-use ingredients, alternate recipes and cross-age recipes. Use a fresh directory for each run; existing files are protected. Routine reports are ignored by Git. Keep any deliberately selected release snapshots in separate commits.
 

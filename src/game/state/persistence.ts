@@ -7,6 +7,7 @@ import { reconcileEraProgress } from '../engine/eraProgress'
 import { isEraChallengeComplete } from '../engine/insightRules'
 import { pairKey } from '../engine/resolveCombination'
 import { MAX_EXPERIMENT_HISTORY } from './experimentHistory'
+import { SAVE_VERSION } from './saveVersion'
 
 export const SAVE_KEY = 'unwritten-atlas-progress'
 const validRecipePairKeys = new Set(
@@ -89,7 +90,7 @@ const experimentSchema = z.object({
 })
 
 const progressSchema = versionSixProgressSchema.extend({
-  version: z.literal(7),
+  version: z.literal(SAVE_VERSION),
   insightCredits: z.number().int().min(0).max(3),
   favoriteIds: z.array(z.string()),
   soundEnabled: z.boolean(),
@@ -112,7 +113,7 @@ const progressSchema = versionSixProgressSchema.extend({
 export const savedProgressSchema = progressSchema
 
 export interface SavedProgress {
-  version: 7
+  version: typeof SAVE_VERSION
   discoveredIds: string[]
   discoveredRecipeIds: string[]
   insightCredits: number
@@ -291,7 +292,7 @@ export function createProgressPersistence() {
           if (new TextEncoder().encode(serialized).byteLength > MAX_SAVE_BYTES) return fail('Progress could not be saved.')
           window.localStorage.setItem(SAVE_KEY, serialized)
           raw = serialized
-          accepted = { ...progress, version: 7 }
+          accepted = { ...progress, version: SAVE_VERSION }
           error = null
           commit?.()
           notify(null)
@@ -339,7 +340,7 @@ export function parseProgress(rawProgress: string): SavedProgress | null {
     const versionSixProgress = versionSixProgressSchema.safeParse(parsedProgress)
     if (versionSixProgress.success) return normalizeProgress({
       ...versionSixProgress.data,
-      version: 7,
+      version: SAVE_VERSION,
       favoriteIds: [], soundEnabled: true, experimentHistory: [],
       rewardedCollectionIds: [], challengeRecords: [],
     }, true)
@@ -357,7 +358,7 @@ export function parseProgress(rawProgress: string): SavedProgress | null {
         .map((era) => era.id)
 
       return normalizeProgress({
-        version: 7,
+        version: SAVE_VERSION,
         favoriteIds: [], soundEnabled: true, experimentHistory: [],
         rewardedCollectionIds: [], challengeRecords: [],
         discoveredIds: versionFiveProgress.data.discoveredIds,
@@ -377,7 +378,7 @@ export function parseProgress(rawProgress: string): SavedProgress | null {
     const versionFourProgress = versionFourProgressSchema.safeParse(parsedProgress)
     if (versionFourProgress.success) {
       return normalizeProgress({
-        version: 7,
+        version: SAVE_VERSION,
         favoriteIds: [], soundEnabled: true, experimentHistory: [],
         rewardedCollectionIds: [], challengeRecords: [],
         discoveredIds: versionFourProgress.data.discoveredIds,
@@ -397,7 +398,7 @@ export function parseProgress(rawProgress: string): SavedProgress | null {
     const versionThreeProgress = versionThreeProgressSchema.safeParse(parsedProgress)
     if (versionThreeProgress.success) {
       return normalizeProgress({
-        version: 7,
+        version: SAVE_VERSION,
         favoriteIds: [], soundEnabled: true, experimentHistory: [],
         rewardedCollectionIds: [], challengeRecords: [],
         discoveredIds: versionThreeProgress.data.discoveredIds,
@@ -415,7 +416,7 @@ export function parseProgress(rawProgress: string): SavedProgress | null {
     const versionTwoProgress = versionTwoProgressSchema.safeParse(parsedProgress)
     if (versionTwoProgress.success) {
       return normalizeProgress({
-        version: 7,
+        version: SAVE_VERSION,
         favoriteIds: [], soundEnabled: true, experimentHistory: [],
         rewardedCollectionIds: [], challengeRecords: [],
         discoveredIds: versionTwoProgress.data.discoveredIds,
@@ -433,7 +434,7 @@ export function parseProgress(rawProgress: string): SavedProgress | null {
     const versionOneProgress = versionOneProgressSchema.safeParse(parsedProgress)
     if (versionOneProgress.success) {
       return normalizeProgress({
-        version: 7,
+        version: SAVE_VERSION,
         favoriteIds: [], soundEnabled: true, experimentHistory: [],
         rewardedCollectionIds: [], challengeRecords: [],
         discoveredIds: versionOneProgress.data.discoveredIds,
@@ -456,7 +457,7 @@ export function parseProgress(rawProgress: string): SavedProgress | null {
 
 export function exportProgress(progress: Omit<SavedProgress, 'version'>): string {
   return JSON.stringify({
-    version: 7,
+    version: SAVE_VERSION,
     discoveredIds: progress.discoveredIds,
     discoveredRecipeIds: progress.discoveredRecipeIds,
     insightCredits: progress.insightCredits,
