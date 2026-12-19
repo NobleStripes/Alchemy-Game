@@ -2,6 +2,17 @@
 
 An original combination-discovery game with **235 elements and 311 recipes across five gameplay ages**, a two-slot worktable, an inspectable Guide, and locally saved progress.
 
+<!-- catalog-stats:start -->
+
+| Metric | Count |
+|---|---:|
+| Elements | 235 |
+| Recipes | 311 |
+| Historical entries | 182 |
+| Missing histories | 53 |
+
+<!-- catalog-stats:end -->
+
 Development is focused on the **base game**. DLC and the Achaemenid pilot are
 deferred: no packs, activation controls or DLC assets are shipped. Existing
 DLC archives load as base-only campaigns while retaining inactive records for

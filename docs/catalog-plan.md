@@ -340,11 +340,12 @@ The [compatibility and performance evidence](educational-qa.md#gameplay-compatib
 | 219 | 4 after 215 | 25 | 25 | 135 / 219 | 84 | Implemented Stone Age materials and watercraft batch |
 | 225 | 6 after 219 | 31 | 31 | 147 / 225 | 78 | Released baseline with 291 recipes; G/H compatibility evidence recorded |
 | 235 | 10 after 225 | 41 | 41 | 167 / 235 | 68 | Implemented everyday crafts and practical engineering; 311 recipes |
+| 235 (Atlas update) | 0 | 41 | 56 | 182 / 235 | 53 | Current checkpoint; 15 existing discoveries gained histories |
 | 250 | 15 after 235 | 56 | 56 | 197 / 250 | 53 | Evidence/chain gate pending |
 
-The **235-discovery / 167-history checkpoint is implemented** in the [everyday-craft batch](#milestone-235-everyday-crafts-and-practical-engineering). The remaining step to 250 would add at most fifteen discoveries and at least thirty further histories, reducing original gaps to at most 53. Nineteen active candidates and four displaced proposals remain deferred, so not every queued item can fit; reject or replace redundancy after evidence and chain review. Re-run compatibility and graph benchmarks at each accepted batch; recipe and source counts are not padding targets.
+The [everyday-craft batch](#milestone-235-everyday-crafts-and-practical-engineering) reached **235/167**, leaving 68 missing histories and 30 more histories to reach 197. The Atlas update reached **235/182**, leaving 53 missing histories and **15 more histories to reach 197**. The 15 histories added ahead of the next gameplay batch count toward the cumulative old-gap target. Nineteen active candidates and four displaced proposals remain deferred, so not every queued item can fit; reject or replace redundancy after evidence and chain review. Re-run compatibility and graph benchmarks at each accepted batch; recipe and source counts are not padding targets.
 
-Every batch requires 100% research coverage for additions, one previously missing full history per added element, unique IDs/pairs, no unused nodes, reviewed recipe semantics, legacy-only completion paths and save compatibility. Source counts and dated-entry counts are not quality quotas; appropriate undated records are preferable to false precision. Independent scholarly review and human learning outcomes remain separate.
+Every addition needs its own full history and a corresponding old-gap history, which can be researched in advance. Each batch requires unique IDs/pairs, no unused nodes, reviewed recipe semantics, legacy-only completion paths and save compatibility. Source counts and dated-entry counts are not quality quotas; appropriate undated records are preferable to false precision. Independent scholarly review and human learning outcomes remain separate.
 
 ## Milestone 235: everyday crafts and practical engineering
 
@@ -367,7 +368,7 @@ The [twenty-formula table](optional-content.md#everyday-crafts-and-practical-eng
 
 The ten paired original-gap histories are **Needle, Hide, Clothing, Meat, Food, Storage, Sail, Boat, Trade and Merchant**. Their histories bound the selected evidence rather than claiming universal origins. Egyptian containers, Hallstatt basins, Paleolithic needles and Roman trade belong to separate contexts. Unsupported dates and independent-development assertions remain empty.
 
-The 235/167 checkpoint is implemented. Further progress toward **250/197** requires at most fifteen additional nodes and at least thirty histories, with the same evidence and compatibility gates. This is not preparation or approval for another age. New regression coverage is in [everydayCrafts.test.ts](../src/game/content/everydayCrafts.test.ts); all prior snapshots remain protected.
+At the 235/167 checkpoint, **250/197** was 15 discoveries and 30 histories away. The subsequent Atlas update closed 15 of those history gaps. This is not preparation or approval for another age. Regression coverage is in [everydayCrafts.test.ts](../src/game/content/everydayCrafts.test.ts); all prior snapshots remain protected.
 
 ## Validation and regression gates
 
