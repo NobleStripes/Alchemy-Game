@@ -21,6 +21,7 @@ export interface GameState extends PersistedState, GameActions {
   readonly catalog: RuntimeCatalog
   readonly saveFormat: 'legacy' | 'archive'
   reloadRequired: boolean
+  campaignSession: number
   recentIngredientIds: string[]
   firstSlotId: string | null
   secondSlotId: string | null

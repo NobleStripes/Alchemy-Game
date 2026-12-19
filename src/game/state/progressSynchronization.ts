@@ -19,6 +19,7 @@ export function createProgressSynchronization(
     store.setState({
       ...snapshotProgress(next),
       ...(lostProgress && {
+        campaignSession: current.campaignSession + 1,
         firstSlotLocked: false, secondSlotLocked: false,
         lockedAttemptKeys: [], newUseIds: [], newUseCounts: {},
       }),

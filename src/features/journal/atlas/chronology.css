@@ -1,0 +1,35 @@
+.atlas-chronology {
+  max-width: 100ch;
+  margin: 20px auto;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.atlas-chronology :is(h3, h4, strong) { color: var(--ink); }
+.atlas-chronology h3 { font: var(--card-heading); }
+.atlas-chronology h4 { margin: 24px 0 8px; font: 800 15px/1.35 var(--display); }
+.atlas-chronology p { margin: 4px 0; }
+.atlas-chronology ul { list-style: none; padding: 0; margin: 0; }
+
+.atlas-chronology li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px;
+  padding: 16px;
+  border-top: var(--border);
+  border-left: 3px solid var(--teal);
+  background: var(--surface);
+}
+
+.atlas-chronology .journal-element-btn {
+  min-height: var(--control-size);
+  max-width: 100%;
+  font-size: 13px;
+  color: var(--teal-dark);
+}
+
+@media (max-width: 640px) {
+  .atlas-chronology li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}

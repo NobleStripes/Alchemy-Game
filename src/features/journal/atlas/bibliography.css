@@ -1,0 +1,35 @@
+.bibliography-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+}
+.bibliography-filters select {
+  min-width: 0;
+  padding: 8px;
+  background: var(--white);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 4px;
+  font: inherit;
+}
+.bibliography-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.bibliography-actions .journal-element-btn {
+  min-height: var(--control-size);
+  font-size: 12px;
+}
+.bibliography-actions [role="status"]:not(:empty) { margin-inline-start: 6px; }
+.bibliography .history-index { grid-template-columns: minmax(0, 1fr); }
+.bibliography-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.bibliography-row input { width: 18px; cursor: pointer; }

@@ -1,3 +1,9 @@
+export const accessLabels = {
+  'collection-record': 'Collection metadata reviewed',
+  'selected-passages': 'Selected passages reviewed',
+  'abstract-only': 'Abstract only; full paper not reviewed',
+}
+
 export const dateLabels = {
   'dated-evidence': 'Dated evidence',
   'earliest-known-evidence': 'Earliest known evidence, not an invention date',

@@ -84,6 +84,42 @@ test('keyboard locks, feedback and experiment navigation at double-scale reflow'
   await expect(page.locator('.element-detail h3').first()).toHaveText('Heat')
 })
 
+for (const width of [360, 1280]) {
+  test(`Atlas restores reading position and keeps internal views usable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 720 })
+    await page.goto('/')
+    const button = (name) => page.getByRole('button', { name, exact: true })
+    await button('Atlas').click()
+    await button('Filters (0)').click()
+    await page.getByLabel('Research status').selectOption('researched')
+    await button('Filters (1)').click()
+    await button('Open historical entry for Fire').click()
+    await button('Bookmark article').click()
+    const related = button('Read history of Water')
+    await related.scrollIntoViewIfNeeded()
+    const scroll = () => page.evaluate(() => document.scrollingElement.scrollTop + document.querySelector('.atlas-page').scrollTop)
+    const position = await scroll()
+    expect(position).toBeGreaterThan(0)
+    await related.click()
+    await expect(page.locator('#atlas-history-title')).toHaveText('Water')
+    await button('Back').click()
+    await expect(page.locator('#atlas-history-title')).toHaveText('Fire')
+    await expect.poll(scroll).toBeCloseTo(position, 0)
+    await button('Forward').click()
+    await expect(page.locator('#atlas-history-title')).toHaveText('Water')
+    for (const view of ['Chronology', 'Bibliography', 'Connections', 'Encyclopedia']) {
+      await button(view).click()
+      await expectNoOverflow(page.locator('.historical-atlas'))
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    }
+    await expect(button('Filters (1)')).toBeVisible()
+    await expect(button('Mark Water as read')).toBeVisible()
+    await button('Play').click()
+    await button('Atlas').click()
+    await expect(button('Filters (1)')).toBeVisible()
+  })
+}
+
 test('fresh campaign: keyboard discovery, failures, leads, formulas, Atlas, settings and reset', async ({ page }) => {
   await page.goto('/')
   await expect(shelf(page).locator('.element-tile')).toHaveCount(4)

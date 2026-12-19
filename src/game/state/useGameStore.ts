@@ -47,6 +47,7 @@ export function createGameStore() {
       catalog,
       saveFormat: usesArchive ? 'archive' : 'legacy',
       reloadRequired: false,
+      campaignSession: 0,
       recentIngredientIds: [],
       firstSlotId: null,
       secondSlotId: null,

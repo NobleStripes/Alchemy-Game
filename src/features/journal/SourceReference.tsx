@@ -1,10 +1,5 @@
 import type { HistoricalResearchSource } from '../../game/content/research'
-
-const accessLabels = {
-  'collection-record': 'Collection metadata reviewed',
-  'selected-passages': 'Selected passages reviewed',
-  'abstract-only': 'Abstract only; full paper not reviewed',
-}
+import { accessLabels } from './atlas/atlasLabels'
 
 export function SourceReference({ source }: { source: HistoricalResearchSource }) {
   return (

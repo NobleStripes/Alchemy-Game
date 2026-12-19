@@ -6,7 +6,7 @@ export function visibleRelationships(record: HistoricalResearchRecord, discovere
   return record.relatedDiscoveries.filter((link) => discovered.has(link.elementId))
 }
 
-function citedSources(record: HistoricalResearchRecord, discovered: ReadonlySet<string>) {
+export function citedSources(record: HistoricalResearchRecord, discovered: ReadonlySet<string>) {
   return new Set([
     ...record.historicalOverview.sourceIds,
     ...record.manufactureOrUse.sourceIds,
@@ -50,7 +50,7 @@ function historicalSearchText(record: HistoricalResearchRecord, discovered: Read
   ].join(' ')
 }
 
-function normalizeSearchText(text: string) {
+export function normalizeSearchText(text: string) {
   return text.normalize('NFD')
     .toLowerCase()
     .replace(/\p{M}+/gu, '')

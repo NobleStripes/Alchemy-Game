@@ -20,6 +20,18 @@ The persistent **The Unwritten Atlas** header offers **Play**, **Atlas**, and **
 
 Atlas has its own page heading and introduction. Desktop uses the full application-shell width, with a viewport-sized, independently scrollable discovery index beside an article capped at a readable 80-character measure. Mobile stacks browsing above reading and scrolls the full page without fixed gameplay tabs covering its bibliography. Long references wrap, and reduced-motion preferences suppress transitions and animations. Research explanations, citations, and explicit **Mark as Read / Mark as Unread** controls remain available without Insight.
 
+### Browsing and reading the Atlas
+
+**Encyclopedia** combines the existing search with filters for gameplay age, category, region, evidence, chronology, reading, research and bookmarks. An article can match several evidence classifications and regions. **Clear all filters** keeps the search and sort. Sort alphabetically in either direction, by age, category, reading status, recent views or earliest sortable evidence.
+
+Regions come only from discovered articles. Of 89 distinct authored labels, three site pairs use a shared filter: Athens / Athens, Greece; Malqata, Egypt / Malqata, Thebes, Egypt; and Sion, Switzerland / Sion, Valais, Switzerland. The articles retain their original wording. Qualified, composite and historical labels remain separate: Mesopotamia does not imply a modern country, and Han China is not a synonym for China.
+
+**Back** and **Forward** revisit articles with their search, filters, sort and scroll position. **Previous entry** and **Next unread entry** use the filtered list and skip entries without research. Next unread wraps around, excluding the current entry. Only explicit reading markers are saved. Bookmarks are separate from ingredient favorites. Filters, bookmarks, navigation and the 20 most recently viewed distinct entries last until reset or reload. Clearing recent views does not change read markers.
+
+**Chronology** orders regional evidence approximately, not by invention date. Named periods without numeric anchors and explicitly undated evidence appear separately. An article with both dated and undated evidence counts as dated; no chronology means there are no date records. **Connections** distinguishes documented links from gameplay associations.
+
+**Bibliography** lists verified references from discovered articles and performed recipes. Search by title, author or institution, then narrow by type, publication date or access. Inspect the consulted passage and access limitations before citing. Copy a URL, formatted citation, Markdown link or multiple selected citations. Missing publication dates use “n.d.”; verification dates are not publication dates.
+
 Each article keeps the general chronology caveat in a collapsed **About gameplay ages** disclosure. Expand it for the distinction between symbolic Origins, regional archaeological periods and overlapping Classical Antiquity; entry-specific evidence and cautions remain in the article.
 
 Ordinary section switches focus the Atlas or Challenges heading or the remembered Play panel heading; returning to an active run in Challenges focuses its **Return to Challenges** control. Initial load and mobile-tab selection do not steal focus. Choosing a historical entry focuses its heading, and citation anchors lead to focusable bibliography entries below the persistent header. The Guide's **View History** shortcut still returns focus to its originating control when returning to Play, even after visiting Challenges.

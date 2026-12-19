@@ -60,9 +60,10 @@ export function createProgressionActions(context: GameActionContext): Pick<GameA
 
     resetProgress: () => {
       if (operation.pending) return
+      const { soundEnabled, campaignSession } = get()
       const progress: PersistedState = {
         favoriteIds: [],
-        soundEnabled: get().soundEnabled,
+        soundEnabled,
         experimentHistory: [],
         rewardedCollectionIds: [],
         challengeRecords: [],
@@ -84,6 +85,7 @@ export function createProgressionActions(context: GameActionContext): Pick<GameA
       soundEngine.setEnabled(progress.soundEnabled)
       set({
         ...progress,
+        campaignSession: campaignSession + 1,
         persistenceError,
         recentIngredientIds: [],
         firstSlotId: null,

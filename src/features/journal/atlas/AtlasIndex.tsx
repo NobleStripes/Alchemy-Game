@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react'
 import type { ElementDefinition } from '../../../game/domain/types'
 import { useGameStore } from '../../../game/state/useGameStore'
 
-export function AtlasIndex({ matches, query, setQuery, selectedId, onSelect }: {
+export function AtlasIndex({ matches, query, setQuery, selectedId, onSelect, children }: {
+  children: ReactNode
   matches: readonly ElementDefinition[]
   query: string
   setQuery: (query: string) => void
@@ -12,6 +14,7 @@ export function AtlasIndex({ matches, query, setQuery, selectedId, onSelect }: {
   return (
     <aside className="atlas-sidebar" aria-labelledby="atlas-browse-title">
       <h3 id="atlas-browse-title">Browse discoveries</h3>
+      {children}
       <label className="history-search">
         Search discovered historical entries
         <input
