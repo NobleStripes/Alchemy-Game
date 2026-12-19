@@ -35,7 +35,7 @@ Production builds separate dependencies and static Atlas research into vendor, r
 | `validate:research` | Validate combined Atlas data, source references and recipe reviews. |
 | `docs:check` | Check current catalog counts in the README and six guides, not historical checkpoints. |
 | `report:catalog` | Show graph counts and per-age statistics. JSON includes sorted IDs, ingredient usage, alternate routes and cross-age formulas. |
-| `report:research` | Show coverage, chronology totals, missing histories and pending sources. |
+| `report:research` | Audit historical coverage, changes since release, claims, source receipts and recipe reviews. |
 | `report:recipes` | Show review classifications, self-pairs and results with multiple routes. |
 | `report:graph` | Analyze discovery depth, shared prerequisites, alternative routes and simulated removals. |
 | `report:compare` | Compare element and recipe ID membership with the full Phase 0 v7 fixture or a prior catalog JSON report. Changes to definitions under the same ID are not compared. |
@@ -54,6 +54,21 @@ Run `npm run report:catalog -- --output-dir reports` for both catalog summaries 
 The inventory includes every element, including those with no outgoing recipes. A self-pair counts once per ingredient. Recipe counts use the result's age; cross-age uses count each distinct ingredient used outside its own age once per recipe. Alternate routes count formulas beyond the first per result, while the alternate table lists **all** routes for those results. Coverage is the share of elements with Atlas records.
 
 An individually optional discovery is a non-starter, non-grant result whose removal still allows all ages, landmarks and discovery goals to be reached. This tests each omission independently, not which discoveries can be skipped together. Collections and isolated challenges are not age requirements.
+
+### Historical research audit
+
+```sh
+npm run report:research -- --output-dir reports/research
+npm run report:research -- --baseline 5d1776c --format json --output reports/research-audit.json
+```
+
+The eight Markdown reports cover coverage and release changes, missing histories, pending leads, limited access, bibliography review, uncited recipes, chronology and the editorial backlog. Use a fresh output directory. Comparison defaults to the 167-history checkpoint `5d1776c`. Pass a local Git commit SHA with `--baseline` to compare another release containing both historical datasets. The commit must be available locally; the audit never fetches history or visits URLs. `npm run validate:research` needs no Git history.
+
+The runtime schemas validate the combined database and recipe reviews first. Unknown or duplicate IDs, orphan histories, invalid evidence classifications, missing required citations, invalid related discoveries and misplaced pending sources block reporting. The audit compares parsed record fields, including chronology sources, regional qualifiers, placement explanations, disputed evidence and uncertainty text. A difference prompts review; it is not a judgment about accuracy.
+
+Claim counts exclude further-research leads. A source is unused only if no claim, lead or recipe cites it. Potential duplicate URLs ignore protocol, fragments and trailing slashes; distinct passages can legitimately share a page. A record with one claim source or any abstract-only citation merits review. Missing authors and publication dates are metadata prompts, not validation failures.
+
+Uncited recipes are grouped by result age and classification. Material processes without citations or supported only by abstracts are flagged. A symbolic caution under eight words or without a recognizable abstraction or contrast cue is flagged for a human reader. Uncited symbolic recipes remain valid. The generated backlog starts at Pending; it does not store review decisions. Humans remain responsible for reading sources, judging credibility, dating, interpreting causality and historical context, assessing recipe plausibility and approving changes.
 
 ### Recipe graph analysis
 
