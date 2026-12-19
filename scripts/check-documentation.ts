@@ -8,8 +8,8 @@ await runReport('docs:check', async () => {
   const totals = `${elements.length} elements and ${recipes.length} recipes`
   const research = [`${chronologyEntries} chronology entries`, `${verifiedSources} verified sources`]
   const claims = {
-    'README.md': [totals, `${histories} researched entries`, `${verifiedSources} verified sources`,
-      `${missingHistories} catalog elements`, `all ${recipes.length} formulas`],
+    'README.md': [totals, `${histories} researched entries`, `${verifiedSources} verified sources`],
+    'docs/development.md': [`${missingHistories} catalog elements`, `all ${recipes.length} formulas`],
     'docs/gameplay.md': [totals, `${histories} researched entries`],
     'docs/optional-content.md': [totals],
     'docs/research.md': [`${histories} of ${elements.length} elements`, `${missingHistories} elements`, ...research],

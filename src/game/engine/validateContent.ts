@@ -130,6 +130,42 @@ export function validateContent(
     }
   }
 
+  const { reachable, unlockedEras } = findReachableContent(elements, recipes, eras)
+  if (eras.length === 0) errors.push('Content must define at least one era.')
+  if (!elements.some((element) => element.starter)) errors.push('Content must define at least one starter element.')
+
+  for (const era of eras) {
+    if (!unlockedEras.has(era.id)) {
+      errors.push(`Era ${era.id} is unreachable from prior era content.`)
+    }
+    const reachableCount = new Set(
+      elements
+        .filter((element) => element.era === era.id && reachable.has(element.id))
+        .map((element) => element.id),
+    ).size
+    if (
+      !Number.isInteger(era.discoveryGoal) ||
+      era.discoveryGoal <= 0 ||
+      era.discoveryGoal > reachableCount
+    ) {
+      errors.push(`Era ${era.id} has impossible discovery goal ${era.discoveryGoal} with ${reachableCount} reachable elements.`)
+    }
+  }
+
+  for (const element of elements) {
+    if (!reachable.has(element.id)) {
+      errors.push(`Element ${element.id} is unreachable from starter elements.`)
+    }
+  }
+
+  return errors
+}
+
+export function findReachableContent(
+  elements: readonly ElementDefinition[],
+  recipes: readonly RecipeDefinition[],
+  eras: readonly EraDefinition[],
+) {
   const elementEraById = new Map(
     elements.map((element) => [element.id, element.era]),
   )
@@ -137,8 +173,6 @@ export function validateContent(
     elements.filter((element) => element.starter).map((element) => element.id),
   )
   const unlockedEras = new Set([eras[0]?.id].filter(Boolean))
-  if (eras.length === 0) errors.push('Content must define at least one era.')
-  if (reachable.size === 0) errors.push('Content must define at least one starter element.')
   let changed = true
 
   while (changed) {
@@ -175,29 +209,5 @@ export function validateContent(
     }
   }
 
-  for (const era of eras) {
-    if (!unlockedEras.has(era.id)) {
-      errors.push(`Era ${era.id} is unreachable from prior era content.`)
-    }
-    const reachableCount = new Set(
-      elements
-        .filter((element) => element.era === era.id && reachable.has(element.id))
-        .map((element) => element.id),
-    ).size
-    if (
-      !Number.isInteger(era.discoveryGoal) ||
-      era.discoveryGoal <= 0 ||
-      era.discoveryGoal > reachableCount
-    ) {
-      errors.push(`Era ${era.id} has impossible discovery goal ${era.discoveryGoal} with ${reachableCount} reachable elements.`)
-    }
-  }
-
-  for (const element of elements) {
-    if (!reachable.has(element.id)) {
-      errors.push(`Element ${element.id} is unreachable from starter elements.`)
-    }
-  }
-
-  return errors
+  return { reachable, unlockedEras }
 }
