@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { collections, elements, eras, recipes } from '.'
 import rawCraftResearch from './craftResearch.json'
+import { baselineResearchField } from './elementBaseline'
 import { historicalResearch, researchByElementId } from './research'
 import { reviewsByRecipeId } from './recipeReviews'
 import { getGraphMetrics } from '../engine/elementStatus'
@@ -63,7 +64,7 @@ describe('everyday crafts and practical engineering', () => {
       sources: rawCraftResearch.sources.slice(0, 34),
       records: rawCraftResearch.records.slice(0, 50),
     }
-    const original = JSON.stringify(baseline, (key, value) => key === 'bounds' ? undefined : value)
+    const original = JSON.stringify(baseline, baselineResearchField)
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(original))
     expect(Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join(''))
       .toBe('4b34e410f46a53849cce5d6a87e6a9e4fe750f2187518712cd629d41df0f49a2')

@@ -523,7 +523,7 @@
       "manufactureOrUse": { "text": "Metalworkers coordinated ore selection, fuel, heat, air delivery and waste separation. Slag and ceramic air pipes can reveal production choices even when the finished objects retain little evidence of their origins. This account describes archaeological interpretation, not instructions for operating a furnace.", "sourceIds": ["penn-metallurgy"] },
       "agePlacement": { "status": "earlier-precedents", "text": "Bronze Age placement makes a production intermediate visible without dating the invention of smelting. The museum includes fifth-fourth-millennium BCE furnaces as well as a twelfth-century BCE original and an Iron Age example; the periods and evidence types must remain distinct.", "sourceIds": ["eretz-copper-furnaces"] },
       "relatedDiscoveries": [
-        { "elementId": "copper", "relationship": "documented", "explanation": "The museum describes ore smelting followed by copper ingots transported for final processing.", "sourceIds": ["eretz-copper-furnaces"] },
+        { "elementId": "copper", "relationship": "documented", "category": "manufacturing", "explanation": "The museum describes ore smelting followed by copper ingots transported for final processing.", "sourceIds": ["eretz-copper-furnaces"] },
         { "elementId": "tin", "relationship": "gameplay-abstraction", "explanation": "A second ore-reduction route exposes equipment without claiming a particular ancient tin furnace.", "sourceIds": ["penn-tin"] },
         { "elementId": "kiln", "relationship": "gameplay-abstraction", "explanation": "The recipe associates pyrotechnological knowledge, not a proven universal descent of smelting from ceramic kilns.", "sourceIds": [] }
       ],
@@ -542,8 +542,8 @@
       "manufactureOrUse": { "text": "A scribe shaped moist clay and pressed a stylus into it, lifting the implement between impressions rather than drawing an ink line. Tablet size, quality and format could vary with the text. Neither sealing nor enclosure was a universal requirement, and a tablet should not automatically be interpreted as a fired ceramic.", "sourceIds": ["oracc-cuneiform-clay"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "Bronze Age gameplay draws on southern Mesopotamian proto-cuneiform accounting around 3300-2900 BCE. That broad regional phase is not a precise first-tablet date; later Assyrian examples illustrate working practices rather than proving all early tablets had the same format.", "sourceIds": ["writing-origins", "oracc-cuneiform-clay"] },
       "relatedDiscoveries": [
-        { "elementId": "writing", "relationship": "documented", "explanation": "Clay was an important Mesopotamian writing medium, not the medium of all independently developed scripts.", "sourceIds": ["writing-origins"] },
-        { "elementId": "sealed-tablet", "relationship": "documented", "explanation": "Some clay documents or their envelopes received seal impressions; many others did not.", "sourceIds": ["oracc-cuneiform-clay"] }
+        { "elementId": "writing", "relationship": "documented", "category": "material", "explanation": "Clay was an important Mesopotamian writing medium, not the medium of all independently developed scripts.", "sourceIds": ["writing-origins"] },
+        { "elementId": "sealed-tablet", "relationship": "documented", "category": "administrative", "explanation": "Some clay documents or their envelopes received seal impressions; many others did not.", "sourceIds": ["oracc-cuneiform-clay"] }
       ],
       "approximateDates": [{ "dateRange": "c. 3300-2900 BCE: proto-cuneiform accounting", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -3300, "endYear": -2900, "approximate": true }, "regions": ["Southern Mesopotamia"], "sourceIds": ["writing-origins"], "note": "A regional writing phase, not a first year for tablets, full language representation or universal recordkeeping." }],
       "associatedRegions": ["Southern Mesopotamia", "Kalhu (Nimrud), Assyria"],
@@ -579,7 +579,7 @@
       "agePlacement": { "status": "regional-gameplay-placement", "text": "Bronze Age placement reflects the regional weight systems in the reviewed comparison's 3000-1000 BCE dataset. That is a range for a comparative sample, not a first-standard date or evidence of simultaneous adoption everywhere.", "sourceIds": ["harappa-weight-comparison"] },
       "relatedDiscoveries": [
         { "elementId": "balance", "relationship": "documented", "explanation": "The comparison studies balance weights; the measuring apparatus and the accepted units are separate concepts.", "sourceIds": ["harappa-weight-comparison"] },
-        { "elementId": "trade", "relationship": "documented", "explanation": "The Harappa caption proposes trade control as one use; it does not identify every actual transaction.", "sourceIds": ["harappa-weight-series"] }
+        { "elementId": "trade", "relationship": "documented", "category": "economic", "explanation": "The Harappa caption proposes trade control as one use; it does not identify every actual transaction.", "sourceIds": ["harappa-weight-series"] }
       ],
       "approximateDates": [{ "dateRange": "c. 3000-1000 BCE: compared weight-system datasets", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -3000, "endYear": -1000, "approximate": true }, "regions": ["Indus region", "Mesopotamia and western Eurasia"], "sourceIds": ["harappa-weight-comparison"], "note": "Scope of a summarized comparative study; it does not date all weights in the Harappa photograph." }],
       "associatedRegions": ["Indus region", "Mesopotamia and western Eurasia", "Kalhu (Nimrud), Assyria"],
@@ -758,8 +758,8 @@
       "manufactureOrUse": { "text": "The described machine converts rotary effort into water movement along its helical channels. Its usefulness depends on the installation and required lift, not just the presence of a river. The entry explains a function without reproducing construction dimensions or operating instructions.", "sourceIds": ["vitruvius-machines"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "Classical Antiquity placement reflects the Roman technical text. The selected passage supports a described device, not an exact first date, a sole inventor or a verified Assyrian predecessor; those origin questions remain open here.", "sourceIds": ["vitruvius-machines"] },
       "relatedDiscoveries": [
-        { "elementId": "irrigation", "relationship": "gameplay-abstraction", "explanation": "Water lifting suggests an irrigation application without identifying a specific ancient site.", "sourceIds": ["vitruvius-machines"] },
-        { "elementId": "lathe", "relationship": "gameplay-abstraction", "explanation": "Rotary craft is a design clue; the text does not say that a lathe was required.", "sourceIds": [] }
+        { "elementId": "irrigation", "relationship": "gameplay-abstraction", "category": "agricultural", "explanation": "Water lifting suggests an irrigation application without identifying a specific ancient site.", "sourceIds": ["vitruvius-machines"] },
+        { "elementId": "lathe", "relationship": "gameplay-abstraction", "category": "technological", "explanation": "Rotary craft is a design clue; the text does not say that a lathe was required.", "sourceIds": [] }
       ],
       "approximateDates": [], "associatedRegions": ["Roman Mediterranean"],
       "archaeologicalEvidence": [{ "text": "De Architectura X.6 describes a water-lifting screw. It is textual evidence, not a surviving screw excavated at a named irrigation installation.", "evidenceType": "textual-evidence", "interpretation": "attested", "sourceIds": ["vitruvius-machines"] }],
@@ -775,9 +775,9 @@
       "manufactureOrUse": { "text": "Materials and building practice mattered: Roman concrete was laid as a thick mixture rather than simply poured like a modern material. The reviewed account describes widespread concrete in foundations, walls and vaults by the first century BCE. Not every vault was concrete, and a spanning form alone does not describe its support or construction.", "sourceIds": ["whe-roman-architecture"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "Classical Antiquity placement foregrounds Roman architectural uses. The source's first-century BCE statement concerns regional concrete use, not the invention of the vault, all arched roofs or an identical global chronology.", "sourceIds": ["whe-roman-architecture"] },
       "relatedDiscoveries": [
-        { "elementId": "arch", "relationship": "gameplay-abstraction", "explanation": "The clue compares related spanning forms, not a complete construction sequence.", "sourceIds": [] },
-        { "elementId": "concrete", "relationship": "documented", "explanation": "Concrete was one material used in Roman vaulted spaces.", "sourceIds": ["whe-roman-architecture"] },
-        { "elementId": "public-bath", "relationship": "documented", "explanation": "The account describes ambitious Roman bath interiors with arched and domed spans.", "sourceIds": ["whe-roman-architecture"] }
+        { "elementId": "arch", "relationship": "gameplay-abstraction", "category": "architectural", "explanation": "The clue compares related spanning forms, not a complete construction sequence.", "sourceIds": [] },
+        { "elementId": "concrete", "relationship": "documented", "category": "material", "explanation": "Concrete was one material used in Roman vaulted spaces.", "sourceIds": ["whe-roman-architecture"] },
+        { "elementId": "public-bath", "relationship": "documented", "category": "architectural", "explanation": "The account describes ambitious Roman bath interiors with arched and domed spans.", "sourceIds": ["whe-roman-architecture"] }
       ],
       "approximateDates": [{ "dateRange": "By the 1st century BCE: regional concrete use in vaults", "dateType": "regional-development", "precision": "approximate", "regions": ["Roman Italy"], "sourceIds": ["whe-roman-architecture"], "note": "A regional building-material comparison, not the first vault or universal adoption." }],
       "associatedRegions": ["Roman Italy"],
@@ -794,8 +794,8 @@
       "manufactureOrUse": { "text": "Ore reduction requires skilled coordination of materials and conditions; slag can retain evidence of those choices. Melting already metallic copper is not the same operation as smelting ore. The game's ore routes represent extraction, not every historical way people obtained or reused copper.", "sourceIds": ["penn-metallurgy"] },
       "agePlacement": { "status": "earlier-precedents", "text": "Bronze Age placement is a gameplay context, not the first use of copper. The museum's earlier furnace displays and later original copper furnace show a regional history spanning the game's age boundaries.", "sourceIds": ["eretz-copper-furnaces"] },
       "relatedDiscoveries": [
-        { "elementId": "copper-ore", "relationship": "documented", "explanation": "Ore is a resource for primary reduction, not already isolated copper metal.", "sourceIds": ["penn-metallurgy"] },
-        { "elementId": "bronze", "relationship": "documented", "explanation": "Copper is one component of the copper-tin alloy represented by Bronze.", "sourceIds": ["penn-tin"] }
+        { "elementId": "copper-ore", "relationship": "documented", "category": "material", "explanation": "Ore is a resource for primary reduction, not already isolated copper metal.", "sourceIds": ["penn-metallurgy"] },
+        { "elementId": "bronze", "relationship": "documented", "category": "material", "explanation": "Copper is one component of the copper-tin alloy represented by Bronze.", "sourceIds": ["penn-tin"] }
       ],
       "approximateDates": [], "associatedRegions": ["Timna and the southern Arava"],
       "archaeologicalEvidence": [{ "text": "The regional museum display distinguishes copper ores, furnaces and ingots from subsequent processing. Penn discusses slag as archaeological evidence for production.", "evidenceType": "interpretation", "interpretation": "attested", "sourceIds": ["eretz-copper-furnaces", "penn-metallurgy"] }],
@@ -846,7 +846,7 @@
       "agePlacement": { "status": "regional-gameplay-placement", "text": "The Bronze Age chapter is consistent with the Louvre's Old Assyrian tablet-and-envelope object. That artifact supports a regional sealing practice, not the first seal or the origin of every ancient administrative system.", "sourceIds": ["louvre-tablet-envelope"] },
       "relatedDiscoveries": [
         { "elementId": "sealed-tablet", "relationship": "documented", "explanation": "The document or its envelope can bear impressions made by a separate sealing tool.", "sourceIds": ["oracc-cuneiform-clay"] },
-        { "elementId": "law", "relationship": "gameplay-abstraction", "explanation": "Legal recordkeeping is one association, not a claim that a seal creates law.", "sourceIds": [] }
+        { "elementId": "law", "relationship": "gameplay-abstraction", "category": "administrative", "explanation": "Legal recordkeeping is one association, not a claim that a seal creates law.", "sourceIds": [] }
       ],
       "approximateDates": [], "associatedRegions": ["Cappadocia, Anatolia", "Kalhu (Nimrud), Assyria"],
       "archaeologicalEvidence": [{ "text": "The Louvre object preserves impressions on an envelope; that is evidence for marks and enclosure, not the survival of the sealing implement itself.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["louvre-tablet-envelope"] }],
@@ -863,7 +863,7 @@
       "agePlacement": { "status": "regional-gameplay-placement", "text": "Bronze Age gameplay associates scribal work with early writing and the Old Assyrian documentary comparison. The later Nimrud examples illuminate practices without dating the first scribe or a universal profession.", "sourceIds": ["writing-origins", "louvre-tablet-envelope", "oracc-writing-media"] },
       "relatedDiscoveries": [
         { "elementId": "clay-tablet", "relationship": "documented", "explanation": "Scribes selected and prepared tablet formats for different text types.", "sourceIds": ["oracc-cuneiform-clay"] },
-        { "elementId": "wax-tablet", "relationship": "documented", "explanation": "Boards served administrative and scholarly purposes alongside clay.", "sourceIds": ["oracc-writing-media"] }
+        { "elementId": "wax-tablet", "relationship": "documented", "category": "administrative", "explanation": "Boards served administrative and scholarly purposes alongside clay.", "sourceIds": ["oracc-writing-media"] }
       ],
       "approximateDates": [], "associatedRegions": ["Cappadocia, Anatolia", "Kalhu (Nimrud), Assyria"],
       "archaeologicalEvidence": [{ "text": "Relief depictions of paired scribes and surviving texts provide different evidence for documentary work and its media.", "evidenceType": "interpretation", "interpretation": "attested", "sourceIds": ["oracc-writing-media"] }],
@@ -897,7 +897,7 @@
       "agePlacement": { "status": "regional-gameplay-placement", "text": "Bronze Age gameplay reflects the weighing systems in the reviewed comparative dataset. That range contextualizes the instrument without giving the first balance an invention date.", "sourceIds": ["harappa-weight-comparison"] },
       "relatedDiscoveries": [
         { "elementId": "weight-standard", "relationship": "documented", "explanation": "The comparison concerns balance weights and distinct accepted units.", "sourceIds": ["harappa-weight-comparison"] },
-        { "elementId": "trade", "relationship": "documented", "explanation": "Trade control is a proposed use of the Harappan weight series, not evidence for every individual exchange.", "sourceIds": ["harappa-weight-series"] }
+        { "elementId": "trade", "relationship": "documented", "category": "economic", "explanation": "Trade control is a proposed use of the Harappan weight series, not evidence for every individual exchange.", "sourceIds": ["harappa-weight-series"] }
       ],
       "approximateDates": [], "associatedRegions": ["Indus region", "Mesopotamia and western Eurasia"],
       "archaeologicalEvidence": [{ "text": "Excavated cubical weights support reconstruction of a weighing system; this receipt does not document an intact balance excavated beside them.", "evidenceType": "interpretation", "interpretation": "attested", "sourceIds": ["harappa-weight-series"] }],
@@ -947,8 +947,8 @@
       "manufactureOrUse": { "text": "Lifting water and conveying it along a gradient are different operations. The described screw illustrates raising water, while the wider engineering setting requires attention to available water, labor and delivery. This account does not identify one device as necessary for all irrigated fields.", "sourceIds": ["vitruvius-machines"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "Irrigation stays in the Bronze Age gameplay chapter. The later Roman technical text supplies a bounded water-lifting comparison, not a date for irrigation's invention or proof of every earlier system.", "sourceIds": ["vitruvius-machines"] },
       "relatedDiscoveries": [
-        { "elementId": "water-screw", "relationship": "gameplay-abstraction", "explanation": "A water lift suggests one supply method without identifying a documented ancient irrigated site.", "sourceIds": ["vitruvius-machines"] },
-        { "elementId": "canal", "relationship": "gameplay-abstraction", "explanation": "A channel is one component or conveyance option, not the whole practice of irrigation.", "sourceIds": [] }
+        { "elementId": "water-screw", "relationship": "gameplay-abstraction", "category": "agricultural", "explanation": "A water lift suggests one supply method without identifying a documented ancient irrigated site.", "sourceIds": ["vitruvius-machines"] },
+        { "elementId": "canal", "relationship": "gameplay-abstraction", "category": "agricultural", "explanation": "A channel is one component or conveyance option, not the whole practice of irrigation.", "sourceIds": [] }
       ],
       "approximateDates": [], "associatedRegions": ["Roman Mediterranean"],
       "archaeologicalEvidence": [{ "text": "Vitruvius X.6 is textual evidence for described water-raising equipment; it is not an excavation report for a particular irrigated field.", "evidenceType": "textual-evidence", "interpretation": "attested", "sourceIds": ["vitruvius-machines"] }],
@@ -1224,8 +1224,8 @@
       "manufactureOrUse": { "text": "Rotational energy and the potter's hands work together. UCL lists wheel use alongside pinching, coiling, cores and molds, followed by drying and firing. Equipment alone does not supply clay preparation or skill, and the finished fired vessel is not produced simply by spinning wet clay.", "sourceIds": ["berg-potters-wheel", "ucl-pottery-production"] },
       "agePlacement": { "status": "earlier-precedents", "text": "Bronze Age gameplay provides a specialized production branch, not the date of invention. The Near Eastern fifth-millennium development precedes this gate; UCL's Fifth Dynasty example around 2400 BCE is an Egyptian regional attestation, not a universal introduction or adoption date.", "sourceIds": ["berg-potters-wheel", "ucl-pottery-production"] },
       "relatedDiscoveries": [
-        { "elementId": "pottery", "relationship": "documented", "explanation": "Wheel-assisted forming is one pottery tradition, not a requirement for all ceramics.", "sourceIds": ["ucl-pottery-production"] },
-        { "elementId": "wheel", "relationship": "gameplay-abstraction", "explanation": "Shared rotation supplies a clue without asserting that vehicle wheels invented the potter's equipment.", "sourceIds": ["berg-potters-wheel"] }
+        { "elementId": "pottery", "relationship": "documented", "category": "manufacturing", "explanation": "Wheel-assisted forming is one pottery tradition, not a requirement for all ceramics.", "sourceIds": ["ucl-pottery-production"] },
+        { "elementId": "wheel", "relationship": "gameplay-abstraction", "category": "technological", "explanation": "Shared rotation supplies a clue without asserting that vehicle wheels invented the potter's equipment.", "sourceIds": ["berg-potters-wheel"] }
       ],
       "approximateDates": [
         { "dateRange": "Fifth millennium BCE: Near Eastern development", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -5000, "endYear": -4001, "approximate": true }, "regions": ["Near East"], "sourceIds": ["berg-potters-wheel"], "note": "Broad encyclopedia abstract chronology, not a directly dated first wheel or proof of full throwing." },
@@ -1309,9 +1309,9 @@
       "manufactureOrUse": { "text": "An undershot arrangement receives moving water at the lower part of the wheel; an overshot arrangement receives water above, exploiting available head as it descends. The Barbegal hydraulic study tests these alternatives and supports an overshot elbow-flume reconstruction for the lower mills. Configuration, water supply and axis/transmission arrangement must not be collapsed into one universal wheel design or evolutionary ladder.", "sourceIds": ["barbegal-hydraulics", "vitruvius-watermills"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "Classical Antiquity placement groups the Roman textual and archaeological examples. Barbegal in southern France supplies second-century CE regional evidence, not the global beginning of water power. Its aqueduct-fed installation also shows why River is a clue rather than a necessary supply for every waterwheel.", "sourceIds": ["barbegal-carbonates", "barbegal-hydraulics", "vitruvius-watermills"] },
       "relatedDiscoveries": [
-        { "elementId": "watermill", "relationship": "documented", "explanation": "A wheel can supply rotary power to milling; the mill additionally needs transmission and grinding equipment.", "sourceIds": ["vitruvius-watermills"] },
-        { "elementId": "aqueduct", "relationship": "documented", "explanation": "The Barbegal complex was supplied by an aqueduct, not simply a wheel placed in an uncontrolled river.", "sourceIds": ["barbegal-hydraulics"] },
-        { "elementId": "water-screw", "relationship": "gameplay-abstraction", "explanation": "Waterwheel names power conversion here; Water Screw is a distinct water-lifting mechanism, not an alias.", "sourceIds": ["vitruvius-watermills", "vitruvius-machines"] }
+        { "elementId": "watermill", "relationship": "documented", "category": "technological", "explanation": "A wheel can supply rotary power to milling; the mill additionally needs transmission and grinding equipment.", "sourceIds": ["vitruvius-watermills"] },
+        { "elementId": "aqueduct", "relationship": "documented", "category": "architectural", "explanation": "The Barbegal complex was supplied by an aqueduct, not simply a wheel placed in an uncontrolled river.", "sourceIds": ["barbegal-hydraulics"] },
+        { "elementId": "water-screw", "relationship": "gameplay-abstraction", "category": "technological", "explanation": "Waterwheel names power conversion here; Water Screw is a distinct water-lifting mechanism, not an alias.", "sourceIds": ["vitruvius-watermills", "vitruvius-machines"] }
       ],
       "approximateDates": [{ "dateRange": "Second century CE: Barbegal waterwheel complex", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": 101, "endYear": 200, "approximate": true }, "regions": ["Barbegal, southern France"], "sourceIds": ["barbegal-carbonates", "barbegal-hydraulics"], "note": "Regional complex chronology; wooden machinery has decayed and wheel/flume geometry is reconstructed from archaeological traces and carbonate deposits." }],
       "associatedRegions": ["Roman Mediterranean", "Barbegal, southern France"],
@@ -1353,9 +1353,9 @@
       "manufactureOrUse": { "text": "UCL's Egyptian production account separates choosing clay, forming, drying and firing, with hand methods as well as wheels. It lists open-fire and kiln firing, so a kiln is not a universal prerequisite. Vessel form and fired fabric do not by themselves identify an exact contents history or prove every proposed use.", "sourceIds": ["ucl-pottery-production"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "Stone Age gameplay accommodates pottery before farming and before the specialized Bronze Age equipment branch. Xianrendong is a regional early-evidence example, not a universal origin or adoption date; the consulted abstract proposes cooking rather than establishing every vessel's function.", "sourceIds": ["xianrendong-pottery", "ucl-pottery-production"] },
       "relatedDiscoveries": [
-        { "elementId": "clay", "relationship": "documented", "explanation": "Clay selection is part of pottery production, alongside forming, drying and firing.", "sourceIds": ["ucl-pottery-production"] },
-        { "elementId": "pottery-wheel", "relationship": "documented", "explanation": "Rotating equipment is one forming option, not a requirement for pottery.", "sourceIds": ["ucl-pottery-production"] },
-        { "elementId": "kiln", "relationship": "documented", "explanation": "The Egyptian account distinguishes kiln and open-fire firing rather than requiring kilns for all ceramics.", "sourceIds": ["ucl-pottery-production"] }
+        { "elementId": "clay", "relationship": "documented", "category": "material", "explanation": "Clay selection is part of pottery production, alongside forming, drying and firing.", "sourceIds": ["ucl-pottery-production"] },
+        { "elementId": "pottery-wheel", "relationship": "documented", "category": "technological", "explanation": "Rotating equipment is one forming option, not a requirement for pottery.", "sourceIds": ["ucl-pottery-production"] },
+        { "elementId": "kiln", "relationship": "documented", "category": "manufacturing", "explanation": "The Egyptian account distinguishes kiln and open-fire firing rather than requiring kilns for all ceramics.", "sourceIds": ["ucl-pottery-production"] }
       ],
       "approximateDates": [{ "dateRange": "Approximately 20,000 years ago: Xianrendong pottery contexts", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Xianrendong Cave, China"], "sourceIds": ["xianrendong-pottery"], "note": "Abstract-reported contextual chronology, not a directly verified first invention or a claim that farming was present." }],
       "associatedRegions": ["Xianrendong Cave, China", "Egypt"],
@@ -3281,10 +3281,10 @@
       "manufactureOrUse": { "text": "Accounts based on Pliny and modern experiments describe removing the outer rind and cutting the pith lengthwise into thin strips. The strips were laid side by side in two layers at right angles, pressed or beaten flat, then dried and sometimes smoothed. Strips projecting at one edge made it easier to join sheets into a roll. Pliny wrote much later, and some details of strip cutting may have varied.", "sourceIds": ["hamburg-papyrus-support"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "The Egyptian examples fit the Atlas’s Bronze Age chapter. The blank roll dates a surviving manufactured object, not the invention of the material or the first act of writing on it.", "sourceIds": ["hamburg-papyrus-support", "ifao-wadi-el-jarf"] },
       "relatedDiscoveries": [
-        { "elementId": "writing", "relationship": "documented", "explanation": "The Wadi el-Jarf documents show inked writing on papyrus; the Mesopotamian barley account shows a different medium, clay.", "sourceIds": ["ifao-wadi-el-jarf", "met-barley-account"] },
+        { "elementId": "writing", "relationship": "documented", "category": "regional-comparison", "explanation": "The Wadi el-Jarf documents show inked writing on papyrus; the Mesopotamian barley account shows a different medium, clay.", "sourceIds": ["ifao-wadi-el-jarf", "met-barley-account"] },
         { "elementId": "quill", "relationship": "documented", "explanation": "The reed pen and papyrus sheet are different parts of a writing kit. The pen’s catalog does not specify its nib manufacture or identify the tool that wrote Merer’s log.", "sourceIds": ["ba-reed-pen"] },
-        { "elementId": "clinical-observation", "relationship": "documented", "explanation": "The substantially later Edwin Smith Papyrus preserves structured trauma cases; its NLM summary does not establish manufacturing methods.", "sourceIds": ["nlm-smith-papyrus"] },
-        { "elementId": "scroll", "relationship": "documented", "explanation": "Joining papyrus sheets makes a longer support that can be stored rolled.", "sourceIds": ["hamburg-papyrus-support"] },
+        { "elementId": "clinical-observation", "relationship": "documented", "category": "intellectual", "explanation": "The substantially later Edwin Smith Papyrus preserves structured trauma cases; its NLM summary does not establish manufacturing methods.", "sourceIds": ["nlm-smith-papyrus"] },
+        { "elementId": "scroll", "relationship": "documented", "category": "manufacturing", "explanation": "Joining papyrus sheets makes a longer support that can be stored rolled.", "sourceIds": ["hamburg-papyrus-support"] },
         { "elementId": "ink", "relationship": "documented", "explanation": "Ink analyses on much later Tebtunis papyri concern the marks, not the manufacture of the sheet or the composition of Merer’s ink.", "sourceIds": ["tebtunis-ink-analysis"] }
       ],
       "approximateDates": [
@@ -3355,8 +3355,8 @@
       "manufactureOrUse": { "text": "A hand stencil marks the outline around a hand, while figurative painting depicts a recognizable subject. Uranium-series dating measures when calcite grew, not when pigment was applied. Where intact calcite overlies paint, the paint was already there when that layer formed: the calcite therefore sets a minimum age.", "sourceIds": ["sulawesi-stencils-2014", "sulawesi-scene-2024"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "The selected examples fall well within the Pleistocene. Stone Age placement does not establish the first cave painting or a worldwide sequence from stencils to figures.", "sourceIds": ["sulawesi-stencils-2014", "sulawesi-scene-2024"] },
       "relatedDiscoveries": [
-        { "elementId": "pigment", "relationship": "gameplay-abstraction", "explanation": "A prepared colorant is not by itself evidence of a surviving image or a known painting technique.", "sourceIds": [] },
-        { "elementId": "art", "relationship": "gameplay-abstraction", "explanation": "The game groups these motifs as images without assigning an original purpose to them.", "sourceIds": [] }
+        { "elementId": "pigment", "relationship": "gameplay-abstraction", "category": "material", "explanation": "A prepared colorant is not by itself evidence of a surviving image or a known painting technique.", "sourceIds": [] },
+        { "elementId": "art", "relationship": "gameplay-abstraction", "category": "cultural", "explanation": "The game groups these motifs as images without assigning an original purpose to them.", "sourceIds": [] }
       ],
       "approximateDates": [
         { "dateRange": "At least 39,900 years ago: a hand stencil", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Maros-Pangkep, Sulawesi, Indonesia"], "note": "Minimum reported for one stencil in the 2014 study, not an age for all the stencils.", "sourceIds": ["sulawesi-stencils-2014"] },
@@ -3427,9 +3427,9 @@
       "manufactureOrUse": { "text": "A harvesting edge cuts plant stems; neither iron nor domesticated crops are necessary. At Ohalo II, wear on flint blades suggested handheld tools as well as hafted inserts. A much later bronze fragment from Glascoed has rivet holes at the handle end and sharpening marks. The Tawilan catalog identifies an iron sickle but does not tell us what plants it cut or exactly how it was made.", "sourceIds": ["ohalo-composite-sickles", "wales-glascoed-bronze-sickle", "met-tawilan-iron-sickle"] },
       "agePlacement": { "status": "earlier-precedents", "text": "The Tawilan piece supports the Iron Age focus on iron. The Ohalo II blades are earlier evidence for harvesting technology, not earlier iron sickles.", "sourceIds": ["met-tawilan-iron-sickle", "ohalo-composite-sickles"] },
       "relatedDiscoveries": [
-        { "elementId": "iron-tool", "relationship": "documented", "explanation": "The Tawilan object is cataloged as iron, not simply as an object found in an Iron Age layer.", "sourceIds": ["met-tawilan-iron-sickle"] },
-        { "elementId": "stone-tool", "relationship": "documented", "explanation": "Some flint blades were interpreted as mounted cutting inserts.", "sourceIds": ["ohalo-composite-sickles"] },
-        { "elementId": "crop", "relationship": "documented", "explanation": "The Ohalo II wear study points to wild cereals; growing a domesticated crop is not a prerequisite for cutting grain stems.", "sourceIds": ["ohalo-composite-sickles"] }
+        { "elementId": "iron-tool", "relationship": "documented", "category": "material", "explanation": "The Tawilan object is cataloged as iron, not simply as an object found in an Iron Age layer.", "sourceIds": ["met-tawilan-iron-sickle"] },
+        { "elementId": "stone-tool", "relationship": "documented", "category": "technological", "explanation": "Some flint blades were interpreted as mounted cutting inserts.", "sourceIds": ["ohalo-composite-sickles"] },
+        { "elementId": "crop", "relationship": "documented", "category": "agricultural", "explanation": "The Ohalo II wear study points to wild cereals; growing a domesticated crop is not a prerequisite for cutting grain stems.", "sourceIds": ["ohalo-composite-sickles"] }
       ],
       "approximateDates": [
         { "dateRange": "About 23,000 years ago: harvesting blades", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Ohalo II, Sea of Galilee"], "note": "Site context for flint blades, not the date of iron harvesting tools.", "sourceIds": ["ohalo-composite-sickles"] },
@@ -3499,7 +3499,7 @@
       "relatedDiscoveries": [
         { "elementId": "anchor", "relationship": "documented", "explanation": "The underwater and stored anchors are evidence of facilities for mooring and resupply.", "sourceIds": ["tallet-marouard-jarf-anchors"] },
         { "elementId": "papyrus", "relationship": "documented", "explanation": "Late-Khufu accounts and logs were recovered at a gallery entrance.", "sourceIds": ["ifao-wadi-el-jarf"] },
-        { "elementId": "maritime-trade", "relationship": "gameplay-abstraction", "explanation": "A state expedition base is not necessarily a commercial market.", "sourceIds": [] }
+        { "elementId": "maritime-trade", "relationship": "gameplay-abstraction", "category": "economic", "explanation": "A state expedition base is not necessarily a commercial market.", "sourceIds": [] }
       ],
       "approximateDates": [{ "dateRange": "c. 2600–2500 BCE: early Fourth Dynasty port use", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -2600, "endYear": -2500, "approximate": true }, "regions": ["Wadi el-Jarf, Egypt"], "note": "The expedition overview attributes use to Snefru and Khufu; the written deposit comes from late in Khufu’s reign.", "sourceIds": ["ifao-wadi-el-jarf"] }],
       "associatedRegions": ["Wadi el-Jarf, Egypt"],
@@ -3520,9 +3520,9 @@
       "manufactureOrUse": { "text": "A trench across canal 3 exposed sand and silt filling a channel that cut earlier occupation deposits containing ovens and pottery. It lay by an engineered crossing commonly called the bridge, whose precise hydraulic function is debated. The team used the channel cut, layers, mapped relationships and built context together; water-laid sediment alone would not distinguish an engineered channel from a river.", "sourceIds": ["girsu-canal-radiocarbon"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "The reconstructed local use history fits Bronze Age southern Mesopotamia. The sequence brackets episodes of channel activity and infilling, not when canals were first built anywhere.", "sourceIds": ["girsu-canal-radiocarbon"] },
       "relatedDiscoveries": [
-        { "elementId": "irrigation", "relationship": "documented", "explanation": "Bringing water to fields is one use of a canal, not the definition of all channels.", "sourceIds": ["girsu-canal-radiocarbon"] },
-        { "elementId": "river", "relationship": "gameplay-abstraction", "explanation": "Natural channels help shape the landscape; the tool recipe does not turn every old riverbed into a canal.", "sourceIds": [] },
-        { "elementId": "map", "relationship": "gameplay-abstraction", "explanation": "Mapping channels aids modern interpretation but is not proof of how their builders planned them.", "sourceIds": [] }
+        { "elementId": "irrigation", "relationship": "documented", "category": "agricultural", "explanation": "Bringing water to fields is one use of a canal, not the definition of all channels.", "sourceIds": ["girsu-canal-radiocarbon"] },
+        { "elementId": "river", "relationship": "gameplay-abstraction", "category": "environmental", "explanation": "Natural channels help shape the landscape; the tool recipe does not turn every old riverbed into a canal.", "sourceIds": [] },
+        { "elementId": "map", "relationship": "gameplay-abstraction", "category": "intellectual", "explanation": "Mapping channels aids modern interpretation but is not proof of how their builders planned them.", "sourceIds": [] }
       ],
       "approximateDates": [{ "dateRange": "Third to early second millennium BCE: Girsu canal evidence", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Girsu (Tello), southern Iraq"], "note": "The study places canal use by the Early Dynastic I period and relates later filling or disuse to Isin-Larsa and subsequent deposits. This is not a direct construction date for each canal.", "sourceIds": ["girsu-canal-radiocarbon"] }],
       "associatedRegions": ["Girsu (Tello), southern Iraq"],
@@ -3598,9 +3598,9 @@
       "manufactureOrUse": { "text": "The earlier Sumerian collection associated with Ur-Namma is represented today by a scholarly composite drawn from text witnesses. Hammurabi’s later basalt stele puts conditional rulings about matters such as property and family alongside a relief asserting the king’s relationship to justice. Separately, texts found in houses at Nippur record transactions including house sales and inheritances.", "sourceIds": ["cdli-ur-namma-collection", "louvre-hammurabi-stele", "isac-nippur-neighborhoods"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "Bronze Age placement fits these written collections and records of practice. Earlier or unwritten rules are not ruled out by the survival of these texts.", "sourceIds": ["cdli-ur-namma-collection", "louvre-hammurabi-stele", "isac-nippur-neighborhoods"] },
       "relatedDiscoveries": [
-        { "elementId": "writing", "relationship": "documented", "explanation": "Writing preserves collections and records but is not needed for the existence of rules.", "sourceIds": ["cdli-ur-namma-collection", "louvre-hammurabi-stele"] },
+        { "elementId": "writing", "relationship": "documented", "category": "administrative", "explanation": "Writing preserves collections and records but is not needed for the existence of rules.", "sourceIds": ["cdli-ur-namma-collection", "louvre-hammurabi-stele"] },
         { "elementId": "city", "relationship": "documented", "explanation": "An excavated urban neighborhood provides a snapshot of practice; communities need not be cities to have rules.", "sourceIds": ["isac-nippur-neighborhoods"] },
-        { "elementId": "seal", "relationship": "gameplay-abstraction", "explanation": "The recipe’s seal indicates authority symbolically, not a necessary condition for law.", "sourceIds": [] }
+        { "elementId": "seal", "relationship": "gameplay-abstraction", "category": "political", "explanation": "The recipe’s seal indicates authority symbolically, not a necessary condition for law.", "sourceIds": [] }
       ],
       "approximateDates": [
         { "dateRange": "Late third millennium BCE: Ur III setting of the Ur-Namma collection", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Southern Mesopotamia"], "note": "Context for the earlier collection, not the date of each surviving text witness.", "sourceIds": ["cdli-ur-namma-collection"] },
@@ -3625,7 +3625,7 @@
       "agePlacement": { "status": "regional-gameplay-placement", "text": "The Kassite-period field map illustrates a Bronze Age example. The Babylonian world map is a later comparison; it does not date the origin of mapping and is not evidence for Bronze Age cosmological mapmaking.", "sourceIds": ["penn-nippur-field-map", "bmimages-world-tablet", "whe-babylonian-map"] },
       "relatedDiscoveries": [
         { "elementId": "cartography", "relationship": "documented", "explanation": "The world tablet is shared evidence; Cartography also compares distinct traditions of geographic representation.", "sourceIds": ["whe-babylonian-map"] },
-        { "elementId": "clay-tablet", "relationship": "documented", "explanation": "Both surviving examples are on clay rather than charcoal-marked papyrus.", "sourceIds": ["penn-nippur-field-map", "bmimages-world-tablet"] },
+        { "elementId": "clay-tablet", "relationship": "documented", "category": "material", "explanation": "Both surviving examples are on clay rather than charcoal-marked papyrus.", "sourceIds": ["penn-nippur-field-map", "bmimages-world-tablet"] },
         { "elementId": "canal", "relationship": "documented", "explanation": "On the Nippur tablet, canals organize the representation of land and settlements.", "sourceIds": ["penn-nippur-field-map"] }
       ],
       "approximateDates": [

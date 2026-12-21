@@ -235,6 +235,10 @@ export const historicalEntrySchema = z.strictObject({
   relatedDiscoveries: z.array(z.strictObject({
     elementId: historicalId,
     relationship: z.enum(['documented', 'gameplay-abstraction']),
+    category: z.enum([
+      'material', 'manufacturing', 'technological', 'agricultural', 'architectural', 'economic',
+      'administrative', 'political', 'intellectual', 'environmental', 'cultural', 'regional-comparison',
+    ]).optional(),
     explanation: historicalText,
     sourceIds: historicalSourceIds,
   })).refine(

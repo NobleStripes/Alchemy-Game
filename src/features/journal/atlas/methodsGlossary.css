@@ -1,0 +1,27 @@
+.methods-glossary dl {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.methods-glossary dl > div {
+  padding: 12px;
+  border-top: var(--border);
+}
+
+.methods-glossary .method-relevant {
+  background: var(--surface);
+  border-inline-start: 3px solid var(--teal);
+}
+
+.methods-glossary dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.methods-glossary dd { margin: 0; }
+.methods-glossary dd p { margin: 6px 0; }
+.methods-glossary a { color: var(--teal-dark); }

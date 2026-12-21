@@ -56,6 +56,38 @@ const evidenceAudit = [
 ] as const
 
 describe('Historical Encyclopedia', () => {
+  it('distinguishes testimony, artifacts and interpretation, keeping each citation with its claim', async () => {
+    discover('historical-writing', 'adhesive')
+    const user = await openAtlas()
+    const record = historicalResearch.records.find(({ elementId }) => elementId === 'historical-writing')!
+    const article = within(await selectEntry(user, record.elementName))
+    for (const [index, name] of ['Textual testimony', 'Archaeological objects', 'Scholarly interpretation'].entries()) {
+      const section = within(article.getByRole('region', { name }))
+      const claim = record.archaeologicalEvidence[index]
+      expect(section.getByText(claim.text)).toBeVisible()
+      expect(section.getByRole('link', { name: /^Reference/ })).toHaveAttribute('href', `#history-source-${claim.sourceIds[0]}`)
+    }
+    expect(article.getByText(/Iconographic evidence:/)).toBeVisible()
+    const before = snapshotProgress(useGameStore.getState())
+    await user.click(article.getByText('How to read uncertainty'))
+    expect(article.getByText(/Not finding evidence is not proof of absence/)).toBeVisible()
+    const adhesive = await selectEntry(user, 'Adhesive')
+    expect(within(adhesive).getByText(/Experimental reconstruction tests/)).toBeVisible()
+    expect(snapshotProgress(useGameStore.getState())).toEqual(before)
+  })
+
+  it('offers article downloads only for available research and drops the controls after reset', async () => {
+    discover('heat', 'writing')
+    const user = await openAtlas()
+    await selectEntry(user, 'Heat')
+    expect(screen.queryByText('Export Markdown')).toBeNull()
+    await selectEntry(user, 'Writing')
+    expect(screen.getByRole('button', { name: 'Export Markdown' })).toBeVisible()
+    act(() => useGameStore.getState().resetProgress())
+    expect(screen.queryByText('Export Markdown')).toBeNull()
+    expect(screen.queryByText('Print / Save PDF')).toBeNull()
+  })
+
   it('restores searches, filters and sort on Back and Forward, and branches without duplicate visits', async () => {
     discover('clay', 'pottery', 'kiln', 'fired-brick')
     const user = await openAtlas()
@@ -569,7 +601,7 @@ describe('Historical Encyclopedia', () => {
     expect(within(entry).getByText(/Classical Antiquity is an overlapping Mediterranean chapter/)).toBeVisible()
     expect(within(entry).getByText('Manufacture and use')).toBeVisible()
     expect(within(entry).getByText('Why it mattered')).toBeVisible()
-    expect(within(entry).getByText('Contested interpretation · interpretation')).toBeVisible()
+    expect(within(entry).getByText('Contested interpretation')).toBeVisible()
     expect(within(entry).getByRole('link', { name: 'Metaphors and the Invention of Writing' }))
       .toHaveAttribute('href', 'https://doi.org/10.1111/tops.12768')
     expect(within(entry).getByText(/Ludovica Ottaviano/)).toHaveTextContent('Published 2024-11-25')
@@ -643,7 +675,7 @@ describe('Historical Encyclopedia', () => {
     discover('lens', 'plow', 'road')
     const user = await openAtlas()
     let entry = await selectEntry(user, 'Lens')
-    expect(within(entry).getByText('Contested interpretation · interpretation')).toBeVisible()
+    expect(within(entry).getByText('Contested interpretation')).toBeVisible()
     expect(within(entry).getByText(/decorative inlay more likely/)).toBeVisible()
     entry = await selectEntry(user, 'Ard')
     expect(within(entry).getByText('Predates its gameplay age: earlier precedents')).toBeVisible()

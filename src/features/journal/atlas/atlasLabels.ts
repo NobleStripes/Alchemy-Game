@@ -17,6 +17,13 @@ export const evidenceLabels = {
   disputed: 'Contested interpretation',
 }
 
+export const evidenceTypeLabels = {
+  artifact: 'Archaeological objects',
+  'excavated-context': 'Excavated contexts',
+  'textual-evidence': 'Textual testimony',
+  interpretation: 'Scholarly interpretation',
+}
+
 export const placementLabels = {
   'earlier-precedents': 'Predates its gameplay age: earlier precedents',
   'regional-gameplay-placement': 'Regional gameplay placement',

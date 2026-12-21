@@ -51,3 +51,19 @@
 .history-indicator { margin: 4px 0; padding: 3px 6px; display: block; width: fit-content; max-width: 100%; color: var(--teal-dark); background: #e3f5f1; border: 1px solid #badad4; border-radius: 4px; font-size: 10px; font-weight: 700; }
 .history-indicator[data-interpretation='disputed'], .history-indicator[data-interpretation='hypothesis'] { color: #805a12; background: #fff1c6; border-color: #d8bd78; }
 .history-sources summary { cursor: pointer; font-size: 11px; }
+.reader-preferences .atlas-tools { align-items: center; gap: 12px; font-size: 14px; }
+.reader-preferences select { padding: 6px; margin-left: 6px; max-width: 100%; font: inherit; }
+.atlas-reader[data-size='large'] .history-entry { font-size: 18px; }
+.atlas-reader[data-size='largest'] .history-entry { font-size: 22px; }
+.atlas-reader[data-spacious='true'] .history-entry { line-height: 2; }
+.atlas-reader[data-wide='true'] .history-entry { max-width: none; }
+.atlas-reader .history-entry h4 { font-size: 1.1em; }
+.atlas-reader .history-entry h5 { margin: 12px 0 4px; color: var(--ink); font-size: 1em; }
+.atlas-reader .history-entry :is(summary, .history-indicator, .detail-desc, .journal-element-btn) { font-size: 0.9em; }
+.history-entry :is(h4, summary) { scroll-margin-top: var(--header-offset, 88px); }
+.history-entry summary { cursor: pointer; padding-block: 5px; }
+.atlas-reader :is(summary, select):focus-visible { outline: 2px solid var(--teal-dark); outline-offset: 2px; }
+.article-secondary { margin: 1em 0; }
+.article-secondary summary h4 { display: inline; border: 0; padding: 0; }
+.method-note { padding: 0.75em; border-left: 3px solid var(--teal); background: var(--surface-inset); }
+.atlas-reader .article-top { margin: 12px 0; font-size: 14px; min-height: var(--control-size); }

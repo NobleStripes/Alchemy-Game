@@ -1,35 +1,57 @@
 import type { HistoricalResearchRecord } from '../../../game/content/research'
 import type { ReactNode } from 'react'
-import { evidenceLabels } from './atlasLabels'
+import { evidenceLabels, evidenceTypeLabels } from './atlasLabels'
+
+function methodNote(id: string) {
+  if (['adhesive', 'gouge', 'blacksmith'].includes(id)) {
+    return 'Experimental reconstruction tests what could work. It cannot establish that an ancient maker used exactly that technique.'
+  }
+  if (id === 'lime-mortar') return 'Modern laboratory experiments test a proposed process, not the intentions of the original builders.'
+  if (['spindle', 'fibre', 'loom', 'textile', 'clothing', 'bellows', 'scribe', 'arch',
+    'wax-tablet', 'historical-writing', 'lathe', 'cart', 'chariot'].includes(id)) {
+    return 'Iconographic evidence: a depiction records how something was represented, not necessarily how it was made or used.'
+  }
+}
 
 export function AtlasEvidence({ record, passage }: {
   record: HistoricalResearchRecord
   passage: (entry: HistoricalResearchRecord['historicalOverview']) => ReactNode
 }) {
   const isHistoricalModel = record.agePlacement.status === 'historical-model'
+  const note = methodNote(record.elementId)
   return (
     <>
-      <h4>{isHistoricalModel ? 'Intellectual-history evidence' : 'Archaeological context'}</h4>
+      <h4 id="article-evidence" tabIndex={-1}>{isHistoricalModel ? 'Intellectual-history evidence' : 'Archaeological context'}</h4>
       {isHistoricalModel && (
         <p>Philosophical texts attest the historical theory, not its scientific validity. Textual evidence is distinct from excavated artifacts.</p>
       )}
       {record.archaeologicalEvidence.length === 0
         ? <p>No material evidence is established in this research record.</p>
-        : (
-          <ul>
-            {record.archaeologicalEvidence.map((entry, index) => (
-              <li key={index}>
-                <span className="history-indicator" data-interpretation={entry.interpretation}>
-                  {evidenceLabels[entry.interpretation]} · {entry.evidenceType}
-                </span>
-                {passage(entry)}
-              </li>
-            ))}
-          </ul>
-        )}
+        : Object.entries(evidenceTypeLabels).map(([type, label]) => {
+          const entries = record.archaeologicalEvidence.filter((entry) => entry.evidenceType === type)
+          if (!entries.length) return null
+          return (
+            <section key={type} aria-label={label}>
+              <h5>{label}</h5>
+              {type === 'textual-evidence' && <p>What a text reports and what happened can differ. Consider the author's purpose and how the text reached us.</p>}
+              {type === 'interpretation' && <p>These are interpretations of evidence, not direct observations of the past.</p>}
+              <ul>
+                {entries.map((entry, index) => (
+                  <li key={index}>
+                    <span className="history-indicator" data-interpretation={entry.interpretation}>
+                      {evidenceLabels[entry.interpretation]}
+                    </span>
+                    {passage(entry)}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        })}
+      {note && <p className="method-note">{note}</p>}
       {record.independentDevelopments.length > 0 && (
-        <>
-          <h4>Independent regional developments</h4>
+        <details open className="article-secondary">
+          <summary><h4>Independent regional developments</h4></summary>
           <ul>
             {record.independentDevelopments.map((entry, index) => (
               <li key={index}>
@@ -38,7 +60,7 @@ export function AtlasEvidence({ record, passage }: {
               </li>
             ))}
           </ul>
-        </>
+        </details>
       )}
     </>
   )

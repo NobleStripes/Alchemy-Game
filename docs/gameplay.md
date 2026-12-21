@@ -32,6 +32,12 @@ Regions come only from discovered articles. Of 89 distinct authored labels, thre
 
 **Bibliography** lists verified references from discovered articles and performed recipes. Search by title, author or institution, then narrow by type, publication date or access. Inspect the consulted passage and access limitations before citing. Copy a URL, formatted citation, Markdown link or multiple selected citations. Missing publication dates use “n.d.”; verification dates are not publication dates.
 
+In **Connections**, choose a discovery and explore incoming and outgoing links. Subject categories describe what a link concerns; documented relationships and gameplay associations remain distinct. Following a link backwards does not imply the reverse claim. Filters and expansion show only discoveries, not untried formulas.
+
+**Reading preferences** adjusts text size, spacing and width for the session. Jump to chronology, evidence or references and return to the article heading. Expand **How to read uncertainty** for guidance on preservation, competing dates and the limits of surviving evidence. Research methods are optional reading, not new elements or goals.
+
+**Export Markdown** downloads the current researched article locally, including its stable ID, export date, numbered citations, access limitations and only visible related entries. **Print / Save PDF** opens the browser print dialog. The print layout expands the article's disclosures and hides game controls; closing the dialog restores the previous disclosure states. Neither operation changes read markers, progress or Insight.
+
 Each article keeps the general chronology caveat in a collapsed **About gameplay ages** disclosure. Expand it for the distinction between symbolic Origins, regional archaeological periods and overlapping Classical Antiquity; entry-specific evidence and cautions remain in the article.
 
 Ordinary section switches focus the Atlas or Challenges heading or the remembered Play panel heading; returning to an active run in Challenges focuses its **Return to Challenges** control. Initial load and mobile-tab selection do not steal focus. Choosing a historical entry focuses its heading, and citation anchors lead to focusable bibliography entries below the persistent header. The Guide's **View History** shortcut still returns focus to its originating control when returning to Play, even after visiting Challenges.

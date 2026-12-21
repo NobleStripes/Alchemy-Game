@@ -1,3 +1,10 @@
+// Only additive editorial metadata is absent from the original research snapshots.
+export function baselineResearchField(this: object, key: string, value: unknown) {
+  if (key === 'bounds' && 'dateRange' in this) return undefined
+  if (key === 'category' && 'relationship' in this) return undefined
+  return value
+}
+
 export const atlasDescriptionCorrections = {
   house: ['Walls arranged around a place to live.', 'A built dwelling with indoor space for everyday life, whether made of brush, earth, timber or stone.'],
   map: ['Charcoal marks turning remembered journeys into shared direction.', 'A diagram of places, routes or boundaries, drawn, inscribed or made on another surface.'],

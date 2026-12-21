@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { HistoricalResearchRecord } from '../../../game/content/research'
 import { useGameStore } from '../../../game/state/useGameStore'
 import { visibleRelationships } from './atlasSearch'
+import { classificationLabels, groupRelationships } from './relationshipLabels'
 
 export function AtlasRelatedDiscoveries({ record, discovered, citations, onSelect }: {
   record: HistoricalResearchRecord
@@ -16,24 +17,27 @@ export function AtlasRelatedDiscoveries({ record, discovered, citations, onSelec
     <>
       <h4>Related discoveries</h4>
       <p>Connections between topics, not combination instructions. Only discovered entries appear.</p>
-      <ul>
-        {related.map((link) => (
-          <li key={link.elementId}>
-            <button
-              className="journal-element-btn"
-              type="button"
-              onClick={() => onSelect(link.elementId)}
-              aria-label={`Read history of ${elementsById.get(link.elementId)?.name}`}
-            >
-              {elementsById.get(link.elementId)?.name}
-            </button>
-            <span className="history-indicator">
-              {link.relationship === 'documented' ? 'Documented relationship' : 'Gameplay association'}
-            </span>
-            <p>{link.explanation}{citations(link.sourceIds)}</p>
-          </li>
-        ))}
-      </ul>
+      {groupRelationships(related).map(([category, links]) => (
+        <div key={category}>
+          <h5>{category}</h5>
+          <ul>
+            {links.map((link) => (
+              <li key={link.elementId}>
+                <button
+                  className="journal-element-btn"
+                  type="button"
+                  onClick={() => onSelect(link.elementId)}
+                  aria-label={`Read history of ${elementsById.get(link.elementId)?.name}`}
+                >
+                  {elementsById.get(link.elementId)?.name}
+                </button>
+                <span className="history-indicator">{classificationLabels[link.relationship]}</span>
+                <p>{link.explanation}{citations(link.sourceIds)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </>
   )
 }

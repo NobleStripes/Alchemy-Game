@@ -34,7 +34,7 @@
   {
     "elementId": "ember",
     "template": "natural-phenomenon",
-    "reviewedHistoryHash": "cddded0066b7e10efeff4acaabd4bc1630411614c502ed9e2f8e561bc4a48ece",
+    "reviewedHistoryHash": "f3e088a4deea7cddacbda040a348b248b753cbf731b9143bb01b678a1c823568",
     "overview": { "text": "Fire starts the game as a symbolic essence. In fifth-century BCE Greece, Empedocles counted fire among four enduring roots of nature. Modern chemistry describes combustion as a reaction.", "sourceIds": ["sep-empedocles", "openstax-combustion"] },
     "process": [
       { "text": "A fuel reacts with an oxidant.", "sourceIds": ["openstax-combustion"] },
@@ -48,7 +48,7 @@
   {
     "elementId": "tide",
     "template": "natural-phenomenon",
-    "reviewedHistoryHash": "7f53fc390697b887ef02a062f54510ecb55cfbc7d0d63293e3ab42b507e720a1",
+    "reviewedHistoryHash": "824b1dc829f190c51eaa01086e061dd70b6123a89f051f886a8710512193f498",
     "overview": { "text": "Aristotle called elemental water cold and moist. Today chemists describe pure water as a compound, and hydrologists trace its movement between oceans, land and the atmosphere.", "sourceIds": ["mit-aristotle-elements", "openstax-matter", "usgs-water-cycle"] },
     "process": [
       { "text": "Solar energy drives evaporation from bodies of water.", "sourceIds": ["usgs-water-cycle"] },
@@ -62,7 +62,7 @@
   {
     "elementId": "stone",
     "template": "intellectual",
-    "reviewedHistoryHash": "dfb9ccefc4bc7e2aa74258b1738ec1e01850bfac090e3f652b2d1b0a15c9b7b1",
+    "reviewedHistoryHash": "567cd5404a1ef1463e0ae3893166f15942c563f0f041fbc75ee6a439332f066d",
     "overview": { "text": "In Greek natural philosophy, earth helped explain solid matter. Empedocles called it a root of nature. A century later, Aristotle described elemental earth through cold and dryness.", "sourceIds": ["sep-empedocles", "mit-aristotle-elements"] },
     "process": [
       { "text": "Empedocles counted earth among four enduring roots.", "sourceIds": ["sep-empedocles"] },
@@ -76,7 +76,7 @@
   {
     "elementId": "gale",
     "template": "intellectual",
-    "reviewedHistoryHash": "583785a00ebc9719dce4496c6af494126fd7ae5445c67603a216fc6c01ca054c",
+    "reviewedHistoryHash": "ee72c2c779e66c6e60b125861d2ed62830fa8dc2e47b5c82372788edc519506b",
     "overview": { "text": "What did Greek philosophers mean by air? Empedocles included it among four roots of nature. Aristotle later described elemental air as hot and moist, even though a breeze can feel cold.", "sourceIds": ["sep-empedocles", "mit-aristotle-elements"] },
     "process": [
       { "text": "Empedocles treated air as a lasting constituent of things.", "sourceIds": ["sep-empedocles"] },
@@ -90,7 +90,7 @@
   {
     "elementId": "clay",
     "template": "natural-material",
-    "reviewedHistoryHash": "1c6371e8aa0ffbae71f01af0dc46fb8802b58b418f3f4e4fd00324aa19c38894",
+    "reviewedHistoryHash": "bcc8fbc700d3f74d9b11266477d2dc6bc91c8e077eb10c4acfb85d1ba1e2708f",
     "overview": { "text": "Clay can mean a family of minerals or particles of a very small size. Weathering can create clay minerals, while moving water can gather existing particles into deposits.", "sourceIds": ["usgs-clays"] },
     "process": [
       { "text": "Potters select clay with suitable working properties.", "sourceIds": ["ucl-pottery-production"] },
@@ -129,7 +129,7 @@
   {
     "elementId": "pottery",
     "template": "object",
-    "reviewedHistoryHash": "ddb5b9fb5ad64c565b6aa6a3e3abad2edf0bcc7ec12c002cc0fac0ff01481c08",
+    "reviewedHistoryHash": "f82aa030210d3dffd7f8fb363157c944d3faf2ce43a84f0736b1009d8ea2013f",
     "overview": { "text": "At Xianrendong Cave in China, researchers report pottery from contexts about 20,000 years old. Mobile foragers made these ceramics long before farming became part of life there.", "sourceIds": ["xianrendong-pottery"] },
     "process": [
       { "text": "In Egyptian examples, potters selected and prepared clay.", "sourceIds": ["ucl-pottery-production"] },
@@ -194,7 +194,7 @@
   {
     "elementId": "loom",
     "template": "technology",
-    "reviewedHistoryHash": "92289d1d4c1522dc7adb8db4b76287e12197029894d5a5c1c48938a98b5ce542",
+    "reviewedHistoryHash": "102f45c0dad923fce467f41baaae76585af663713fcc9941b3f9e4aa6d04cfde",
     "overview": { "text": "A loom keeps threads in order as a weaver turns yarn into cloth. Egyptian workshop scenes show looms laid out along the ground, while later examples include upright arrangements.", "sourceIds": ["ucl-textile-tools"] },
     "process": [
       { "text": "The weaver arranges the warp threads on the loom.", "sourceIds": ["ucl-textile-tools"] },
@@ -207,7 +207,7 @@
   {
     "elementId": "kiln",
     "template": "technology",
-    "reviewedHistoryHash": "42da3dd1922076be803c1639728aa1d7eadb7b1b9aa1bb6b6cd7ad18f9ee08b0",
+    "reviewedHistoryHash": "b6c45a87cb359ec70af750a1fe76e5cc6bac76e073ef9bb233eea131759d1c36",
     "overview": { "text": "A kiln directs heat and airflow during firing. In the greater Indus region during the third millennium BCE, potters used open firing places alongside structures with one or two chambers.", "sourceIds": ["harappa-kiln-summary", "ucl-pottery-kilns"] },
     "process": [
       { "text": "In an updraft kiln, heat rises from a fire below.", "sourceIds": ["ucl-pottery-kilns", "harappa-kiln-summary"] },
@@ -220,7 +220,7 @@
   {
     "elementId": "pottery-wheel",
     "template": "technology",
-    "reviewedHistoryHash": "91dbb9ddab88fe22e2f7959406467c1de77b6bf520e9de3ceae29fa23b93476c",
+    "reviewedHistoryHash": "80f187dc71595968fecd45897d17b76b2760deb1d80234ccf72cbcabfbe47f1e",
     "overview": { "text": "The pottery wheel brought rotation to an established craft. Berg places its Near Eastern development in the fifth millennium BCE, when potters could combine hand shaping with stages of wheel work.", "sourceIds": ["berg-potters-wheel", "xianrendong-pottery"] },
     "process": [
       { "text": "The potter prepares workable clay.", "sourceIds": ["ucl-pottery-production"] },
@@ -273,7 +273,7 @@
   {
     "elementId": "citizenship",
     "template": "institution",
-    "reviewedHistoryHash": "9678e9a88b7e9d8e39917f5d0cb39dbc6e7a4dae6a6b9bb4560b2b5c7afecfef",
+    "reviewedHistoryHash": "2c3ac5ded09efc354dca3f548406d76b7748b1d1fe13713d4a56a5e54fbe3e91",
     "overview": { "text": "Who could help govern a city? Aristotle defined citizens by their part in public decisions or judgments. In Athens, women, enslaved people and foreigners lacked full political participation.", "sourceIds": ["sep-aristotle-politics"] },
     "process": [
       { "text": "Local rules determined who qualified to participate.", "sourceIds": ["sep-aristotle-politics"] },

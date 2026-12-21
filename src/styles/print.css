@@ -1,0 +1,42 @@
+body:has(.atlas-page:not([hidden]) .atlas-reader article),
+html:has(.atlas-page:not([hidden]) .atlas-reader article) {
+  background: white;
+  min-width: 0;
+}
+
+.game-shell:has(.atlas-page:not([hidden]) .atlas-reader article) {
+  display: block;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  background: white;
+  color: black;
+}
+
+.atlas-page:not([hidden]):has(.atlas-reader article) {
+  &, .historical-atlas, .atlas-browser, .atlas-reader, .history-entry {
+    display: block;
+    overflow: visible;
+    max-width: none;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    background: white;
+    color: black;
+  }
+
+  .historical-atlas > :not(.atlas-browser),
+  .atlas-browser > :not(.atlas-reader),
+  .atlas-reader > :not(article),
+  .history-read-control,
+  .history-read-control + p { display: none; }
+
+  .history-entry h3, .history-entry h4, .history-entry summary { break-after: avoid; }
+  .history-entry li { break-inside: avoid; }
+  .history-entry a[href^="http"]::after { content: " (" attr(href) ")"; }
+  .history-entry .journal-element-btn:not(.history-read-control) { border: 0; padding: 0; color: black; }
+}
+
+.game-shell:has(.atlas-page:not([hidden]) .atlas-reader article) > :not(.atlas-page) { display: none; }

@@ -2,6 +2,7 @@ import { useImperativeHandle, useMemo, useState, type Ref } from 'react'
 import { selectReadableHistories, selectUnreadHistories } from '../../game/state/selectors'
 import { useGameStore } from '../../game/state/useGameStore'
 import { AtlasArticle } from './atlas/AtlasArticle'
+import { ArticleTools, ArticleTopLink } from './atlas/ArticleTools'
 import { AtlasIndex } from './atlas/AtlasIndex'
 import { createAtlasIndex, searchHistories } from './atlas/atlasSearch'
 import { AtlasFilterControls } from './atlas/AtlasFilterControls'
@@ -30,6 +31,9 @@ function AtlasSession({ ref }: { ref?: Ref<HistoricalAtlasHandle> }) {
   const readIds = useGameStore((state) => state.readHistoricalElementIds)
   const [view, setView] = useState<typeof views[number]>('Encyclopedia')
   const [bookmarks, setBookmarks] = useState<string[]>([])
+  const [size, setSize] = useState('standard')
+  const [spacious, setSpacious] = useState(false)
+  const [wide, setWide] = useState(false)
   const discovered = useMemo(() => new Set(discoveredIds), [discoveredIds])
   const index = useMemo(() => createAtlasIndex(catalog, discovered), [catalog, discovered])
   const options = useMemo(() => atlasOptions(index.map(({ element }) => element), catalog), [index, catalog])
@@ -102,7 +106,7 @@ function AtlasSession({ ref }: { ref?: Ref<HistoricalAtlasHandle> }) {
           <AtlasFilterControls {...options} eras={catalog.eras} filters={filters} change={(filters) => setBrowse({ ...browse, filters })}
             sort={sort} setSort={(sort) => setBrowse({ ...browse, sort })} />
         </AtlasIndex>
-        <div className="atlas-reader">
+        <div className="atlas-reader" data-size={size} data-spacious={spacious} data-wide={wide}>
           <div className="atlas-tools" role="group" aria-label="Reading controls">
             <button type="button" disabled={!back} onClick={back}>Back</button>
             <button type="button" disabled={!forward} onClick={forward}>Forward</button>
@@ -117,7 +121,27 @@ function AtlasSession({ ref }: { ref?: Ref<HistoricalAtlasHandle> }) {
           </div>
           <p className="detail-desc" aria-live="polite">{unread.length} unread in results. {!next && 'No other unread entries.'}</p>
           {selected ? (
-            <AtlasArticle selected={selected} discovered={discovered} headingRef={headingRef} onSelect={selectEntry} />
+            <>
+              <details className="reader-preferences guide-section">
+                <summary>Reading preferences</summary>
+                <div className="atlas-tools">
+                  <label>Article text size
+                    <select value={size} onChange={(event) => setSize(event.target.value)}>
+                      <option value="standard">Standard</option>
+                      <option value="large">Large</option>
+                      <option value="largest">Extra large</option>
+                    </select>
+                  </label>
+                  <label><input type="checkbox" checked={spacious} onChange={(event) => setSpacious(event.target.checked)} /> More line spacing</label>
+                  <label><input type="checkbox" checked={wide} onChange={(event) => setWide(event.target.checked)} /> Wider article</label>
+                </div>
+              </details>
+              {catalog.researchByElementId.has(selected.id) && (
+                <ArticleTools key={selected.id} id={selected.id} discovered={discovered} />
+              )}
+              <AtlasArticle selected={selected} discovered={discovered} headingRef={headingRef} onSelect={selectEntry} />
+              <ArticleTopLink />
+            </>
           ) : <p className="journal-empty">Select a discovered entry to read its historical notes.</p>}
         </div>
       </div>

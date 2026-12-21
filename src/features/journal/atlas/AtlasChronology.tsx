@@ -8,7 +8,7 @@ export function AtlasChronology({ record, citations }: {
 }) {
   return (
     <>
-      <h4>Historical dates and geography</h4>
+      <h4 id="article-chronology" tabIndex={-1}>Historical dates and geography</h4>
       {record.associatedRegions.length > 0
         ? <p>Regions: {record.associatedRegions.join('; ')}.</p>
         : <p>No geographical associations are recorded for this entry.</p>}

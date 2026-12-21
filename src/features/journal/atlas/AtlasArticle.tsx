@@ -9,6 +9,7 @@ import { AtlasEvidence } from './AtlasEvidence'
 import { AtlasRelatedDiscoveries } from './AtlasRelatedDiscoveries'
 import { placementLabels } from './atlasLabels'
 import { entrySources } from './atlasSearch'
+import { MethodsGlossary } from './MethodsGlossary'
 
 function ResearchEntry({
   record, discovered, onSelect,
@@ -25,7 +26,11 @@ function ResearchEntry({
     return sourceIds.map((id) => {
       const number = sources.findIndex((source) => source.id === id) + 1
       return (
-        <a key={id} href={`#history-source-${id}`} aria-label={`Reference ${number}`}>
+        <a key={id} href={`#history-source-${id}`} aria-label={`Reference ${number}`}
+          onClick={() => {
+            const references = document.querySelector<HTMLDetailsElement>('#article-references')
+            if (references) references.open = true
+          }}>
           {' '}[{number}]
         </a>
       )
@@ -49,14 +54,28 @@ function ResearchEntry({
       <h4>Why it mattered</h4>
       {passage(record.historicalSignificance)}
       <AtlasEvidence record={record} passage={passage} />
-      <h4>Gameplay interpretation</h4>
-      <span className="history-indicator">Symbolic combinations: gameplay abstractions</span>
-      <p>These notes are not recipe hints or historical manufacturing instructions.</p>
-      {!isHistoricalModel && <span className="history-indicator">{placementLabels[record.agePlacement.status]}</span>}
-      <p>{record.agePlacement.text}{citations(record.agePlacement.sourceIds)}</p>
-      <ul>{record.gameplaySimplifications.map((text) => <li key={text}>{text}</li>)}</ul>
+      <details open className="article-secondary">
+        <summary><h4>Gameplay interpretation</h4></summary>
+        <span className="history-indicator">Symbolic combinations: gameplay abstractions</span>
+        <p>These notes are not recipe hints or historical manufacturing instructions.</p>
+        {!isHistoricalModel && <span className="history-indicator">{placementLabels[record.agePlacement.status]}</span>}
+        <p>{record.agePlacement.text}{citations(record.agePlacement.sourceIds)}</p>
+        <ul>{record.gameplaySimplifications.map((text) => <li key={text}>{text}</li>)}</ul>
+      </details>
       <h4>Historical uncertainty</h4>
       <ul>{record.historicalUncertainty.map((text) => <li key={text}>{text}</li>)}</ul>
+      <details className="article-secondary">
+        <summary>How to read uncertainty</summary>
+        <p>Not finding evidence is not proof of absence. A missing trace weighs against a claim only if
+          we would expect it to survive and a suitable search would likely have found it.</p>
+        <p>Decay, excavation choices and uneven coverage can make one place or period look better documented than another.
+          The earliest surviving example need not be the first invention.</p>
+        <p>Dates can disagree because they refer to different things: a deposit, the material in it or a later repair.
+          Compare the dated samples and uncertainties before choosing between interpretations.</p>
+        <p>Invention, transmission and widespread adoption are different events. Similar finds alone do not
+          establish contact or independent invention.</p>
+      </details>
+      <MethodsGlossary elementId={record.elementId} />
       <AtlasRelatedDiscoveries record={record} discovered={discovered} citations={citations} onSelect={onSelect} />
       <AtlasBibliography sources={sources} />
     </>
@@ -103,7 +122,7 @@ export function AtlasArticle({ selected, discovered, headingRef, onSelect }: {
             Mark {selected.name} as {readHistoricalElementIds.includes(selected.id) ? 'unread' : 'read'}
           </button>
           <p className="detail-desc">A personal reading marker, not a knowledge test. It costs no Insight and earns no reward.</p>
-          <ResearchEntry record={record} discovered={discovered} onSelect={onSelect} />
+          <ResearchEntry key={selected.id} record={record} discovered={discovered} onSelect={onSelect} />
         </>
       ) : (
         <>
