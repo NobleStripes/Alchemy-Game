@@ -232,6 +232,14 @@ The optional Iron Age batch uses Northampton Museums' regional quern account, th
 | `gameplaySimplifications` | What the page assignment, generic element, legacy ID or symbolic combinations omit; these are not historical prerequisites. |
 | `furtherResearch` | Open questions and source leads, including inaccessible material that must not support accepted claims. |
 
+### Chronology bounds
+
+Keep `dateRange` exactly as authored, including calibration, uncertainty and regional terms. Add optional `bounds` only after checking the cited interval. For example, the Uruk period uses `{ "startYear": -4000, "endYear": -3100, "approximate": true }`. Both endpoints are inclusive integers. BCE years are negative and CE years positive. There is no year zero: 1 BCE to 1 CE is one elapsed year. For elapsed time, subtract one from positive years before subtracting the endpoints.
+
+Use complete calendar centuries or millennia only when supported: the fifth century BCE spans -500 to -401, and the second century CE spans 101 to 200. Approximate intervals retain their qualification. Year-resolved evidence uses equal endpoints and `approximate: false`. Never add bounds to `undated` entries. Leave unsupported intervals absent, including unreviewed calibrated dates, relative ages, open-ended estimates and named archaeological periods without supported calendar limits. The browser never parses display text or substitutes a gameplay age.
+
+Chronology groups dated rows by the start of their range. Multiple entries and overlaps remain visible. Region filters use the date's own geography; evidence classifications describe the parent article. The research report flattens the three bounds fields, with nulls for absent bounds.
+
 ## Sources and verification
 
 Each source records its **title, authors (where credited), institution, source type, original URL, publication date when known, and verification receipt**. An unknown publication date is `null`; artifact dates and API metadata-update timestamps are not publication dates. A verified receipt records the check date, actual accessed URL, access level and supporting passage or catalog fields. Museum-owned APIs and legitimate article archives may supply original records when the main site is unavailable.

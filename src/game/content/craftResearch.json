@@ -527,7 +527,7 @@
         { "elementId": "tin", "relationship": "gameplay-abstraction", "explanation": "A second ore-reduction route exposes equipment without claiming a particular ancient tin furnace.", "sourceIds": ["penn-tin"] },
         { "elementId": "kiln", "relationship": "gameplay-abstraction", "explanation": "The recipe associates pyrotechnological knowledge, not a proven universal descent of smelting from ceramic kilns.", "sourceIds": [] }
       ],
-      "approximateDates": [{ "dateRange": "12th century BCE: displayed original copper furnace", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Timna and the southern Arava"], "sourceIds": ["eretz-copper-furnaces"], "note": "A museum-described original within a regional display, not the earliest furnace or a date for tin extraction." }],
+      "approximateDates": [{ "dateRange": "12th century BCE: displayed original copper furnace", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -1200, "endYear": -1101, "approximate": true }, "regions": ["Timna and the southern Arava"], "sourceIds": ["eretz-copper-furnaces"], "note": "A museum-described original within a regional display, not the earliest furnace or a date for tin extraction." }],
       "associatedRegions": ["Timna and the southern Arava"],
       "archaeologicalEvidence": [{ "text": "The pavilion distinguishes an original twelfth-century BCE furnace from reconstructed mining scenes and bellows based on Egyptian depictions.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["eretz-copper-furnaces"] }],
       "historicalSignificance": { "text": "Separating extraction equipment from ore, metal and later shaping helps explain specialized labor and the production remains archaeologists study. The evidence supports diverse workshops, not a single universal technological ladder.", "sourceIds": ["penn-metallurgy", "eretz-copper-furnaces"] },
@@ -545,7 +545,7 @@
         { "elementId": "writing", "relationship": "documented", "explanation": "Clay was an important Mesopotamian writing medium, not the medium of all independently developed scripts.", "sourceIds": ["writing-origins"] },
         { "elementId": "sealed-tablet", "relationship": "documented", "explanation": "Some clay documents or their envelopes received seal impressions; many others did not.", "sourceIds": ["oracc-cuneiform-clay"] }
       ],
-      "approximateDates": [{ "dateRange": "c. 3300-2900 BCE: proto-cuneiform accounting", "dateType": "regional-development", "precision": "approximate", "regions": ["Southern Mesopotamia"], "sourceIds": ["writing-origins"], "note": "A regional writing phase, not a first year for tablets, full language representation or universal recordkeeping." }],
+      "approximateDates": [{ "dateRange": "c. 3300-2900 BCE: proto-cuneiform accounting", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -3300, "endYear": -2900, "approximate": true }, "regions": ["Southern Mesopotamia"], "sourceIds": ["writing-origins"], "note": "A regional writing phase, not a first year for tablets, full language representation or universal recordkeeping." }],
       "associatedRegions": ["Southern Mesopotamia", "Kalhu (Nimrud), Assyria"],
       "archaeologicalEvidence": [{ "text": "ORACC illustrates ND 2627, an eighth-century BCE horse-purchase letter whose clay contains visible inclusions. This later object demonstrates a material support, not the beginning of clay writing.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["oracc-cuneiform-clay"] }],
       "historicalSignificance": { "text": "A physical writing support connects administrative work with the survival of records. Distinguishing clay, inscription, impression and envelope allows the same object to be studied for manufacture, text and administrative practice without confusing them.", "sourceIds": ["oracc-cuneiform-clay"] },
@@ -563,7 +563,7 @@
         { "elementId": "clay-tablet", "relationship": "documented", "explanation": "A document may survive within an impressed clay envelope, physically separate from it.", "sourceIds": ["louvre-tablet-envelope"] },
         { "elementId": "seal", "relationship": "documented", "explanation": "The seal makes an impression on the tablet or envelope, but is not itself that mark.", "sourceIds": ["oracc-cuneiform-clay"] }
       ],
-      "approximateDates": [{ "dateRange": "2000-1392 BCE: broad Old Assyrian catalogue bracket", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Cappadocia, Anatolia"], "sourceIds": ["louvre-tablet-envelope"], "note": "The Louvre also labels the object first half of the second millennium BCE; neither label supplies an exact year or proves the first sealed document." }],
+      "approximateDates": [{ "dateRange": "2000-1392 BCE: broad Old Assyrian catalogue bracket", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -2000, "endYear": -1392, "approximate": true }, "regions": ["Cappadocia, Anatolia"], "sourceIds": ["louvre-tablet-envelope"], "note": "The Louvre also labels the object first half of the second millennium BCE; neither label supplies an exact year or proves the first sealed document." }],
       "associatedRegions": ["Cappadocia, Anatolia", "Kalhu (Nimrud), Assyria"],
       "archaeologicalEvidence": [{ "text": "Louvre AO 9386 preserves a tablet in its envelope with impressions and a cuneiform inscription. The museum records purchase in 1924; this receipt does not establish an excavated archaeological context.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["louvre-tablet-envelope"] }],
       "historicalSignificance": { "text": "Text, seal marks and coverings could perform different documentary roles. Reading their relationship helps reconstruct transactions and participants without reducing every marked clay object to a sealed letter.", "sourceIds": ["oracc-cuneiform-clay", "louvre-tablet-envelope"] },
@@ -581,7 +581,7 @@
         { "elementId": "balance", "relationship": "documented", "explanation": "The comparison studies balance weights; the measuring apparatus and the accepted units are separate concepts.", "sourceIds": ["harappa-weight-comparison"] },
         { "elementId": "trade", "relationship": "documented", "explanation": "The Harappa caption proposes trade control as one use; it does not identify every actual transaction.", "sourceIds": ["harappa-weight-series"] }
       ],
-      "approximateDates": [{ "dateRange": "c. 3000-1000 BCE: compared weight-system datasets", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Indus region", "Mesopotamia and western Eurasia"], "sourceIds": ["harappa-weight-comparison"], "note": "Scope of a summarized comparative study; it does not date all weights in the Harappa photograph." }],
+      "approximateDates": [{ "dateRange": "c. 3000-1000 BCE: compared weight-system datasets", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -3000, "endYear": -1000, "approximate": true }, "regions": ["Indus region", "Mesopotamia and western Eurasia"], "sourceIds": ["harappa-weight-comparison"], "note": "Scope of a summarized comparative study; it does not date all weights in the Harappa photograph." }],
       "associatedRegions": ["Indus region", "Mesopotamia and western Eurasia", "Kalhu (Nimrud), Assyria"],
       "archaeologicalEvidence": [{ "text": "Harappa's illustrated cubical weights come from excavations. Their graduated masses support a metrological series; taxation remains a proposed use in the caption.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["harappa-weight-series"] }],
       "historicalSignificance": { "text": "Shared units could support exchange across communities, but regional differences and tolerated variation mattered. Standardization should not be confused with absolute uniformity, guaranteed fair dealing or proof of a single centralized state.", "sourceIds": ["harappa-weight-series", "harappa-weight-comparison"] },
@@ -599,7 +599,7 @@
         { "elementId": "adze", "relationship": "documented", "explanation": "The museum distinguishes tool forms through cutting-edge orientation relative to the handle.", "sourceIds": ["stone-tools-adze"] },
         { "elementId": "wedge", "relationship": "documented", "explanation": "The Sweet Track account places stone axes and wooden wedges in the same woodworking context.", "sourceIds": ["sweet-track"] }
       ],
-      "approximateDates": [{ "dateRange": "3806 BCE: Sweet Track construction", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Somerset Levels, Britain"], "sourceIds": ["sweet-track"], "note": "Dendrochronological date of the trackway, not a surviving axe's manufacturing date or first woodworking." }],
+      "approximateDates": [{ "dateRange": "3806 BCE: Sweet Track construction", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": -3806, "endYear": -3806, "approximate": false }, "regions": ["Somerset Levels, Britain"], "sourceIds": ["sweet-track"], "note": "Dendrochronological date of the trackway, not a surviving axe's manufacturing date or first woodworking." }],
       "associatedRegions": ["Somerset Levels, Britain"],
       "archaeologicalEvidence": [{ "text": "Preserved trackway construction is interpreted through a woodworking toolkit including stone axes and wooden wedges; the dated structure and tool-use interpretation are not the same evidence.", "evidenceType": "excavated-context", "interpretation": "attested", "sourceIds": ["sweet-track"] }],
       "historicalSignificance": { "text": "Worked timber architecture did not depend on metal tools. The trackway shows that skilled wood construction and landscape access already mattered in a Neolithic wetland setting.", "sourceIds": ["sweet-track"] },
@@ -635,7 +635,7 @@
         { "elementId": "axe", "relationship": "documented", "explanation": "The Sweet Track account explicitly associates stone axes and wooden wedges with construction.", "sourceIds": ["sweet-track"] },
         { "elementId": "timber", "relationship": "documented", "explanation": "The compared trackway and replica work illustrate splitting as an alternative to sawing.", "sourceIds": ["sweet-track", "wales-iron-carpentry"] }
       ],
-      "approximateDates": [{ "dateRange": "3806 BCE: Sweet Track construction", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Somerset Levels, Britain"], "sourceIds": ["sweet-track"], "note": "Date of a structure whose construction account names wooden wedges, not an exact date for wedge invention." }],
+      "approximateDates": [{ "dateRange": "3806 BCE: Sweet Track construction", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": -3806, "endYear": -3806, "approximate": false }, "regions": ["Somerset Levels, Britain"], "sourceIds": ["sweet-track"], "note": "Date of a structure whose construction account names wooden wedges, not an exact date for wedge invention." }],
       "associatedRegions": ["Somerset Levels, Britain", "Wales"],
       "archaeologicalEvidence": [{ "text": "Preserved wetland trackway timbers underpin a reconstruction of woodworking with stone axes and wooden wedges.", "evidenceType": "excavated-context", "interpretation": "attested", "sourceIds": ["sweet-track"] }],
       "historicalSignificance": { "text": "Adding splitting alongside sawing prevents the late gameplay location of Timber from implying that worked wood began with iron tools. Old and new woodworking methods could coexist.", "sourceIds": ["sweet-track", "wales-iron-carpentry"] },
@@ -653,7 +653,7 @@
         { "elementId": "bone", "relationship": "documented", "explanation": "The reported surviving hook is bone.", "sourceIds": ["aia-jortveit-hook"] },
         { "elementId": "cordage", "relationship": "gameplay-abstraction", "explanation": "The line is necessary to the gameplay association, while its exact ancient material and attachment remain hypotheses.", "sourceIds": ["aia-jortveit-hook"] }
       ],
-      "approximateDates": [{ "dateRange": "3400-2200 BCE: reported Neolithic hook", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Jortveit, Norway"], "sourceIds": ["aia-jortveit-hook"], "note": "Date range supplied by the artifact report, not a first hook, directly dated meal or worldwide age boundary." }],
+      "approximateDates": [{ "dateRange": "3400-2200 BCE: reported Neolithic hook", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -3400, "endYear": -2200, "approximate": true }, "regions": ["Jortveit, Norway"], "sourceIds": ["aia-jortveit-hook"], "note": "Date range supplied by the artifact report, not a first hook, directly dated meal or worldwide age boundary." }],
       "associatedRegions": ["Jortveit, Norway"],
       "archaeologicalEvidence": [{ "text": "A surviving bone hook is reported alongside earlier finds and lagoon fish remains. The report specifically cautions that tuna bones may represent escaped fish that died rather than eaten catches.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["aia-jortveit-hook"] }],
       "historicalSignificance": { "text": "Fishing equipment connects craft with local ecological knowledge. Separating hook, reconstructed line and animal remains prevents a plausible fishing story from becoming an unsupported account of a particular meal.", "sourceIds": ["aia-jortveit-hook"] },
@@ -1107,7 +1107,7 @@
         { "elementId": "net", "relationship": "gameplay-abstraction", "explanation": "The fishing clue does not establish an excavated canoe/net assemblage.", "sourceIds": [] }
       ],
       "approximateDates": [
-        { "dateRange": "Circa 8250-7550 BCE: Pesse canoe", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Drenthe, Netherlands"], "sourceIds": ["drents-pesse-canoe"], "note": "Museum object 1955-VIII-2 catalog range; its 1955 acquisition and the website's dates are not manufacture dates." },
+        { "dateRange": "Circa 8250-7550 BCE: Pesse canoe", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -8250, "endYear": -7550, "approximate": true }, "regions": ["Drenthe, Netherlands"], "sourceIds": ["drents-pesse-canoe"], "note": "Museum object 1955-VIII-2 catalog range; its 1955 acquisition and the website's dates are not manufacture dates." },
         { "dateRange": "Circa 3500 BCE: Broksoe dugout", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Southern Zealand, Denmark"], "sourceIds": ["natmus-broksoe-dugout"], "note": "A separate early Neolithic museum-described example, not a date transferred to Pesse or to paddles." }
       ],
       "associatedRegions": ["Drenthe, Netherlands", "Southern Zealand, Denmark"],
@@ -1228,7 +1228,7 @@
         { "elementId": "wheel", "relationship": "gameplay-abstraction", "explanation": "Shared rotation supplies a clue without asserting that vehicle wheels invented the potter's equipment.", "sourceIds": ["berg-potters-wheel"] }
       ],
       "approximateDates": [
-        { "dateRange": "Fifth millennium BCE: Near Eastern development", "dateType": "regional-development", "precision": "approximate", "regions": ["Near East"], "sourceIds": ["berg-potters-wheel"], "note": "Broad encyclopedia abstract chronology, not a directly dated first wheel or proof of full throwing." },
+        { "dateRange": "Fifth millennium BCE: Near Eastern development", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -5000, "endYear": -4001, "approximate": true }, "regions": ["Near East"], "sourceIds": ["berg-potters-wheel"], "note": "Broad encyclopedia abstract chronology, not a directly dated first wheel or proof of full throwing." },
         { "dateRange": "Circa 2400 BCE: Egyptian Fifth Dynasty wheel use", "dateType": "regional-development", "precision": "approximate", "regions": ["Egypt"], "sourceIds": ["ucl-pottery-production"], "note": "UCL production-table example; regional use is distinct from Near Eastern development and universal adoption." }
       ],
       "associatedRegions": ["Near East", "Egypt"],
@@ -1291,7 +1291,7 @@
         { "elementId": "balance", "relationship": "gameplay-abstraction", "explanation": "Both employ weights, but the plumb line references gravity direction rather than comparing mass.", "sourceIds": ["gem-plumb-level"] },
         { "elementId": "wall", "relationship": "gameplay-abstraction", "explanation": "The building-alignment association does not establish the origin of walls or use of this exact instrument on every structure.", "sourceIds": ["gem-plumb-level"] }
       ],
-      "approximateDates": [{ "dateRange": "Circa 1850-1700 BCE: Lisht North plumb bob", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Lisht North, Egypt"], "sourceIds": ["met-lisht-plumb-bob"], "note": "Museum dating of the travertine weight, not the first plumb line, a preserved cord, or the date of its twentieth-century excavation." }],
+      "approximateDates": [{ "dateRange": "Circa 1850-1700 BCE: Lisht North plumb bob", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -1850, "endYear": -1700, "approximate": true }, "regions": ["Lisht North, Egypt"], "sourceIds": ["met-lisht-plumb-bob"], "note": "Museum dating of the travertine weight, not the first plumb line, a preserved cord, or the date of its twentieth-century excavation." }],
       "associatedRegions": ["Lisht North, Egypt", "Egypt"],
       "archaeologicalEvidence": [
         { "text": "The Met record locates its travertine bob in the Lisht North cemetery south of the pyramid, below House A1:2, excavated in 1920-21. A find near a pyramid does not prove use in building that pyramid.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["met-lisht-plumb-bob"] },
@@ -1313,7 +1313,7 @@
         { "elementId": "aqueduct", "relationship": "documented", "explanation": "The Barbegal complex was supplied by an aqueduct, not simply a wheel placed in an uncontrolled river.", "sourceIds": ["barbegal-hydraulics"] },
         { "elementId": "water-screw", "relationship": "gameplay-abstraction", "explanation": "Waterwheel names power conversion here; Water Screw is a distinct water-lifting mechanism, not an alias.", "sourceIds": ["vitruvius-watermills", "vitruvius-machines"] }
       ],
-      "approximateDates": [{ "dateRange": "Second century CE: Barbegal waterwheel complex", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Barbegal, southern France"], "sourceIds": ["barbegal-carbonates", "barbegal-hydraulics"], "note": "Regional complex chronology; wooden machinery has decayed and wheel/flume geometry is reconstructed from archaeological traces and carbonate deposits." }],
+      "approximateDates": [{ "dateRange": "Second century CE: Barbegal waterwheel complex", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": 101, "endYear": 200, "approximate": true }, "regions": ["Barbegal, southern France"], "sourceIds": ["barbegal-carbonates", "barbegal-hydraulics"], "note": "Regional complex chronology; wooden machinery has decayed and wheel/flume geometry is reconstructed from archaeological traces and carbonate deposits." }],
       "associatedRegions": ["Roman Mediterranean", "Barbegal, southern France"],
       "archaeologicalEvidence": [
         { "text": "Vitruvius X.5 describes current-driven wheels and motion transfer. A technical description attests knowledge without proving the date of first construction.", "evidenceType": "textual-evidence", "interpretation": "attested", "sourceIds": ["vitruvius-watermills"] },
@@ -1335,7 +1335,7 @@
         { "elementId": "rotary-quern", "relationship": "gameplay-abstraction", "explanation": "The older hand-grinding implement represents a milling principle, not a proven direct component of every Roman mill.", "sourceIds": ["northampton-quern", "vitruvius-watermills"] },
         { "elementId": "flour", "relationship": "documented", "explanation": "Vitruvius explicitly describes grain being ground to flour; powered milling is not flour's beginning.", "sourceIds": ["vitruvius-watermills", "northampton-quern"] }
       ],
-      "approximateDates": [{ "dateRange": "Second century CE: Barbegal milling complex", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Barbegal, southern France"], "sourceIds": ["barbegal-carbonates"], "note": "Date of a regional Roman complex, not the first watermill, first flour or first bread." }],
+      "approximateDates": [{ "dateRange": "Second century CE: Barbegal milling complex", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": 101, "endYear": 200, "approximate": true }, "regions": ["Barbegal, southern France"], "sourceIds": ["barbegal-carbonates"], "note": "Date of a regional Roman complex, not the first watermill, first flour or first bread." }],
       "associatedRegions": ["Roman Mediterranean", "Barbegal, southern France"],
       "archaeologicalEvidence": [
         { "text": "Vitruvius X.5.2 is written evidence for powered grain milling and its transmission, rather than a complete machine excavated at the writer's location.", "evidenceType": "textual-evidence", "interpretation": "attested", "sourceIds": ["vitruvius-watermills"] },
@@ -1605,6 +1605,7 @@
       "approximateDates": [
         {
           "dateRange": "13th-12th centuries BCE",
+          "bounds": { "startYear": -1300, "endYear": -1101, "approximate": true },
           "dateType": "dated-evidence",
           "precision": "approximate",
           "regions": [
@@ -1702,6 +1703,7 @@
       "approximateDates": [
         {
           "dateRange": "323-31 BCE",
+          "bounds": { "startYear": -323, "endYear": -31, "approximate": true },
           "dateType": "dated-evidence",
           "precision": "approximate",
           "regions": [
@@ -2324,6 +2326,7 @@
       "approximateDates": [
         {
           "dateRange": "2nd century BCE",
+          "bounds": { "startYear": -200, "endYear": -101, "approximate": true },
           "dateType": "dated-evidence",
           "precision": "approximate",
           "regions": [
@@ -2696,6 +2699,7 @@
       "approximateDates": [
         {
           "dateRange": "13th-12th centuries BCE",
+          "bounds": { "startYear": -1300, "endYear": -1101, "approximate": true },
           "dateType": "dated-evidence",
           "precision": "approximate",
           "regions": [
@@ -2877,6 +2881,7 @@
       "approximateDates": [
         {
           "dateRange": "About 1850-1750 BCE",
+          "bounds": { "startYear": -1850, "endYear": -1750, "approximate": true },
           "dateType": "dated-evidence",
           "precision": "approximate",
           "regions": [
@@ -3283,7 +3288,7 @@
         { "elementId": "ink", "relationship": "documented", "explanation": "Ink analyses on much later Tebtunis papyri concern the marks, not the manufacture of the sheet or the composition of Merer’s ink.", "sourceIds": ["tebtunis-ink-analysis"] }
       ],
       "approximateDates": [
-        { "dateRange": "c. 3000–2900 BCE: blank Hemaka roll", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Egypt"], "note": "First Dynasty burial evidence for a roll without inscriptions.", "sourceIds": ["hamburg-papyrus-support"] },
+        { "dateRange": "c. 3000–2900 BCE: blank Hemaka roll", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -3000, "endYear": -2900, "approximate": true }, "regions": ["Egypt"], "note": "First Dynasty burial evidence for a roll without inscriptions.", "sourceIds": ["hamburg-papyrus-support"] },
         { "dateRange": "Mid-26th century BCE: written Wadi el-Jarf papyri", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Wadi el-Jarf, Egypt"], "note": "Accounts and logs from late in Khufu’s reign; survival is not the beginning of writing on papyrus.", "sourceIds": ["hamburg-papyrus-support", "ifao-wadi-el-jarf"] }
       ],
       "associatedRegions": ["Egypt", "Wadi el-Jarf, Egypt"],
@@ -3306,8 +3311,8 @@
         { "elementId": "pigment", "relationship": "documented", "explanation": "Carbon and iron-rich earth can supply colour; a pigment and a usable writing ink are not the same thing.", "sourceIds": ["tebtunis-ink-analysis"] }
       ],
       "approximateDates": [
-        { "dateRange": "c. 2030–1550 BCE: Egyptian scribal palette", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Egypt"], "note": "The Met's date for a wood-and-pigment palette, not the age of any laboratory-tested ink in this entry.", "sourceIds": ["met-scribe-palette"] },
-        { "dateRange": "c. 100–200 CE: analyzed Tebtunis fragments", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Tebtunis, Egypt"], "note": "Roman-period temple library samples, not dates for the introduction of black or red ink.", "sourceIds": ["tebtunis-ink-analysis"] }
+        { "dateRange": "c. 2030–1550 BCE: Egyptian scribal palette", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -2030, "endYear": -1550, "approximate": true }, "regions": ["Egypt"], "note": "The Met's date for a wood-and-pigment palette, not the age of any laboratory-tested ink in this entry.", "sourceIds": ["met-scribe-palette"] },
+        { "dateRange": "c. 100–200 CE: analyzed Tebtunis fragments", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": 100, "endYear": 200, "approximate": true }, "regions": ["Tebtunis, Egypt"], "note": "Roman-period temple library samples, not dates for the introduction of black or red ink.", "sourceIds": ["tebtunis-ink-analysis"] }
       ],
       "associatedRegions": ["Egypt", "Tebtunis, Egypt"],
       "archaeologicalEvidence": [
@@ -3429,7 +3434,7 @@
       "approximateDates": [
         { "dateRange": "About 23,000 years ago: harvesting blades", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Ohalo II, Sea of Galilee"], "note": "Site context for flint blades, not the date of iron harvesting tools.", "sourceIds": ["ohalo-composite-sickles"] },
         { "dateRange": "Late Bronze Age: Glascoed sickle fragment", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Glascoed, Monmouthshire, Wales"], "note": "Museum period attribution for a specific bronze object, not a date for the adoption of bronze sickles.", "sourceIds": ["wales-glascoed-bronze-sickle"] },
-        { "dateRange": "First millennium BCE: Edomite iron sickle", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Tawilan, Levant"], "note": "Broad collection date, attributed to Iron Age II; not the first iron sickle.", "sourceIds": ["met-tawilan-iron-sickle"] }
+        { "dateRange": "First millennium BCE: Edomite iron sickle", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -1000, "endYear": -1, "approximate": true }, "regions": ["Tawilan, Levant"], "note": "Broad collection date, attributed to Iron Age II; not the first iron sickle.", "sourceIds": ["met-tawilan-iron-sickle"] }
       ],
       "associatedRegions": ["Ohalo II, Sea of Galilee", "Glascoed, Monmouthshire, Wales", "Tawilan, Levant"],
       "archaeologicalEvidence": [
@@ -3473,7 +3478,7 @@
         { "elementId": "harbor", "relationship": "documented", "explanation": "Anchors in the mooring area and an onshore stock link this equipment to the operation of this particular port.", "sourceIds": ["tallet-marouard-jarf-anchors"] },
         { "elementId": "boat", "relationship": "documented", "explanation": "The gear is evidence for boats, but a stone anchor alone does not show a hull’s dimensions or itinerary.", "sourceIds": ["tallet-marouard-jarf-anchors"] }
       ],
-      "approximateDates": [{ "dateRange": "c. 2600–2500 BCE: Wadi el-Jarf port context", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Wadi el-Jarf, Egypt"], "note": "Broad early Fourth Dynasty site range, not a direct date for each worked stone.", "sourceIds": ["ifao-wadi-el-jarf"] }],
+      "approximateDates": [{ "dateRange": "c. 2600–2500 BCE: Wadi el-Jarf port context", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -2600, "endYear": -2500, "approximate": true }, "regions": ["Wadi el-Jarf, Egypt"], "note": "Broad early Fourth Dynasty site range, not a direct date for each worked stone.", "sourceIds": ["ifao-wadi-el-jarf"] }],
       "associatedRegions": ["Wadi el-Jarf, Egypt"],
       "archaeologicalEvidence": [
         { "text": "The early survey reported at least 22 limestone anchors underwater in the sheltered mooring area and a separate deposit of 99 stored onshore.", "evidenceType": "excavated-context", "interpretation": "attested", "sourceIds": ["tallet-marouard-jarf-anchors"] },
@@ -3496,7 +3501,7 @@
         { "elementId": "papyrus", "relationship": "documented", "explanation": "Late-Khufu accounts and logs were recovered at a gallery entrance.", "sourceIds": ["ifao-wadi-el-jarf"] },
         { "elementId": "maritime-trade", "relationship": "gameplay-abstraction", "explanation": "A state expedition base is not necessarily a commercial market.", "sourceIds": [] }
       ],
-      "approximateDates": [{ "dateRange": "c. 2600–2500 BCE: early Fourth Dynasty port use", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Wadi el-Jarf, Egypt"], "note": "The expedition overview attributes use to Snefru and Khufu; the written deposit comes from late in Khufu’s reign.", "sourceIds": ["ifao-wadi-el-jarf"] }],
+      "approximateDates": [{ "dateRange": "c. 2600–2500 BCE: early Fourth Dynasty port use", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -2600, "endYear": -2500, "approximate": true }, "regions": ["Wadi el-Jarf, Egypt"], "note": "The expedition overview attributes use to Snefru and Khufu; the written deposit comes from late in Khufu’s reign.", "sourceIds": ["ifao-wadi-el-jarf"] }],
       "associatedRegions": ["Wadi el-Jarf, Egypt"],
       "archaeologicalEvidence": [
         { "text": "Excavation connects the coastal jetty and mooring area with nearby buildings, stored anchors, inland galleries and boat fragments.", "evidenceType": "excavated-context", "interpretation": "attested", "sourceIds": ["ifao-wadi-el-jarf", "tallet-marouard-jarf-anchors"] },
@@ -3625,7 +3630,7 @@
       ],
       "approximateDates": [
         { "dateRange": "c. 1500 BCE: Kassite-period field map B13885", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Nippur, Mesopotamia"], "note": "Approximate date attributed by the museum to the specific clay tablet.", "sourceIds": ["penn-nippur-field-map"] },
-        { "dateRange": "c. 700–500 BCE: Babylonian world map", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Babylonia, Mesopotamia"], "note": "Broad range used in Cartography; British Museum Images places it approximately in the sixth century BCE.", "sourceIds": ["whe-babylonian-map", "bmimages-world-tablet"] }
+        { "dateRange": "c. 700–500 BCE: Babylonian world map", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -700, "endYear": -500, "approximate": true }, "regions": ["Babylonia, Mesopotamia"], "note": "Broad range used in Cartography; British Museum Images places it approximately in the sixth century BCE.", "sourceIds": ["whe-babylonian-map", "bmimages-world-tablet"] }
       ],
       "associatedRegions": ["Nippur, Mesopotamia", "Babylonia, Mesopotamia"],
       "archaeologicalEvidence": [

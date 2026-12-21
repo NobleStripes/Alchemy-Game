@@ -12,6 +12,14 @@
 .atlas-chronology h4 { margin: 24px 0 8px; font: 800 15px/1.35 var(--display); }
 .atlas-chronology p { margin: 4px 0; }
 .atlas-chronology ul { list-style: none; padding: 0; margin: 0; }
+.chronology-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+}
+.chronology-controls label { min-width: 0; }
+.atlas-chronology .history-sources summary { padding: 6px 0; font-size: 13px; }
+.atlas-chronology .history-sources a { color: var(--teal-dark); }
 
 .atlas-chronology li {
   display: grid;

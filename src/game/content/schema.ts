@@ -147,8 +147,21 @@ export const historicalSourceSchema = z.strictObject({
   ]),
 })
 
+const historicalYear = z.int().refine((year) => year !== 0, 'There is no year zero between 1 BCE and 1 CE.')
+
+export const chronologyBoundsSchema = z.strictObject({
+  startYear: historicalYear,
+  endYear: historicalYear,
+  approximate: z.boolean(),
+}).refine(({ startYear, endYear }) => startYear <= endYear, {
+  path: ['endYear'], message: 'Chronology bounds must run from earlier to later.',
+})
+
+export type ChronologyBounds = z.infer<typeof chronologyBoundsSchema>
+
 export const historicalChronologySchema = z.strictObject({
   dateRange: historicalText,
+  bounds: chronologyBoundsSchema.optional(),
   dateType: z.enum([
     'dated-evidence',
     'earliest-known-evidence',
@@ -162,6 +175,9 @@ export const historicalChronologySchema = z.strictObject({
   note: historicalText,
 }).superRefine((entry, ctx) => {
   if (entry.dateType === 'undated') {
+    if (entry.bounds) {
+      ctx.addIssue({ code: 'custom', path: ['bounds'], message: 'Undated entries cannot have calendar bounds.' })
+    }
     if (entry.precision !== 'undated') {
       ctx.addIssue({
         code: 'custom',
@@ -190,6 +206,12 @@ export const historicalChronologySchema = z.strictObject({
       path: ['dateType'],
       message: 'Year-resolved dates describe a specific dated object or event, not an invention or adoption.',
     })
+  }
+  if (entry.bounds && entry.dateType !== 'undated' && (
+    entry.bounds.approximate !== (entry.precision === 'approximate') ||
+    (entry.precision === 'year-resolved' && entry.bounds.startYear !== entry.bounds.endYear)
+  )) {
+    ctx.addIssue({ code: 'custom', path: ['bounds'], message: 'Bounds must match the stated date precision.' })
   }
 })
 

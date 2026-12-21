@@ -77,8 +77,10 @@ export function researchAudit(baseline = previousRelease) {
   for (const row of disputedEvidence) queue(row.id, 'Review disputed interpretation and disclosures', 'Medium')
   const chronology = catalog.histories.flatMap((record) => {
     if (!record.approximateDates.length) queue(record.elementId, 'Check whether chronology is applicable', 'Low')
-    return record.approximateDates.map((date) => ({
-      id: record.elementId, ...date, placement: record.agePlacement.status,
+    return record.approximateDates.map(({ bounds, ...date }) => ({
+      id: record.elementId, ...date,
+      startYear: bounds?.startYear ?? null, endYear: bounds?.endYear ?? null,
+      approximate: bounds?.approximate ?? null, placement: record.agePlacement.status,
       placementExplanation: record.agePlacement.text, placementSources: record.agePlacement.sourceIds,
     }))
   })

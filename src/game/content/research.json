@@ -925,7 +925,7 @@
       "approximateDates": [
         { "dateRange": "No earliest date established for wayfinding", "dateType": "undated", "precision": "undated", "regions": [], "sourceIds": [], "note": "The Stone Age assignment is a gameplay association, not a dated archaeological claim." },
         { "dateRange": "Late twelfth century CE", "dateType": "regional-development", "precision": "approximate", "regions": ["Europe"], "sourceIds": ["rmg-compass"], "note": "European introduction of magnetic navigation according to this museum; not the first compass worldwide or a measure of widespread adoption." },
-        { "dateRange": "Second half of the sixteenth century CE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Europe"], "sourceIds": ["rmg-compass"], "note": "Date of the museum's surviving compass specimen, distinct from the technology's earlier introduction." }
+        { "dateRange": "Second half of the sixteenth century CE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": 1551, "endYear": 1600, "approximate": true }, "regions": ["Europe"], "sourceIds": ["rmg-compass"], "note": "Date of the museum's surviving compass specimen, distinct from the technology's earlier introduction." }
       ],
       "associatedRegions": ["Scandinavia and the North Atlantic", "Europe"],
       "archaeologicalEvidence": [
@@ -947,7 +947,7 @@
       ],
       "historicalOverview": { "text": "A shaped transparent object can have optical properties without having been made for optical use. The British Museum interprets the Nimrud rock crystal as probably an inlay rather than a magnifier or fire-making lens.", "sourceIds": ["bm-nimrud"] },
       "approximateDates": [
-        { "dateRange": "About 870-612 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Nimrud, Assyria (present-day Iraq)"], "sourceIds": ["bm-nimrud"], "note": "Broad museum dating of a crystal object; not a secure invention date for optical lenses." }
+        { "dateRange": "About 870-612 BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -870, "endYear": -612, "approximate": true }, "regions": ["Nimrud, Assyria (present-day Iraq)"], "sourceIds": ["bm-nimrud"], "note": "Broad museum dating of a crystal object; not a secure invention date for optical lenses." }
       ],
       "associatedRegions": ["Nimrud, Assyria (present-day Iraq)"],
       "archaeologicalEvidence": [
@@ -971,8 +971,8 @@
       ],
       "historicalOverview": { "text": "Polity is a broad gameplay term for an organized political community. Uruk provides one regional example of urban administration; its political reach and institutions are debated. Administrative tablets are evidence of recordkeeping, not an automatic proof of a modern nation-state.", "sourceIds": ["whe-uruk", "met-barley-account"] },
       "approximateDates": [
-        { "dateRange": "c. 4000-3100 BCE (Uruk period)", "dateType": "regional-development", "precision": "approximate", "regions": ["Southern Mesopotamia (present-day Iraq)"], "sourceIds": ["whe-uruk"], "note": "One regional context for urban political organization, not the first polity or a universal state-formation date." },
-        { "dateRange": "c. 3100-2900 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Southern Mesopotamia (present-day Iraq)"], "sourceIds": ["met-barley-account"], "note": "Museum date for a particular grain-distribution account; its Uruk provenance is probable, not certain." }
+        { "dateRange": "c. 4000-3100 BCE (Uruk period)", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -4000, "endYear": -3100, "approximate": true }, "regions": ["Southern Mesopotamia (present-day Iraq)"], "sourceIds": ["whe-uruk"], "note": "One regional context for urban political organization, not the first polity or a universal state-formation date." },
+        { "dateRange": "c. 3100-2900 BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -3100, "endYear": -2900, "approximate": true }, "regions": ["Southern Mesopotamia (present-day Iraq)"], "sourceIds": ["met-barley-account"], "note": "Museum date for a particular grain-distribution account; its Uruk provenance is probable, not certain." }
       ],
       "associatedRegions": ["Southern Mesopotamia (present-day Iraq)"],
       "archaeologicalEvidence": [
@@ -996,7 +996,7 @@
       "historicalOverview": { "text": "Origins Metal is fictional and undated. Historical metallurgy must instead be investigated through particular materials and contexts. The copper awl at Tel Tsaf provides an early southern Levantine example, with uncertainties about manufacturing and origin explicitly discussed by its excavators.", "sourceIds": ["tel-tsaf-metallurgy"] },
       "approximateDates": [
         { "dateRange": "Undated fictional Origins", "dateType": "undated", "precision": "undated", "regions": [], "sourceIds": [], "note": "No historical date is assigned to the game's alchemical creation of Metal." },
-        { "dateRange": "c. 5100-4600 calibrated BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Tel Tsaf, Jordan Valley, southern Levant"], "sourceIds": ["tel-tsaf-metallurgy"], "note": "Site/context range used in the article's Introduction and Discussion, not a global metallurgy invention date. Its title emphasizes the late sixth millennium." }
+        { "dateRange": "c. 5100-4600 calibrated BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -5100, "endYear": -4600, "approximate": true }, "regions": ["Tel Tsaf, Jordan Valley, southern Levant"], "sourceIds": ["tel-tsaf-metallurgy"], "note": "Site/context range used in the article's Introduction and Discussion, not a global metallurgy invention date. Its title emphasizes the late sixth millennium." }
       ],
       "associatedRegions": ["Tel Tsaf, Jordan Valley, southern Levant", "Caucasus (proposed source region)"],
       "archaeologicalEvidence": [
@@ -1021,8 +1021,8 @@
       "historicalOverview": { "text": "Museum collections attest plant-based writing equipment and clay writing as different material traditions. Bibliotheca Alexandrina catalogs an ancient Egyptian reed pen; the Met catalogs a wood-and-pigment scribal palette and a much earlier clay account. These catalog records do not establish the first reed stylus, brush or cut-nib pen.", "sourceIds": ["ba-reed-pen", "met-scribe-palette", "met-barley-account"] },
       "approximateDates": [
         { "dateRange": "Ancient Egyptian period; narrower date not established", "dateType": "undated", "precision": "undated", "regions": ["Egypt"], "sourceIds": ["ba-reed-pen"], "note": "The museum supplies a broad period attribution for its reed pen, not a numeric invention date." },
-        { "dateRange": "c. 2030-1550 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Egypt"], "sourceIds": ["met-scribe-palette"], "note": "Date of a wood-and-pigment palette, not a date for the invention of reed pens or proof of a particular brush design." },
-        { "dateRange": "c. 3100-2900 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Mesopotamia"], "sourceIds": ["met-barley-account"], "note": "A clay writing example; the API does not identify the actual tool used to inscribe this specimen." }
+        { "dateRange": "c. 2030-1550 BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -2030, "endYear": -1550, "approximate": true }, "regions": ["Egypt"], "sourceIds": ["met-scribe-palette"], "note": "Date of a wood-and-pigment palette, not a date for the invention of reed pens or proof of a particular brush design." },
+        { "dateRange": "c. 3100-2900 BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -3100, "endYear": -2900, "approximate": true }, "regions": ["Mesopotamia"], "sourceIds": ["met-barley-account"], "note": "A clay writing example; the API does not identify the actual tool used to inscribe this specimen." }
       ],
       "associatedRegions": ["Egypt", "Mesopotamia"],
       "archaeologicalEvidence": [
@@ -1047,10 +1047,10 @@
       ],
       "historicalOverview": { "text": "Writing has multiple regional histories, not one necessary route through papyrus or alphabets. The comparative study treats Mesopotamia, Egypt, China and Mesoamerica as primary inventions. It also distinguishes early proto-cuneiform accounting from later explicit language notation and warns that the earliest Egyptian signs are contested.", "sourceIds": ["writing-origins", "met-barley-account"] },
       "approximateDates": [
-        { "dateRange": "c. 3300-2900 BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Southern Mesopotamia (present-day Iraq)"], "sourceIds": ["writing-origins"], "note": "Proto-cuneiform accounting phase. Its relationship to spoken language remains debated; this is not an exact invention year." },
+        { "dateRange": "c. 3300-2900 BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -3300, "endYear": -2900, "approximate": true }, "regions": ["Southern Mesopotamia (present-day Iraq)"], "sourceIds": ["writing-origins"], "note": "Proto-cuneiform accounting phase. Its relationship to spoken language remains debated; this is not an exact invention year." },
         { "dateRange": "Around 3200 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Abydos, Egypt"], "sourceIds": ["writing-origins"], "note": "Ivory U-j tags interpreted as early hieroglyphs; that interpretation is contested." },
         { "dateRange": "From about 2800 BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Egypt"], "sourceIds": ["writing-origins"], "note": "Formalization under the Second Dynasty in the consulted study, not a worldwide adoption date." },
-        { "dateRange": "c. 1250-1046 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Anyang, Henan, China"], "sourceIds": ["writing-origins"], "note": "Late Shang oracle-bone corpus, already capable of language representation; the earlier development is uncertain." }
+        { "dateRange": "c. 1250-1046 BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -1250, "endYear": -1046, "approximate": true }, "regions": ["Anyang, Henan, China"], "sourceIds": ["writing-origins"], "note": "Late Shang oracle-bone corpus, already capable of language representation; the earlier development is uncertain." }
       ],
       "associatedRegions": ["Southern Mesopotamia (present-day Iraq)", "Abydos, Egypt", "Egypt", "Anyang, Henan, China", "China", "Mesoamerica"],
       "archaeologicalEvidence": [
@@ -1079,8 +1079,8 @@
       ],
       "historicalOverview": { "text": "Built transport routes predate widespread ironworking. Somerset's wooden trackways give excavated Neolithic examples. They are not the same structure as later paved roads, nor do they establish when people first used paths.", "sourceIds": ["sweet-track"] },
       "approximateDates": [
-        { "dateRange": "3838 BCE", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Somerset Levels, Britain"], "sourceIds": ["sweet-track"], "note": "Reported construction year of the Post Track; a specific trackway, not an invention date for roads." },
-        { "dateRange": "Spring 3806 BCE", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Somerset Levels, Britain"], "sourceIds": ["sweet-track"], "note": "Tree-ring dating of the Sweet Track's construction permits finer resolution than an approximate period. It does not date the first transport route." }
+        { "dateRange": "3838 BCE", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": -3838, "endYear": -3838, "approximate": false }, "regions": ["Somerset Levels, Britain"], "sourceIds": ["sweet-track"], "note": "Reported construction year of the Post Track; a specific trackway, not an invention date for roads." },
+        { "dateRange": "Spring 3806 BCE", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": -3806, "endYear": -3806, "approximate": false }, "regions": ["Somerset Levels, Britain"], "sourceIds": ["sweet-track"], "note": "Tree-ring dating of the Sweet Track's construction permits finer resolution than an approximate period. It does not date the first transport route." }
       ],
       "associatedRegions": ["Somerset Levels, Britain"],
       "archaeologicalEvidence": [
@@ -1103,9 +1103,9 @@
       ],
       "historicalOverview": { "text": "Exchange networks, redistribution and formal marketplaces must be distinguished. Tel Tsaf's nonlocal materials indicate early connections; Mesopotamian accounts and the regional trade overview show exchange and distribution long before the game's Iron Age page. Neither observation alone identifies a market square.", "sourceIds": ["tel-tsaf-metallurgy", "met-barley-account", "whe-trade"] },
       "approximateDates": [
-        { "dateRange": "c. 5100-4600 calibrated BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Tel Tsaf, Jordan Valley, southern Levant"], "sourceIds": ["tel-tsaf-metallurgy"], "note": "Site context containing nonlocal materials interpreted as exchange connections; not a dated formal marketplace." },
-        { "dateRange": "c. 3100-2900 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Mesopotamia"], "sourceIds": ["met-barley-account"], "note": "A grain-distribution account; distribution need not mean commercial sale." },
-        { "dateRange": "Fourth to second millennia BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Mesopotamia"], "sourceIds": ["whe-trade"], "note": "The secondary overview discusses silver and grain as exchange media before minted coins, not the first market or uniform worldwide adoption." }
+        { "dateRange": "c. 5100-4600 calibrated BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -5100, "endYear": -4600, "approximate": true }, "regions": ["Tel Tsaf, Jordan Valley, southern Levant"], "sourceIds": ["tel-tsaf-metallurgy"], "note": "Site context containing nonlocal materials interpreted as exchange connections; not a dated formal marketplace." },
+        { "dateRange": "c. 3100-2900 BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -3100, "endYear": -2900, "approximate": true }, "regions": ["Mesopotamia"], "sourceIds": ["met-barley-account"], "note": "A grain-distribution account; distribution need not mean commercial sale." },
+        { "dateRange": "Fourth to second millennia BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -4000, "endYear": -1001, "approximate": true }, "regions": ["Mesopotamia"], "sourceIds": ["whe-trade"], "note": "The secondary overview discusses silver and grain as exchange media before minted coins, not the first market or uniform worldwide adoption." }
       ],
       "associatedRegions": ["Tel Tsaf, Jordan Valley, southern Levant", "Mesopotamia"],
       "archaeologicalEvidence": [
@@ -1153,8 +1153,8 @@
       ],
       "historicalOverview": { "text": "Ancient glass is attested before the later Roman manufacturing traditions. A glass vase excavated at Malqata gives an Egyptian New Kingdom example; a Roman mosaic bowl examined by Smithsonian conservators illustrates a different combination of fused canes, molding, slumping and polishing.", "sourceIds": ["met-glass-vase", "smithsonian-glass-bowl"] },
       "approximateDates": [
-        { "dateRange": "c. 1386-1347 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Malqata, Thebes, Egypt"], "sourceIds": ["met-glass-vase"], "note": "Museum date label for a specific vase from the palace of Amenhotep III, not the beginning of glassmaking." },
-        { "dateRange": "First century BCE-first century CE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Roman world"], "sourceIds": ["smithsonian-glass-bowl"], "note": "Museum dating of its mosaic bowl, not an exact date for the invention of glassblowing." }
+        { "dateRange": "c. 1386-1347 BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -1386, "endYear": -1347, "approximate": true }, "regions": ["Malqata, Thebes, Egypt"], "sourceIds": ["met-glass-vase"], "note": "Museum date label for a specific vase from the palace of Amenhotep III, not the beginning of glassmaking." },
+        { "dateRange": "First century BCE-first century CE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -100, "endYear": 100, "approximate": true }, "regions": ["Roman world"], "sourceIds": ["smithsonian-glass-bowl"], "note": "Museum dating of its mosaic bowl, not an exact date for the invention of glassblowing." }
       ],
       "associatedRegions": ["Malqata, Thebes, Egypt", "Roman world"],
       "archaeologicalEvidence": [
@@ -1203,7 +1203,7 @@
       ],
       "approximateDates": [
         { "dateRange": "First half of the seventh century BCE (attributed)", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Thebes, Egypt"], "sourceIds": ["sitry-lathe-pivots"], "note": "Petrie's dating of the metal objects as reported in the abstract. Their identification as lathe parts is proposed, not independently confirmed here." },
-        { "dateRange": "c. 323-305 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Tuna el-Gebel, Egypt"], "sourceIds": ["va-woodturning"], "note": "The museum's date for the Petosiris relief depicting turning, not the invention of the lathe or the date of every turned object." }
+        { "dateRange": "c. 323-305 BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -323, "endYear": -305, "approximate": true }, "regions": ["Tuna el-Gebel, Egypt"], "sourceIds": ["va-woodturning"], "note": "The museum's date for the Petosiris relief depicting turning, not the invention of the lathe or the date of every turned object." }
       ],
       "associatedRegions": ["Thebes, Egypt", "Tuna el-Gebel, Egypt"],
       "archaeologicalEvidence": [
@@ -1228,8 +1228,8 @@
         { "elementId": "manuscript", "relationship": "gameplay-abstraction", "explanation": "An alphabetic handwritten text is one Atlas branch, not a requirement for all manuscripts.", "sourceIds": [] }
       ],
       "approximateDates": [
-        { "dateRange": "c. 1900-1800 BCE (contextual dating)", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Wadi el-Hol, Egypt"], "sourceIds": ["penn-alphabet"], "note": "The museum discusses nearby dated Egyptian inscriptions as context for early alphabetic marks. This is not an exact invention date or a settled birthplace." },
-        { "dateRange": "Eighth century BCE", "dateType": "earliest-known-evidence", "precision": "approximate", "regions": ["Greek world"], "sourceIds": ["penn-alphabet"], "note": "The museum essay's earliest-known Greek inscription examples, not the first alphabet worldwide or proof of universal adoption." }
+        { "dateRange": "c. 1900-1800 BCE (contextual dating)", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -1900, "endYear": -1800, "approximate": true }, "regions": ["Wadi el-Hol, Egypt"], "sourceIds": ["penn-alphabet"], "note": "The museum discusses nearby dated Egyptian inscriptions as context for early alphabetic marks. This is not an exact invention date or a settled birthplace." },
+        { "dateRange": "Eighth century BCE", "dateType": "earliest-known-evidence", "precision": "approximate", "bounds": { "startYear": -800, "endYear": -701, "approximate": true }, "regions": ["Greek world"], "sourceIds": ["penn-alphabet"], "note": "The museum essay's earliest-known Greek inscription examples, not the first alphabet worldwide or proof of universal adoption." }
       ],
       "associatedRegions": ["Wadi el-Hol, Egypt", "Sinai and the Levant", "Greek world"],
       "archaeologicalEvidence": [
@@ -1254,8 +1254,8 @@
         { "elementId": "gale", "relationship": "documented", "explanation": "Aristotle describes fire as hot/dry and air as hot/moist within his philosophical account, not as modern chemical elements.", "sourceIds": ["mit-aristotle-elements"] }
       ],
       "approximateDates": [
-        { "dateRange": "Fifth century BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Acragas, Greek Sicily"], "sourceIds": ["sep-empedocles"], "note": "Context for Empedocles' formulation, not an exact composition date, the origin of fire or widespread adoption of the theory." },
-        { "dateRange": "Fourth century BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek intellectual world"], "sourceIds": ["mit-aristotle-elements", "sep-aristotle"], "note": "Context for Aristotle's subsequent account, not the date of the undated gameplay prologue." }
+        { "dateRange": "Fifth century BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -500, "endYear": -401, "approximate": true }, "regions": ["Acragas, Greek Sicily"], "sourceIds": ["sep-empedocles"], "note": "Context for Empedocles' formulation, not an exact composition date, the origin of fire or widespread adoption of the theory." },
+        { "dateRange": "Fourth century BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -301, "approximate": true }, "regions": ["Greek intellectual world"], "sourceIds": ["mit-aristotle-elements", "sep-aristotle"], "note": "Context for Aristotle's subsequent account, not the date of the undated gameplay prologue." }
       ],
       "associatedRegions": ["Acragas, Greek Sicily", "Greek intellectual world"],
       "archaeologicalEvidence": [
@@ -1282,8 +1282,8 @@
         { "elementId": "sea", "relationship": "documented", "explanation": "Seas store saline water. Joining fresh water does not by itself create dissolved salts or an ocean basin.", "sourceIds": ["usgs-water-cycle"] }
       ],
       "approximateDates": [
-        { "dateRange": "Fifth century BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Acragas, Greek Sicily"], "sourceIds": ["sep-empedocles"], "note": "Context for Empedocles' formulation, not the origin of water or a worldwide belief." },
-        { "dateRange": "Fourth century BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek intellectual world"], "sourceIds": ["mit-aristotle-elements", "sep-aristotle"], "note": "Context for Aristotle's subsequent account, not an exact composition or adoption date." }
+        { "dateRange": "Fifth century BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -500, "endYear": -401, "approximate": true }, "regions": ["Acragas, Greek Sicily"], "sourceIds": ["sep-empedocles"], "note": "Context for Empedocles' formulation, not the origin of water or a worldwide belief." },
+        { "dateRange": "Fourth century BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -301, "approximate": true }, "regions": ["Greek intellectual world"], "sourceIds": ["mit-aristotle-elements", "sep-aristotle"], "note": "Context for Aristotle's subsequent account, not an exact composition or adoption date." }
       ],
       "associatedRegions": ["Acragas, Greek Sicily", "Greek intellectual world"],
       "archaeologicalEvidence": [
@@ -1307,8 +1307,8 @@
         { "elementId": "gale", "relationship": "documented", "explanation": "Earth and air appear in the same Greek four-root theory without being modern chemical elements.", "sourceIds": ["sep-empedocles"] }
       ],
       "approximateDates": [
-        { "dateRange": "Fifth century BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Acragas, Greek Sicily"], "sourceIds": ["sep-empedocles"], "note": "Context for Empedocles' theory, not the geological formation of terrestrial matter." },
-        { "dateRange": "Fourth century BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek intellectual world"], "sourceIds": ["mit-aristotle-elements", "sep-aristotle"], "note": "Context for Aristotle's qualities, not a precise invention or universal adoption date." }
+        { "dateRange": "Fifth century BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -500, "endYear": -401, "approximate": true }, "regions": ["Acragas, Greek Sicily"], "sourceIds": ["sep-empedocles"], "note": "Context for Empedocles' theory, not the geological formation of terrestrial matter." },
+        { "dateRange": "Fourth century BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -301, "approximate": true }, "regions": ["Greek intellectual world"], "sourceIds": ["mit-aristotle-elements", "sep-aristotle"], "note": "Context for Aristotle's qualities, not a precise invention or universal adoption date." }
       ],
       "associatedRegions": ["Acragas, Greek Sicily", "Greek intellectual world"],
       "archaeologicalEvidence": [
@@ -1332,8 +1332,8 @@
         { "elementId": "stone", "relationship": "documented", "explanation": "Earth and air belong to the Greek four-root theory, not a universal classification of all ancient societies.", "sourceIds": ["sep-empedocles"] }
       ],
       "approximateDates": [
-        { "dateRange": "Fifth century BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Acragas, Greek Sicily"], "sourceIds": ["sep-empedocles"], "note": "Context for Empedocles' formulation, not the formation of the atmosphere or an exact composition date." },
-        { "dateRange": "Fourth century BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek intellectual world"], "sourceIds": ["mit-aristotle-elements", "sep-aristotle"], "note": "Context for Aristotle's subsequent theory, not worldwide adoption or a date assigned to Origins." }
+        { "dateRange": "Fifth century BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -500, "endYear": -401, "approximate": true }, "regions": ["Acragas, Greek Sicily"], "sourceIds": ["sep-empedocles"], "note": "Context for Empedocles' formulation, not the formation of the atmosphere or an exact composition date." },
+        { "dateRange": "Fourth century BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -301, "approximate": true }, "regions": ["Greek intellectual world"], "sourceIds": ["mit-aristotle-elements", "sep-aristotle"], "note": "Context for Aristotle's subsequent theory, not worldwide adoption or a date assigned to Origins." }
       ],
       "associatedRegions": ["Acragas, Greek Sicily", "Greek intellectual world"],
       "archaeologicalEvidence": [
@@ -1404,7 +1404,7 @@
         { "elementId": "trade", "relationship": "documented", "explanation": "Amphorae carried goods through ancient Mediterranean markets and wider distribution networks.", "sourceIds": ["aha-amphora-trade"] }
       ],
       "approximateDates": [
-        { "dateRange": "ca. 3200–1600 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Cyprus"], "sourceIds": ["met-amphora-bronze"], "note": "The museum's date for one Cypriot terracotta amphora, not the beginning of amphora production everywhere." },
+        { "dateRange": "ca. 3200–1600 BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -3200, "endYear": -1600, "approximate": true }, "regions": ["Cyprus"], "sourceIds": ["met-amphora-bronze"], "note": "The museum's date for one Cypriot terracotta amphora, not the beginning of amphora production everywhere." },
         { "dateRange": "Late third to mid-second century BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Rhodes, Greek world"], "sourceIds": ["met-transport-amphora"], "note": "The Met's catalog date for one Rhodian transport amphora; it illustrates a later tradition, not the vessel's origin." }
       ],
       "associatedRegions": ["Cyprus", "Rhodes, Greek world", "Mediterranean basin"],
@@ -1475,7 +1475,7 @@
         { "elementId": "natural-philosophy", "relationship": "gameplay-abstraction", "explanation": "Ancient philosophical communities investigated varied questions; this relationship does not imply a single curriculum or modern scientific institution.", "sourceIds": ["sep-aristotle", "sep-presocratics"] }
       ],
       "approximateDates": [
-        { "dateRange": "Aristotle studied at the Academy during the fourth century BCE", "dateType": "regional-development", "precision": "approximate", "regions": ["Athens, Greece"], "sourceIds": ["sep-aristotle"], "note": "This dates Aristotle's association, not the founding of Plato's Academy." }
+        { "dateRange": "Aristotle studied at the Academy during the fourth century BCE", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -301, "approximate": true }, "regions": ["Athens, Greece"], "sourceIds": ["sep-aristotle"], "note": "This dates Aristotle's association, not the founding of Plato's Academy." }
       ],
       "associatedRegions": ["Athens, Greece"],
       "archaeologicalEvidence": [
@@ -1521,7 +1521,7 @@
         { "elementId": "fossil-inquiry", "relationship": "documented", "explanation": "Herodotus' shell observation is one ancient example of interpreting physical evidence; his different report about bones has a different evidential status.", "sourceIds": ["herodotus-egypt-shells", "herodotus-winged-serpents"] }
       ],
       "approximateDates": [
-        { "dateRange": "Fifth century BCE textual example", "dateType": "regional-development", "precision": "approximate", "regions": ["Egypt, Nile Valley"], "sourceIds": ["herodotus-egypt-shells", "whe-greek-archaic"], "note": "Dates the Herodotean account broadly; it does not date the beginning of observation or establish modern geological theory." }
+        { "dateRange": "Fifth century BCE textual example", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -500, "endYear": -401, "approximate": true }, "regions": ["Egypt, Nile Valley"], "sourceIds": ["herodotus-egypt-shells", "whe-greek-archaic"], "note": "Dates the Herodotean account broadly; it does not date the beginning of observation or establish modern geological theory." }
       ],
       "associatedRegions": ["Egypt, Nile Valley", "Greek world"],
       "archaeologicalEvidence": [
@@ -1544,7 +1544,7 @@
         { "elementId": "lyceum", "relationship": "documented", "explanation": "The Lyceum studied natural subjects among many fields; it was one institution, not the origin of all inquiry into nature.", "sourceIds": ["sep-aristotle"] }
       ],
       "approximateDates": [
-        { "dateRange": "Sixth–fourth centuries BCE, selected Greek examples", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek world", "Asia Minor"], "sourceIds": ["sep-presocratics", "sep-aristotle"], "note": "This broad span groups selected thinkers and institutions for context; it is not a date for the invention of science or a unified school." }
+        { "dateRange": "Sixth–fourth centuries BCE, selected Greek examples", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -600, "endYear": -301, "approximate": true }, "regions": ["Greek world", "Asia Minor"], "sourceIds": ["sep-presocratics", "sep-aristotle"], "note": "This broad span groups selected thinkers and institutions for context; it is not a date for the invention of science or a unified school." }
       ],
       "associatedRegions": ["Greek world", "Asia Minor", "South Asia", "China"],
       "archaeologicalEvidence": [
@@ -1567,7 +1567,7 @@
         { "elementId": "fossil-inquiry", "relationship": "gameplay-abstraction", "explanation": "A securely contextualized find and later written explanations are different evidence; neither proves a specific mythic interpretation.", "sourceIds": ["mycenae-fossil-study", "herodotus-winged-serpents"] }
       ],
       "approximateDates": [
-        { "dateRange": "About 1230–1200 BCE", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Mycenae, mainland Greece"], "sourceIds": ["mycenae-fossil-study"], "note": "The study dates the archaeological deposit through associated Late Helladic IIIB2 pottery; the fossil's collection may have occurred earlier." }
+        { "dateRange": "About 1230–1200 BCE", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -1230, "endYear": -1200, "approximate": true }, "regions": ["Mycenae, mainland Greece"], "sourceIds": ["mycenae-fossil-study"], "note": "The study dates the archaeological deposit through associated Late Helladic IIIB2 pottery; the fossil's collection may have occurred earlier." }
       ],
       "associatedRegions": ["Mycenae, mainland Greece"],
       "archaeologicalEvidence": [
@@ -1590,8 +1590,8 @@
         { "elementId": "observation", "relationship": "documented", "explanation": "Herodotus distinguishes a claimed personal observation of shells from a story about serpent bones attributed to what people said.", "sourceIds": ["herodotus-egypt-shells", "herodotus-winged-serpents"] }
       ],
       "approximateDates": [
-        { "dateRange": "About 1230–1200 BCE: Mycenae deposit", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Mycenae, mainland Greece"], "sourceIds": ["mycenae-fossil-study"], "note": "The age of the archaeological deposit, not fossil formation or the beginning of human interest in fossils." },
-        { "dateRange": "Fifth century BCE: Herodotus' accounts", "dateType": "regional-development", "precision": "approximate", "regions": ["Egypt, Nile Valley"], "sourceIds": ["herodotus-egypt-shells", "herodotus-winged-serpents", "whe-greek-archaic"], "note": "Dates the Greek author's texts broadly; the settings and reported beliefs are not evidence of a single shared practice." }
+        { "dateRange": "About 1230–1200 BCE: Mycenae deposit", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -1230, "endYear": -1200, "approximate": true }, "regions": ["Mycenae, mainland Greece"], "sourceIds": ["mycenae-fossil-study"], "note": "The age of the archaeological deposit, not fossil formation or the beginning of human interest in fossils." },
+        { "dateRange": "Fifth century BCE: Herodotus' accounts", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -500, "endYear": -401, "approximate": true }, "regions": ["Egypt, Nile Valley"], "sourceIds": ["herodotus-egypt-shells", "herodotus-winged-serpents", "whe-greek-archaic"], "note": "Dates the Greek author's texts broadly; the settings and reported beliefs are not evidence of a single shared practice." }
       ],
       "associatedRegions": ["Mycenae, mainland Greece", "Egypt, Nile Valley", "Central Asia, modern hypothesis context"],
       "archaeologicalEvidence": [
@@ -1611,7 +1611,7 @@
       "manufactureOrUse": { "text": "Scribes collected, copied and organized texts in palace, temple and scholarly settings. Preserving a text attests what people recorded; it does not establish that every recorded belief was correct or that learning depended on literacy.", "sourceIds": ["whe-library-ashurbanipal", "um-papyrus"] },
       "agePlacement": { "status": "earlier-precedents", "text": "Age V groups shared learning for puzzle purposes. Mesopotamian textual collections predate the Greek Classical period, and knowledge existed long before writing.", "sourceIds": ["whe-library-ashurbanipal"] },
       "relatedDiscoveries": [{ "elementId": "archive", "relationship": "gameplay-abstraction", "explanation": "An archive and a person symbolize sharing recorded information, not a necessary origin of knowledge.", "sourceIds": [] }],
-      "approximateDates": [{ "dateRange": "Seventh century BCE: Nineveh library context", "dateType": "regional-development", "precision": "approximate", "regions": ["Nineveh, Mesopotamia"], "sourceIds": ["whe-library-ashurbanipal"], "note": "Dates a surviving textual collection, not the invention of knowledge." }],
+      "approximateDates": [{ "dateRange": "Seventh century BCE: Nineveh library context", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -700, "endYear": -601, "approximate": true }, "regions": ["Nineveh, Mesopotamia"], "sourceIds": ["whe-library-ashurbanipal"], "note": "Dates a surviving textual collection, not the invention of knowledge." }],
       "associatedRegions": ["Nineveh, Mesopotamia", "Egypt"],
       "archaeologicalEvidence": [{ "text": "Excavated cuneiform tablets attest the preservation of literary and scholarly texts at Nineveh; modern reconstruction of the library's arrangement remains interpretive.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["whe-library-ashurbanipal"] }],
       "historicalSignificance": { "text": "Collections show how institutions transmitted learning across generations, while unequal access and selective survival limit what modern readers can recover.", "sourceIds": ["whe-library-ashurbanipal", "um-papyrus"] },
@@ -1629,7 +1629,7 @@
         { "elementId": "observation", "relationship": "gameplay-abstraction", "explanation": "Observation and shared knowledge symbolize questioning; there is no two-step historical invention of inquiry.", "sourceIds": [] },
         { "elementId": "fossil-inquiry", "relationship": "documented", "explanation": "Herodotus' shell account permits comparison of observation with inference, without establishing modern fossil taxonomy.", "sourceIds": ["herodotus-egypt-shells"] }
       ],
-      "approximateDates": [{ "dateRange": "Fifth century BCE: Herodotus' Egyptian shell account", "dateType": "regional-development", "precision": "approximate", "regions": ["Egypt, Nile Valley"], "sourceIds": ["herodotus-egypt-shells", "whe-greek-archaic"], "note": "One author's account, not the earliest inquiry in Egypt or elsewhere." }],
+      "approximateDates": [{ "dateRange": "Fifth century BCE: Herodotus' Egyptian shell account", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -500, "endYear": -401, "approximate": true }, "regions": ["Egypt, Nile Valley"], "sourceIds": ["herodotus-egypt-shells", "whe-greek-archaic"], "note": "One author's account, not the earliest inquiry in Egypt or elsewhere." }],
       "associatedRegions": ["Greek-speaking Mediterranean", "Egypt, Nile Valley", "South Asia", "China"],
       "archaeologicalEvidence": [{ "text": "Surviving philosophical texts and Herodotus' report attest arguments and explanations. They are textual evidence of ancient thought, not proof of each explanation's scientific accuracy.", "evidenceType": "textual-evidence", "interpretation": "attested", "sourceIds": ["sep-presocratics", "herodotus-egypt-shells"] }],
       "historicalSignificance": { "text": "Comparing traditions reveals diverse questions and methods rather than an inevitable single march from myth to modern science.", "sourceIds": ["sep-presocratics", "sep-naturalism-india", "sep-chinese-metaphysics"] },
@@ -1692,7 +1692,7 @@
       "manufactureOrUse": { "text": "Speakers adapted arguments to audiences and situations such as assemblies and courts. Aristotle's analysis is a philosophical text; it is not a transcript of every actual speech or a guarantee that persuasion establishes truth.", "sourceIds": ["sep-aristotle-rhetoric", "ascsa-agora"] },
       "agePlacement": { "status": "regional-gameplay-placement", "text": "The chapter places rhetoric in Greek civic life. Aristotle's fourth-century BCE setting supports this example, not a worldwide date for eloquence.", "sourceIds": ["sep-aristotle", "sep-aristotle-rhetoric"] },
       "relatedDiscoveries": [{ "elementId": "agora", "relationship": "gameplay-abstraction", "explanation": "A person and civic space suggest public speech, but rhetorical practice also belonged to other venues and traditions.", "sourceIds": ["ascsa-agora", "sep-aristotle-rhetoric"] }],
-      "approximateDates": [{ "dateRange": "Fourth century BCE: Aristotle's intellectual context", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek-speaking Mediterranean"], "sourceIds": ["sep-aristotle", "sep-aristotle-rhetoric"], "note": "The composition and assembly of the Rhetoric remain uncertain; this is not a precise text date." }],
+      "approximateDates": [{ "dateRange": "Fourth century BCE: Aristotle's intellectual context", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -301, "approximate": true }, "regions": ["Greek-speaking Mediterranean"], "sourceIds": ["sep-aristotle", "sep-aristotle-rhetoric"], "note": "The composition and assembly of the Rhetoric remain uncertain; this is not a precise text date." }],
       "associatedRegions": ["Greek-speaking Mediterranean"],
       "archaeologicalEvidence": [{ "text": "The surviving Rhetoric attests an analysis of persuasive speech. Its textual formation and relationship to Aristotle's teaching require interpretation.", "evidenceType": "textual-evidence", "interpretation": "attested", "sourceIds": ["sep-aristotle-rhetoric"] }],
       "historicalSignificance": { "text": "Rhetorical analysis connected audience, argument and civic participation, revealing both the power and the limits of persuasion.", "sourceIds": ["sep-aristotle-rhetoric"] },
@@ -1710,7 +1710,7 @@
         { "elementId": "aqueduct", "relationship": "documented", "explanation": "Some aqueducts crossed terrain on arched bridges; many instead used ground-level channels, pipes or tunnels.", "sourceIds": ["whe-aqueduct"] },
         { "elementId": "amphitheater", "relationship": "documented", "explanation": "Vaulted structures supported seating and circulation in monumental Roman arenas.", "sourceIds": ["whe-amphitheatre"] }
       ],
-      "approximateDates": [{ "dateRange": "Eighth to third centuries BCE: Etruscan architectural context", "dateType": "regional-development", "precision": "approximate", "regions": ["Etruria, central Italy"], "sourceIds": ["whe-etruscan-architecture"], "note": "A broad cultural context for precedents, not a date for the first arch or every surviving gate." }],
+      "approximateDates": [{ "dateRange": "Eighth to third centuries BCE: Etruscan architectural context", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -800, "endYear": -201, "approximate": true }, "regions": ["Etruria, central Italy"], "sourceIds": ["whe-etruscan-architecture"], "note": "A broad cultural context for precedents, not a date for the first arch or every surviving gate." }],
       "associatedRegions": ["Etruria, central Italy", "Roman Mediterranean"],
       "archaeologicalEvidence": [{ "text": "Etruscan structural remains and depictions support reconstruction of architectural traditions, while later Roman adaptations must not erase those earlier contexts.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["whe-etruscan-architecture"] }],
       "historicalSignificance": { "text": "Arches and vaults enabled large civic structures; distinguishing adaptation from invention prevents attributing all engineering to one empire.", "sourceIds": ["whe-etruscan-architecture", "whe-amphitheatre"] },
@@ -1742,7 +1742,7 @@
       "relatedDiscoveries": [{ "elementId": "arch", "relationship": "documented", "explanation": "Monumental arenas used arches and vaults, although earlier or smaller arenas did not all require the same structure.", "sourceIds": ["whe-amphitheatre"] }],
       "approximateDates": [
         { "dateRange": "About 75 BCE: Pompeii amphitheater", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Pompeii, Italy"], "sourceIds": ["whe-amphitheatre"], "note": "A securely dated surviving example in the source, not proof of the first arena." },
-        { "dateRange": "80 CE: Colosseum opening", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Rome, Italy"], "sourceIds": ["whe-amphitheatre"], "note": "Dates one monument's opening, not the invention of amphitheaters." }
+        { "dateRange": "80 CE: Colosseum opening", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": 80, "endYear": 80, "approximate": false }, "regions": ["Rome, Italy"], "sourceIds": ["whe-amphitheatre"], "note": "Dates one monument's opening, not the invention of amphitheaters." }
       ],
       "associatedRegions": ["Pompeii, Italy", "Rome, Italy", "Roman Mediterranean"],
       "archaeologicalEvidence": [{ "text": "Surviving arenas at Pompeii, Rome and Verona demonstrate different scales and construction arrangements. A famous imperial structure cannot stand for every earlier arena.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["whe-amphitheatre"] }],
@@ -1813,7 +1813,7 @@
         { "elementId": "archive", "relationship": "gameplay-abstraction", "explanation": "The archive-and-city clue groups preservation with urban scholarship; archives and libraries overlap without being identical.", "sourceIds": [] }
       ],
       "approximateDates": [
-        { "dateRange": "Seventh century BCE: Ashurbanipal's collection", "dateType": "regional-development", "precision": "approximate", "regions": ["Nineveh, Mesopotamia"], "sourceIds": ["whe-library-ashurbanipal"], "note": "Institutional example, not the first library; precise establishment is uncertain." },
+        { "dateRange": "Seventh century BCE: Ashurbanipal's collection", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -700, "endYear": -601, "approximate": true }, "regions": ["Nineveh, Mesopotamia"], "sourceIds": ["whe-library-ashurbanipal"], "note": "Institutional example, not the first library; precise establishment is uncertain." },
         { "dateRange": "Early Ptolemaic period: Alexandrian library", "dateType": "regional-development", "precision": "approximate", "regions": ["Alexandria, Egypt"], "sourceIds": ["whe-library-alexandria"], "note": "Early Hellenistic context; founding testimonia differ." }
       ],
       "associatedRegions": ["Nineveh, Mesopotamia", "Alexandria, Egypt"],
@@ -1834,9 +1834,9 @@
       "agePlacement": { "status": "earlier-precedents", "text": "The chapter uses Hellenistic scholarship as one context. Indian geometric texts include earlier traditions, and Chinese texts have their own compilation and commentary histories; Classical Antiquity is not a simultaneous worldwide starting point.", "sourceIds": ["mactutor-euclid", "mactutor-sulbasutras", "mactutor-nine-chapters"] },
       "relatedDiscoveries": [{ "elementId": "map", "relationship": "gameplay-abstraction", "explanation": "A map and observation suggest spatial reasoning, but neither maps nor this recipe were universal prerequisites for geometry.", "sourceIds": [] }],
       "approximateDates": [
-        { "dateRange": "First millennium BCE: early Sulbasutra traditions", "dateType": "regional-development", "precision": "approximate", "regions": ["South Asia"], "sourceIds": ["mactutor-sulbasutras"], "note": "Broad textual dating; authors and dates are uncertain, not year-resolved evidence." },
+        { "dateRange": "First millennium BCE: early Sulbasutra traditions", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -1000, "endYear": -1, "approximate": true }, "regions": ["South Asia"], "sourceIds": ["mactutor-sulbasutras"], "note": "Broad textual dating; authors and dates are uncertain, not year-resolved evidence." },
         { "dateRange": "Early Hellenistic period: Euclid's Alexandrian context", "dateType": "regional-development", "precision": "approximate", "regions": ["Alexandria, Egypt"], "sourceIds": ["mactutor-euclid"], "note": "Life and dating rely partly on much later testimony; not the beginning of geometry." },
-        { "dateRange": "263 CE: Liu Hui's commentary", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["China"], "sourceIds": ["mactutor-nine-chapters"], "note": "Dates the commentary, not the first Chinese geometric reasoning or initial compilation." }
+        { "dateRange": "263 CE: Liu Hui's commentary", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": 263, "endYear": 263, "approximate": false }, "regions": ["China"], "sourceIds": ["mactutor-nine-chapters"], "note": "Dates the commentary, not the first Chinese geometric reasoning or initial compilation." }
       ],
       "associatedRegions": ["South Asia", "Alexandria, Egypt", "China"],
       "archaeologicalEvidence": [{ "text": "Transmitted mathematical texts attest construction rules, problems and arguments. Their surviving versions and later commentaries do not directly disclose every earlier author's practice.", "evidenceType": "textual-evidence", "interpretation": "attested", "sourceIds": ["mactutor-euclid", "mactutor-sulbasutras", "mactutor-nine-chapters"] }],
@@ -1855,7 +1855,7 @@
         { "elementId": "bird", "relationship": "documented", "explanation": "Ancient texts discuss birds, while the modern Bird entry explains avian dinosaur ancestry and the existence of flightless birds.", "sourceIds": ["mit-aristotle-animals", "nhm-bird-evolution", "smithsonian-ostrich"] },
         { "elementId": "fossil-inquiry", "relationship": "gameplay-abstraction", "explanation": "The branches invite comparison between ancient testimony and modern evidence; they do not claim ancient recognition of dinosaur evolution.", "sourceIds": [] }
       ],
-      "approximateDates": [{ "dateRange": "Fourth century BCE: Aristotle's natural-history context", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek-speaking Mediterranean"], "sourceIds": ["sep-aristotle", "mit-aristotle-animals"], "note": "Broad author context, not a precise composition date or first study of birds." }],
+      "approximateDates": [{ "dateRange": "Fourth century BCE: Aristotle's natural-history context", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -301, "approximate": true }, "regions": ["Greek-speaking Mediterranean"], "sourceIds": ["sep-aristotle", "mit-aristotle-animals"], "note": "Broad author context, not a precise composition date or first study of birds." }],
       "associatedRegions": ["Greek-speaking Mediterranean"],
       "archaeologicalEvidence": [{ "text": "Book IX preserves bird descriptions and expressly reported claims. It is textual evidence for ancient animal inquiry, not archaeological confirmation of all behavior described.", "evidenceType": "textual-evidence", "interpretation": "attested", "sourceIds": ["mit-aristotle-animals"] }],
       "historicalSignificance": { "text": "Comparing ancient natural history with modern evidence shows why careful observation, critical reading and revised explanations matter.", "sourceIds": ["mit-aristotle-animals", "nhm-bird-evolution"] },
@@ -1872,8 +1872,8 @@
       "relatedDiscoveries": [{ "elementId": "arch", "relationship": "documented", "explanation": "Some monumental aqueduct bridges used arches, but pipes and tunnels did not require them.", "sourceIds": ["whe-aqueduct"] }],
       "approximateDates": [
         { "dateRange": "Early second millennium BCE: Aegean and Mesopotamian water conduits", "dateType": "regional-development", "precision": "approximate", "regions": ["Crete", "Mesopotamia"], "sourceIds": ["whe-aqueduct"], "note": "Earlier water-management examples, not a precisely dated worldwide invention." },
-        { "dateRange": "Seventh century BCE: Nineveh canal bridge", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Nineveh, Mesopotamia"], "sourceIds": ["whe-aqueduct"], "note": "An Assyrian engineering example before Roman monumental aqueducts." },
-        { "dateRange": "Sixth century BCE: Samos tunnel system", "dateType": "regional-development", "precision": "approximate", "regions": ["Samos, Greek Aegean"], "sourceIds": ["whe-aqueduct"], "note": "Greek water engineering with a tunnel, not an arched bridge." },
+        { "dateRange": "Seventh century BCE: Nineveh canal bridge", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -700, "endYear": -601, "approximate": true }, "regions": ["Nineveh, Mesopotamia"], "sourceIds": ["whe-aqueduct"], "note": "An Assyrian engineering example before Roman monumental aqueducts." },
+        { "dateRange": "Sixth century BCE: Samos tunnel system", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -600, "endYear": -501, "approximate": true }, "regions": ["Samos, Greek Aegean"], "sourceIds": ["whe-aqueduct"], "note": "Greek water engineering with a tunnel, not an arched bridge." },
         { "dateRange": "Persian qanat tradition: no invention date assigned", "dateType": "undated", "precision": "undated", "regions": ["Iran"], "sourceIds": ["unesco-persian-qanat"], "note": "The accessed UNESCO description establishes engineering and management, not a precise origin date." }
       ],
       "associatedRegions": ["Crete", "Mesopotamia", "Nineveh, Mesopotamia", "Samos, Greek Aegean", "Iran", "Roman Mediterranean"],
@@ -2045,7 +2045,7 @@
         { "elementId": "rhetoric", "relationship": "documented", "explanation": "Persuasion mattered in assemblies and courts, but rhetorical skill neither conferred citizenship nor guaranteed truth or equal access.", "sourceIds": ["sep-aristotle-rhetoric", "sep-aristotle-politics"] }
       ],
       "approximateDates": [
-        { "dateRange": "Fourth century BCE: Aristotle's Greek civic theory", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek-speaking Mediterranean"], "sourceIds": ["sep-aristotle", "sep-aristotle-politics"], "note": "An intellectual context, not a precise composition date or the first citizenship." },
+        { "dateRange": "Fourth century BCE: Aristotle's Greek civic theory", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -301, "approximate": true }, "regions": ["Greek-speaking Mediterranean"], "sourceIds": ["sep-aristotle", "sep-aristotle-politics"], "note": "An intellectual context, not a precise composition date or the first citizenship." },
         { "dateRange": "Late sixth to first centuries BCE: Roman republican institutions", "dateType": "regional-development", "precision": "approximate", "regions": ["Rome and Roman Italy"], "sourceIds": ["whe-roman-republic"], "note": "Conventional regional periodization; early narratives are retrospective, and rights changed within this span." }
       ],
       "associatedRegions": ["Greek-speaking Mediterranean", "Athens, Greece", "Rome and Roman Italy"],
@@ -2067,9 +2067,9 @@
         { "elementId": "knowledge", "relationship": "gameplay-abstraction", "explanation": "Shared learning evokes transmitted records and computational skills; this link does not establish a single line of cultural transmission.", "sourceIds": [] }
       ],
       "approximateDates": [
-        { "dateRange": "About 400-50 BCE: Late Babylonian mathematical tablets", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Babylon and Uruk, Mesopotamia"], "sourceIds": ["topoi-babylonian-astronomy"], "note": "The project corpus's broad date span, not the first astronomical observation or all Mesopotamian sky knowledge." },
-        { "dateRange": "Second century CE: Ptolemy's Alexandrian astronomy", "dateType": "regional-development", "precision": "approximate", "regions": ["Alexandria, Egypt"], "sourceIds": ["mactutor-ptolemy"], "note": "An author and modelling context, not an exact composition date or first mathematical astronomy." },
-        { "dateRange": "499 CE: Aryabhatiya", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["South Asia"], "sourceIds": ["mactutor-aryabhata"], "note": "The text's conventional date, not the beginning of Indian astronomy or a surviving manuscript's physical date." }
+        { "dateRange": "About 400-50 BCE: Late Babylonian mathematical tablets", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -50, "approximate": true }, "regions": ["Babylon and Uruk, Mesopotamia"], "sourceIds": ["topoi-babylonian-astronomy"], "note": "The project corpus's broad date span, not the first astronomical observation or all Mesopotamian sky knowledge." },
+        { "dateRange": "Second century CE: Ptolemy's Alexandrian astronomy", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": 101, "endYear": 200, "approximate": true }, "regions": ["Alexandria, Egypt"], "sourceIds": ["mactutor-ptolemy"], "note": "An author and modelling context, not an exact composition date or first mathematical astronomy." },
+        { "dateRange": "499 CE: Aryabhatiya", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": 499, "endYear": 499, "approximate": false }, "regions": ["South Asia"], "sourceIds": ["mactutor-aryabhata"], "note": "The text's conventional date, not the beginning of Indian astronomy or a surviving manuscript's physical date." }
       ],
       "associatedRegions": ["Babylon and Uruk, Mesopotamia", "Alexandria, Egypt", "South Asia"],
       "archaeologicalEvidence": [
@@ -2111,7 +2111,7 @@
         { "elementId": "knowledge", "relationship": "gameplay-abstraction", "explanation": "Shared learning is useful for evaluating claims but is not a material ingredient that manufactures sound arguments.", "sourceIds": [] }
       ],
       "approximateDates": [
-        { "dateRange": "Fourth century BCE: Aristotle's logical investigations", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek-speaking Mediterranean"], "sourceIds": ["sep-aristotle", "sep-aristotle-logic"], "note": "An author context, not an exact composition date or the world's first reasoning." },
+        { "dateRange": "Fourth century BCE: Aristotle's logical investigations", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -301, "approximate": true }, "regions": ["Greek-speaking Mediterranean"], "sourceIds": ["sep-aristotle", "sep-aristotle-logic"], "note": "An author context, not an exact composition date or the world's first reasoning." },
         { "dateRange": "Later Mohist texts: no precise composition date assigned", "dateType": "undated", "precision": "undated", "regions": ["China"], "sourceIds": ["sep-mohist-canons"], "note": "The accessed passages establish concepts and textual organization, not a precise date for each surviving passage." }
       ],
       "associatedRegions": ["Greek-speaking Mediterranean", "China"],
@@ -2205,7 +2205,7 @@
         { "elementId": "road", "relationship": "documented", "explanation": "Connected roads and branches form a network; older routes were reused and extended.", "sourceIds": ["whe-roman-roads"] },
         { "elementId": "map", "relationship": "gameplay-abstraction", "explanation": "A map evokes coordinated connections without claiming a particular map founded the Roman network.", "sourceIds": ["whe-roman-roads"] }
       ],
-      "approximateDates": [{ "dateRange": "Via Appia construction began in 312 BCE", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Italy"], "sourceIds": ["whe-roman-roads"], "note": "The beginning of one Roman project, not the invention of roads, networks or a completed imperial system." }],
+      "approximateDates": [{ "dateRange": "Via Appia construction began in 312 BCE", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": -312, "endYear": -312, "approximate": false }, "regions": ["Italy"], "sourceIds": ["whe-roman-roads"], "note": "The beginning of one Roman project, not the invention of roads, networks or a completed imperial system." }],
       "associatedRegions": ["Italy", "Roman Mediterranean"],
       "archaeologicalEvidence": [{ "text": "Surviving road surfaces, bridges and routes give material evidence for construction and connections. Monumental paved examples do not represent every branch or surface in the network.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["whe-roman-roads"] }],
       "historicalSignificance": { "text": "Connectivity supported movement and exchange, but roads also made military deployment and imperial authority more effective; engineering benefits should not erase the politics of expansion.", "sourceIds": ["whe-roman-roads"] },
@@ -2245,7 +2245,7 @@
         { "elementId": "bird-inquiry", "relationship": "gameplay-abstraction", "explanation": "Bird Inquiry concerns broader observation and reports; this branch focuses on comparison and grouping. Neither discovery grants ancient observers modern phylogenetics.", "sourceIds": [] },
         { "elementId": "logic", "relationship": "gameplay-abstraction", "explanation": "Comparing distinctions invites a methodological question, not proof that animal grouping historically required Aristotle's formal logic.", "sourceIds": [] }
       ],
-      "approximateDates": [{ "dateRange": "Fourth century BCE: Aristotle's animal comparisons", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek-speaking Mediterranean"], "sourceIds": ["sep-aristotle", "mit-aristotle-animals-one"], "note": "Broad author context, not the first animal classification or a precise date for Book I." }],
+      "approximateDates": [{ "dateRange": "Fourth century BCE: Aristotle's animal comparisons", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -400, "endYear": -301, "approximate": true }, "regions": ["Greek-speaking Mediterranean"], "sourceIds": ["sep-aristotle", "mit-aristotle-animals-one"], "note": "Broad author context, not the first animal classification or a precise date for Book I." }],
       "associatedRegions": ["Greek-speaking Mediterranean"],
       "archaeologicalEvidence": [{ "text": "Book I is textual evidence for comparing animal parts and habits. It is accessed in D'Arcy Wentworth Thompson's English translation, not through an ancient manuscript or a new anatomical examination.", "evidenceType": "textual-evidence", "interpretation": "attested", "sourceIds": ["mit-aristotle-animals-one"] }],
       "historicalSignificance": { "text": "Comparing the ancient text with modern bird evidence shows how useful descriptions and groupings can coexist with very different explanatory frameworks. Ancient natural history was not already evolutionary biology.", "sourceIds": ["mit-aristotle-animals-one", "nhm-bird-evolution"] },
@@ -2285,8 +2285,8 @@
         { "elementId": "merchant-network", "relationship": "gameplay-abstraction", "explanation": "Fiscal regulation is a context for moving goods, not proof that the game's network must precede every customs practice.", "sourceIds": [] }
       ],
       "approximateDates": [
-        { "dateRange": "62 CE: publication of the Ephesian customs law", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Ephesus, Roman province of Asia"], "sourceIds": ["bmcr-asian-customs"], "note": "The final publication is dated; earlier components and their dating remain debated. Not the invention of customs duties." },
-        { "dateRange": "137 CE: Palmyrene municipal tax tariff", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Palmyra, Syria"], "sourceIds": ["manchester-palmyra-tariff"], "note": "A comparison distinguishing local taxation from caravan customs; only the institutional scholarly abstract was read." }
+        { "dateRange": "62 CE: publication of the Ephesian customs law", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": 62, "endYear": 62, "approximate": false }, "regions": ["Ephesus, Roman province of Asia"], "sourceIds": ["bmcr-asian-customs"], "note": "The final publication is dated; earlier components and their dating remain debated. Not the invention of customs duties." },
+        { "dateRange": "137 CE: Palmyrene municipal tax tariff", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": 137, "endYear": 137, "approximate": false }, "regions": ["Palmyra, Syria"], "sourceIds": ["manchester-palmyra-tariff"], "note": "A comparison distinguishing local taxation from caravan customs; only the institutional scholarly abstract was read." }
       ],
       "associatedRegions": ["Ephesus, Roman province of Asia", "Palmyra, Syria"],
       "archaeologicalEvidence": [
@@ -2312,7 +2312,7 @@
       ],
       "approximateDates": [
         { "dateRange": "Around 520 BCE: commissioning of the Behistun inscription", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Behistun, western Iran"], "sourceIds": ["whe-behistun"], "note": "Approximate commission context; completion is uncertain. Not the first historical narrative." },
-        { "dateRange": "Fifth century BCE: Herodotus's Histories", "dateType": "regional-development", "precision": "approximate", "regions": ["Greek-speaking eastern Mediterranean"], "sourceIds": ["whe-herodotus"], "note": "Broad composition context, not a worldwide origin of writing about the past." }
+        { "dateRange": "Fifth century BCE: Herodotus's Histories", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -500, "endYear": -401, "approximate": true }, "regions": ["Greek-speaking eastern Mediterranean"], "sourceIds": ["whe-herodotus"], "note": "Broad composition context, not a worldwide origin of writing about the past." }
       ],
       "associatedRegions": ["Behistun, western Iran", "Greek-speaking eastern Mediterranean", "Mesopotamia"],
       "archaeologicalEvidence": [
@@ -2337,8 +2337,8 @@
         { "elementId": "writing", "relationship": "documented", "explanation": "The Babylonian tablet combines a diagram with cuneiform text and named places.", "sourceIds": ["whe-babylonian-map"] }
       ],
       "approximateDates": [
-        { "dateRange": "About 700-500 BCE: Babylonian world-map tablet", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Mesopotamia, probably Sippar"], "sourceIds": ["whe-babylonian-map"], "note": "Museum-caption date range; the findspot is probable, not certain. Not the first map." },
-        { "dateRange": "Second century CE: Ptolemy's geographic work", "dateType": "regional-development", "precision": "approximate", "regions": ["Alexandria, Egypt"], "sourceIds": ["mactutor-ptolemy"], "note": "Broad authorial context; no precise composition year or original surviving ancient map is asserted." }
+        { "dateRange": "About 700-500 BCE: Babylonian world-map tablet", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -700, "endYear": -500, "approximate": true }, "regions": ["Mesopotamia, probably Sippar"], "sourceIds": ["whe-babylonian-map"], "note": "Museum-caption date range; the findspot is probable, not certain. Not the first map." },
+        { "dateRange": "Second century CE: Ptolemy's geographic work", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": 101, "endYear": 200, "approximate": true }, "regions": ["Alexandria, Egypt"], "sourceIds": ["mactutor-ptolemy"], "note": "Broad authorial context; no precise composition year or original surviving ancient map is asserted." }
       ],
       "associatedRegions": ["Mesopotamia, probably Sippar", "Alexandria, Egypt"],
       "archaeologicalEvidence": [
@@ -2365,7 +2365,7 @@
       ],
       "approximateDates": [
         { "dateRange": "Around the seventeenth century BCE: Edwin Smith Papyrus", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Egypt"], "sourceIds": ["nlm-smith-papyrus"], "note": "Date of the surviving manuscript described by NLM; proposed earlier underlying material is not precisely dated." },
-        { "dateRange": "263 CE: Liu Hui's commentary", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["China"], "sourceIds": ["mactutor-nine-chapters"], "note": "Dates this commentary, not the first Chinese mathematics, the original Nine Chapters compilation or commentary worldwide." }
+        { "dateRange": "263 CE: Liu Hui's commentary", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": 263, "endYear": 263, "approximate": false }, "regions": ["China"], "sourceIds": ["mactutor-nine-chapters"], "note": "Dates this commentary, not the first Chinese mathematics, the original Nine Chapters compilation or commentary worldwide." }
       ],
       "associatedRegions": ["Egypt", "China"],
       "archaeologicalEvidence": [
@@ -2390,7 +2390,7 @@
       ],
       "approximateDates": [
         { "dateRange": "Late sixth to early fifth century BCE: Persepolis accounts", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Persepolis region, Achaemenid Empire"], "sourceIds": ["isac-fortification"], "note": "The summary describes fifteen years down to 493 BCE; this regional archive is not the beginning of bureaucracy worldwide." },
-        { "dateRange": "221-206 BCE: Qin dynasty", "dateType": "regional-development", "precision": "approximate", "regions": ["Qin China"], "sourceIds": ["whe-qin"], "note": "Dynastic frame for centralizing rule, not the origin of all Chinese administration." },
+        { "dateRange": "221-206 BCE: Qin dynasty", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -221, "endYear": -206, "approximate": true }, "regions": ["Qin China"], "sourceIds": ["whe-qin"], "note": "Dynastic frame for centralizing rule, not the origin of all Chinese administration." },
         { "dateRange": "Around 94 BCE: Sima Qian's Records", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Han China"], "sourceIds": ["whe-sima-qian"], "note": "Approximate completion of a particular historical work, not a date for civil-service examinations." }
       ],
       "associatedRegions": ["Persepolis region, Achaemenid Empire", "Mauryan South Asia", "Qin China", "Han China"],
@@ -2416,9 +2416,9 @@
         { "elementId": "republic", "relationship": "documented", "explanation": "Roman proconsular commands connect provincial authority to Roman magistracies, distinct from satrapies.", "sourceIds": ["whe-roman-government"] }
       ],
       "approximateDates": [
-        { "dateRange": "Sixth to fourth centuries BCE: Achaemenid satrapies", "dateType": "regional-development", "precision": "approximate", "regions": ["Achaemenid Empire"], "sourceIds": ["whe-persian-governor"], "note": "Regional imperial frame; provincial counts and boundaries changed." },
-        { "dateRange": "Third century BCE: Ashoka's administrative edicts", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Mauryan South Asia"], "sourceIds": ["csu-asoka-edicts"], "note": "Pillar IV dates itself by regnal year, not by a universally agreed conversion for every inscription." },
-        { "dateRange": "249 BCE: Ashoka pillar at Lumbini", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Lumbini, present-day Nepal"], "sourceIds": ["unesco-lumbini"], "note": "UNESCO's attribution for this pillar, not the origin of provincial rule or a resolution of the Buddha's disputed birth chronology." }
+        { "dateRange": "Sixth to fourth centuries BCE: Achaemenid satrapies", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -600, "endYear": -301, "approximate": true }, "regions": ["Achaemenid Empire"], "sourceIds": ["whe-persian-governor"], "note": "Regional imperial frame; provincial counts and boundaries changed." },
+        { "dateRange": "Third century BCE: Ashoka's administrative edicts", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -300, "endYear": -201, "approximate": true }, "regions": ["Mauryan South Asia"], "sourceIds": ["csu-asoka-edicts"], "note": "Pillar IV dates itself by regnal year, not by a universally agreed conversion for every inscription." },
+        { "dateRange": "249 BCE: Ashoka pillar at Lumbini", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": -249, "endYear": -249, "approximate": false }, "regions": ["Lumbini, present-day Nepal"], "sourceIds": ["unesco-lumbini"], "note": "UNESCO's attribution for this pillar, not the origin of provincial rule or a resolution of the Buddha's disputed birth chronology." }
       ],
       "associatedRegions": ["Achaemenid Empire", "Mauryan South Asia", "Lumbini, present-day Nepal", "Roman Mediterranean"],
       "archaeologicalEvidence": [
@@ -2443,8 +2443,8 @@
         { "elementId": "senate", "relationship": "documented", "explanation": "The Roman Senate supervised relations with foreign powers in its own institutional setting.", "sourceIds": ["whe-roman-government"] }
       ],
       "approximateDates": [
-        { "dateRange": "Third century BCE: Ashoka's Rock Edict XIII", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Mauryan South Asia and named Hellenistic kingdoms"], "sourceIds": ["csu-asoka-edicts"], "note": "Date of a royal statement, not independent confirmation of all claimed foreign effects." },
-        { "dateRange": "138 BCE: Zhang Qian dispatched west", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Han China and Central Asia"], "sourceIds": ["whe-silk-road"], "note": "The consulted reference's date for this mission, not the opening of all Silk Roads or the beginning of diplomacy." }
+        { "dateRange": "Third century BCE: Ashoka's Rock Edict XIII", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -300, "endYear": -201, "approximate": true }, "regions": ["Mauryan South Asia and named Hellenistic kingdoms"], "sourceIds": ["csu-asoka-edicts"], "note": "Date of a royal statement, not independent confirmation of all claimed foreign effects." },
+        { "dateRange": "138 BCE: Zhang Qian dispatched west", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": -138, "endYear": -138, "approximate": false }, "regions": ["Han China and Central Asia"], "sourceIds": ["whe-silk-road"], "note": "The consulted reference's date for this mission, not the opening of all Silk Roads or the beginning of diplomacy." }
       ],
       "associatedRegions": ["Mauryan South Asia and named Hellenistic kingdoms", "Han China and Central Asia", "Roman Mediterranean"],
       "archaeologicalEvidence": [
@@ -2494,7 +2494,7 @@
         { "elementId": "maritime-trade", "relationship": "gameplay-abstraction", "explanation": "Sea travel offers another channel; this optional recipe does not make diplomacy necessary for maritime exchange.", "sourceIds": [] }
       ],
       "approximateDates": [
-        { "dateRange": "Third century BCE: Ashoka's Rock Edicts XII-XIII", "dateType": "dated-evidence", "precision": "approximate", "regions": ["Mauryan South Asia and named Hellenistic kingdoms"], "sourceIds": ["csu-asoka-edicts"], "note": "Dates a royal appeal and claim, not the first interreligious contact or proof of foreign reception." },
+        { "dateRange": "Third century BCE: Ashoka's Rock Edicts XII-XIII", "dateType": "dated-evidence", "precision": "approximate", "bounds": { "startYear": -300, "endYear": -201, "approximate": true }, "regions": ["Mauryan South Asia and named Hellenistic kingdoms"], "sourceIds": ["csu-asoka-edicts"], "note": "Dates a royal appeal and claim, not the first interreligious contact or proof of foreign reception." },
         { "dateRange": "Later second century BCE through early Roman imperial centuries: selected Eurasian contacts", "dateType": "regional-development", "precision": "approximate", "regions": ["Han China", "Central Asia", "Mediterranean"], "sourceIds": ["whe-silk-road"], "note": "A broad frame for selected exchanges, not continuous direct travel or later gunpowder transmission placed in antiquity." }
       ],
       "associatedRegions": ["Mauryan South Asia and named Hellenistic kingdoms", "Han China", "Central Asia", "Mediterranean"],
@@ -2565,7 +2565,7 @@
       ],
       "approximateDates": [
         { "dateRange": "Tree growth and wood formation: no single origin date", "dateType": "undated", "precision": "undated", "regions": [], "sourceIds": ["openstax-woody-stems"], "note": "The lifespan of a tree, evolution of woody plants and human use of wood are distinct questions." },
-        { "dateRange": "3806 BCE: Sweet Track construction", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Somerset, Britain"], "sourceIds": ["sweet-track"], "note": "Tree-ring dating concerns this construction, not the first tree or worldwide first woodworking." }
+        { "dateRange": "3806 BCE: Sweet Track construction", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": -3806, "endYear": -3806, "approximate": false }, "regions": ["Somerset, Britain"], "sourceIds": ["sweet-track"], "note": "Tree-ring dating concerns this construction, not the first tree or worldwide first woodworking." }
       ],
       "associatedRegions": ["Somerset, Britain", "Hallstatt, Austria"],
       "archaeologicalEvidence": [{ "text": "Waterlogged wooden trackway components preserve deliberate working. Tree-ring dating helps relate preserved wood to a construction event; unusual preservation is not representative of all ancient wooden objects.", "evidenceType": "excavated-context", "interpretation": "attested", "sourceIds": ["sweet-track"] }],
@@ -2584,7 +2584,7 @@
         { "elementId": "tree", "relationship": "documented", "explanation": "Wood's biological origin differs from harvesting and manufacture of a timber component.", "sourceIds": ["openstax-woody-stems", "sweet-track"] },
         { "elementId": "road", "relationship": "documented", "explanation": "The Sweet Track demonstrates a wooden route across wetland, not a claim that all roads were wooden.", "sourceIds": ["sweet-track"] }
       ],
-      "approximateDates": [{ "dateRange": "3806 BCE: Sweet Track construction", "dateType": "dated-evidence", "precision": "year-resolved", "regions": ["Somerset, Britain"], "sourceIds": ["sweet-track"], "note": "A dated structure made from worked wood, not the invention or widespread adoption of timber." }],
+      "approximateDates": [{ "dateRange": "3806 BCE: Sweet Track construction", "dateType": "dated-evidence", "precision": "year-resolved", "bounds": { "startYear": -3806, "endYear": -3806, "approximate": false }, "regions": ["Somerset, Britain"], "sourceIds": ["sweet-track"], "note": "A dated structure made from worked wood, not the invention or widespread adoption of timber." }],
       "associatedRegions": ["Somerset, Britain", "Hallstatt, Austria"],
       "archaeologicalEvidence": [{ "text": "The trackway's planks, poles and stabilizing pegs preserve a construction technique. The museum's Hallstatt account separately describes broken wooden pick handles and their forms.", "evidenceType": "artifact", "interpretation": "attested", "sourceIds": ["sweet-track", "nhm-hallstatt-picks"] }],
       "historicalSignificance": { "text": "Timber illustrates adaptation of a living resource to structures and tools, with evidence often dependent on exceptional preservation. Stone Age woodworking is not a primitive absence of skill awaiting iron equipment.", "sourceIds": ["sweet-track", "nhm-hallstatt-picks"] },
@@ -2803,7 +2803,7 @@
         { "elementId": "pottery", "relationship": "documented", "explanation": "The firing-structure study concerns pottery and terracotta production, including open firing.", "sourceIds": ["harappa-kiln-summary"] },
         { "elementId": "fired-brick", "relationship": "gameplay-abstraction", "explanation": "A kiln provides the puzzle's controlled-firing connection to a building unit; this is not a claim that a particular pottery kiln fired structural bricks.", "sourceIds": [] }
       ],
-      "approximateDates": [{ "dateRange": "Third millennium BCE: studied Indus firing structures", "dateType": "regional-development", "precision": "approximate", "regions": ["Greater Indus region"], "sourceIds": ["harappa-kiln-summary"], "note": "The scope of the summarized study, not a worldwide origin or a single dated construction." }],
+      "approximateDates": [{ "dateRange": "Third millennium BCE: studied Indus firing structures", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -3000, "endYear": -2001, "approximate": true }, "regions": ["Greater Indus region"], "sourceIds": ["harappa-kiln-summary"], "note": "The scope of the summarized study, not a worldwide origin or a single dated construction." }],
       "associatedRegions": ["Greater Indus region", "Egypt"],
       "archaeologicalEvidence": [{ "text": "The consulted web summary describes excavation data from Harappa, Mohenjo-daro and Kachi Plain sites. The underlying excavation reports and complete chapter were not inspected.", "evidenceType": "excavated-context", "interpretation": "attested", "sourceIds": ["harappa-kiln-summary"] }],
       "historicalSignificance": { "text": "Firing structures reveal choices about airflow and production rather than a simple replacement of old technologies. Different structures continued in use alongside one another.", "sourceIds": ["harappa-kiln-summary", "ucl-pottery-kilns"] },
@@ -2821,7 +2821,7 @@
         { "elementId": "brick", "relationship": "documented", "explanation": "Dried mud bricks and baked bricks are distinguished in the regional building evidence.", "sourceIds": ["harappa-brick-summary"] },
         { "elementId": "wall", "relationship": "documented", "explanation": "Baked bricks served in water-exposed walls and other structures.", "sourceIds": ["harappa-brick-summary"] }
       ],
-      "approximateDates": [{ "dateRange": "About 2600-1900 BCE: Mature Harappan comparison", "dateType": "regional-development", "precision": "approximate", "regions": ["Indus region"], "sourceIds": ["indus-brick-chronology", "harappa-brick-summary"], "note": "Approximate regional period for quantity use; local phases overlap and earlier baked bricks are reported." }],
+      "approximateDates": [{ "dateRange": "About 2600-1900 BCE: Mature Harappan comparison", "dateType": "regional-development", "precision": "approximate", "bounds": { "startYear": -2600, "endYear": -1900, "approximate": true }, "regions": ["Indus region"], "sourceIds": ["indus-brick-chronology", "harappa-brick-summary"], "note": "Approximate regional period for quantity use; local phases overlap and earlier baked bricks are reported." }],
       "associatedRegions": ["Indus region"],
       "archaeologicalEvidence": [{ "text": "The overview discusses baked-brick walls, floors and flood-protection structures at Indus settlements. This is a synthesis of reported architecture, not a newly inspected excavation.", "evidenceType": "excavated-context", "interpretation": "attested", "sourceIds": ["harappa-brick-summary"] }],
       "historicalSignificance": { "text": "The contrast with mud brick makes material choice and exposure visible in accounts of urban construction. Correlation between baked-brick use and urbanism does not establish one cause for urban growth or decline.", "sourceIds": ["harappa-brick-summary"] },

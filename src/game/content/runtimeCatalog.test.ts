@@ -44,7 +44,9 @@ describe('shared core runtime catalog', () => {
     ['research', rawResearch, '860d7c46ac27d0514e6a20ea6b74b9717295ae9658eadd97159ec399a7ed6677'],
     ['recipe reviews', { ...rawReviews, reviews: rawReviews.reviews.slice(0, 291) }, 'a786e2dd23da5552072c20b4ad21174ad5f5743e73755f09deb1fe461e9f0e4e'],
   ])('preserves exact base %s definitions', async (_name, definitions, fingerprint) => {
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(definitions)))
+    const baseline = JSON.stringify(definitions, (key, value) =>
+      _name === 'research' && key === 'bounds' ? undefined : value)
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(baseline))
     expect(Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')).toBe(fingerprint)
   })
   it('retains every core gameplay, research, review, and challenge definition', () => {

@@ -34,7 +34,7 @@
   {
     "elementId": "ember",
     "template": "natural-phenomenon",
-    "reviewedHistoryHash": "59c6a1a8d63e7db0e6b12ad0e3d9f51d2432f457b0552dd11791c11c86591b50",
+    "reviewedHistoryHash": "cddded0066b7e10efeff4acaabd4bc1630411614c502ed9e2f8e561bc4a48ece",
     "overview": { "text": "Fire starts the game as a symbolic essence. In fifth-century BCE Greece, Empedocles counted fire among four enduring roots of nature. Modern chemistry describes combustion as a reaction.", "sourceIds": ["sep-empedocles", "openstax-combustion"] },
     "process": [
       { "text": "A fuel reacts with an oxidant.", "sourceIds": ["openstax-combustion"] },
@@ -48,7 +48,7 @@
   {
     "elementId": "tide",
     "template": "natural-phenomenon",
-    "reviewedHistoryHash": "abf0c6477bc935e6b2188da10ecbaae3d0c17c10f98bbefc4d28a6afb88bf9c3",
+    "reviewedHistoryHash": "7f53fc390697b887ef02a062f54510ecb55cfbc7d0d63293e3ab42b507e720a1",
     "overview": { "text": "Aristotle called elemental water cold and moist. Today chemists describe pure water as a compound, and hydrologists trace its movement between oceans, land and the atmosphere.", "sourceIds": ["mit-aristotle-elements", "openstax-matter", "usgs-water-cycle"] },
     "process": [
       { "text": "Solar energy drives evaporation from bodies of water.", "sourceIds": ["usgs-water-cycle"] },
@@ -62,7 +62,7 @@
   {
     "elementId": "stone",
     "template": "intellectual",
-    "reviewedHistoryHash": "126b56fee7dbf4f63a9fa61b36c9068b935c5d008b4151bf8103387e05491171",
+    "reviewedHistoryHash": "dfb9ccefc4bc7e2aa74258b1738ec1e01850bfac090e3f652b2d1b0a15c9b7b1",
     "overview": { "text": "In Greek natural philosophy, earth helped explain solid matter. Empedocles called it a root of nature. A century later, Aristotle described elemental earth through cold and dryness.", "sourceIds": ["sep-empedocles", "mit-aristotle-elements"] },
     "process": [
       { "text": "Empedocles counted earth among four enduring roots.", "sourceIds": ["sep-empedocles"] },
@@ -76,7 +76,7 @@
   {
     "elementId": "gale",
     "template": "intellectual",
-    "reviewedHistoryHash": "aefabdc57964cdeb969ff18cffbd65ade46710dc42a262646ddc35320e4b6dee",
+    "reviewedHistoryHash": "583785a00ebc9719dce4496c6af494126fd7ae5445c67603a216fc6c01ca054c",
     "overview": { "text": "What did Greek philosophers mean by air? Empedocles included it among four roots of nature. Aristotle later described elemental air as hot and moist, even though a breeze can feel cold.", "sourceIds": ["sep-empedocles", "mit-aristotle-elements"] },
     "process": [
       { "text": "Empedocles treated air as a lasting constituent of things.", "sourceIds": ["sep-empedocles"] },
@@ -207,7 +207,7 @@
   {
     "elementId": "kiln",
     "template": "technology",
-    "reviewedHistoryHash": "69eb2c3e6af0223a50e60ee0d7e4404e471de60f0474fccec672f3d513c51a31",
+    "reviewedHistoryHash": "42da3dd1922076be803c1639728aa1d7eadb7b1b9aa1bb6b6cd7ad18f9ee08b0",
     "overview": { "text": "A kiln directs heat and airflow during firing. In the greater Indus region during the third millennium BCE, potters used open firing places alongside structures with one or two chambers.", "sourceIds": ["harappa-kiln-summary", "ucl-pottery-kilns"] },
     "process": [
       { "text": "In an updraft kiln, heat rises from a fire below.", "sourceIds": ["ucl-pottery-kilns", "harappa-kiln-summary"] },
@@ -220,7 +220,7 @@
   {
     "elementId": "pottery-wheel",
     "template": "technology",
-    "reviewedHistoryHash": "b5c164b1d4d5f9af93898b5d6b4099089f30a696545c9fa5beb9db1b89cb4592",
+    "reviewedHistoryHash": "91dbb9ddab88fe22e2f7959406467c1de77b6bf520e9de3ceae29fa23b93476c",
     "overview": { "text": "The pottery wheel brought rotation to an established craft. Berg places its Near Eastern development in the fifth millennium BCE, when potters could combine hand shaping with stages of wheel work.", "sourceIds": ["berg-potters-wheel", "xianrendong-pottery"] },
     "process": [
       { "text": "The potter prepares workable clay.", "sourceIds": ["ucl-pottery-production"] },
@@ -259,7 +259,7 @@
   {
     "elementId": "aqueduct",
     "template": "technology",
-    "reviewedHistoryHash": "d4427c932cdcb12496aeac417b38d39810a3c3f3f404ca8198901a11628d7154",
+    "reviewedHistoryHash": "b4b988086476470400ae02265a5a068d61ca6cc64334a2a43c79367ec255fcd4",
     "overview": { "text": "An aqueduct carries water across terrain. Roman arches are famous, but water channels and tunnels existed earlier in the Aegean and Mesopotamia. Many Roman conduits ran close to the ground.", "sourceIds": ["whe-aqueduct", "whe-roman-engineering"] },
     "process": [
       { "text": "Surveyors planned a descending route for an open channel.", "sourceIds": ["whe-roman-engineering"] },
@@ -273,7 +273,7 @@
   {
     "elementId": "citizenship",
     "template": "institution",
-    "reviewedHistoryHash": "4e56e287f5ac8927a315ebc1f191746a1c5f5dd24681949504689e0f9caf2cfb",
+    "reviewedHistoryHash": "9678e9a88b7e9d8e39917f5d0cb39dbc6e7a4dae6a6b9bb4560b2b5c7afecfef",
     "overview": { "text": "Who could help govern a city? Aristotle defined citizens by their part in public decisions or judgments. In Athens, women, enslaved people and foreigners lacked full political participation.", "sourceIds": ["sep-aristotle-politics"] },
     "process": [
       { "text": "Local rules determined who qualified to participate.", "sourceIds": ["sep-aristotle-politics"] },

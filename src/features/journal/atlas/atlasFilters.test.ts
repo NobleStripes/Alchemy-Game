@@ -31,5 +31,6 @@ it('orders recently viewed, unread and dated results ahead of missing records', 
   expect(results(ids, {}, 'unread')).toEqual(['tide', 'ember', 'heat'])
   expect(results(ids, {}, 'recent')).toEqual(['tide', 'ember', 'heat'])
   expect(results(ids, {}, 'descending')).toEqual(['tide', 'heat', 'ember'])
-  expect(results(['house', 'cave-painting', 'heat'], {}, 'earliest')).toEqual(['cave-painting', 'house', 'heat'])
+  expect(results(['house', 'cave-painting', 'heat', 'lens', 'metal'], {}, 'earliest'))
+    .toEqual(['metal', 'lens', 'cave-painting', 'heat', 'house'])
 })

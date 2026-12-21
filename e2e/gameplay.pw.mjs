@@ -109,6 +109,14 @@ for (const width of [360, 1280]) {
     await expect(page.locator('#atlas-history-title')).toHaveText('Water')
     for (const view of ['Chronology', 'Bibliography', 'Connections', 'Encyclopedia']) {
       await button(view).click()
+      if (view === 'Chronology') {
+        const timeline = page.locator('.atlas-chronology')
+        await timeline.getByLabel('Order').selectOption('newest')
+        await timeline.getByLabel('Article evidence').selectOption('attested')
+        await expect(timeline.locator('li').first()).toContainText('Fourth century BCE')
+        await timeline.locator('.history-sources > summary').first().click()
+        await expect(timeline.getByRole('link').first()).toBeVisible()
+      }
       await expectNoOverflow(page.locator('.historical-atlas'))
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     }
