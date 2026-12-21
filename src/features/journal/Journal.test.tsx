@@ -85,6 +85,11 @@ describe('Guide preparation', () => {
     const history = screen.getByRole('button', { name: 'View history of Commentary' })
     await user.click(history)
     expect(viewHistory).toHaveBeenCalledWith('commentary', history)
+    await user.click(screen.getByRole('button', { name: 'Knowledge Card' }))
+    const card = within(screen.getByRole('article', { name: 'Commentary' }))
+    expect(card.getByText(/^Terminal:/)).toBeVisible()
+    expect(card.queryByText(/Exhausted for now/)).toBeNull()
+    await user.click(card.getByRole('button', { name: 'Close knowledge card' }))
     const prepare = screen.getAllByRole('button', { name: 'Prepare Scroll + Logic' })[0]
     await user.click(prepare)
     expect(useGameStore.getState()).toMatchObject({ firstSlotId: 'scroll', secondSlotId: 'logic' })
@@ -104,6 +109,87 @@ describe('Guide preparation', () => {
     await user.click(button)
     expect(callback).toHaveBeenCalledExactlyOnceWith('metal', button)
     expect(useGameStore.getState()).toBe(before)
+  })
+
+  it('opens a discovery card, routes its actions and restores keyboard focus on close', async () => {
+    const user = userEvent.setup()
+    const viewHistory = vi.fn()
+    const showWorktable = vi.fn()
+    useGameStore.setState({ discoveredIds: ['ember', 'tide', 'steam'], discoveredRecipeIds: [] })
+    render(<Journal {...props} onViewHistory={viewHistory} onCombinationPrepared={showWorktable} />)
+    await user.click(screen.getByRole('button', { name: 'Inspect Fire' }))
+    const trigger = screen.getByRole('button', { name: 'Knowledge Card' })
+    await user.click(trigger)
+    const card = within(screen.getByRole('article', { name: 'Fire' }))
+    expect(card.getByRole('button', { name: 'Close knowledge card' })).toHaveFocus()
+    expect(card.queryByText(/^Recipe applications/)).not.toBeInTheDocument()
+    const history = card.getByRole('button', { name: 'View Full History' })
+    await user.click(history)
+    expect(viewHistory).toHaveBeenCalledWith('ember', history)
+    await user.click(card.getByRole('button', { name: 'Use on Worktable' }))
+    expect(useGameStore.getState().firstSlotId).toBe('ember')
+    expect(showWorktable).toHaveBeenCalledOnce()
+    await user.keyboard('{Escape}')
+    expect(trigger).toHaveFocus()
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await user.click(trigger)
+    await user.click(screen.getByRole('button', { name: 'Close knowledge card' }))
+    expect(trigger).toHaveFocus()
+  })
+
+  it('navigates only performed applications and trails without spending Insight or changing play', async () => {
+    const user = userEvent.setup()
+    useGameStore.setState({
+      discoveredIds: ['ember', 'tide', 'heat', 'steam', 'mist'],
+      discoveredRecipeIds: ['first-vapor', 'heated-water'],
+      insightCredits: 0, readHistoricalElementIds: [], newUseIds: ['tide'],
+      firstSlotId: 'ember', secondSlotId: 'tide', firstSlotLocked: true, secondSlotLocked: true,
+    })
+    render(<Journal {...props} onViewHistory={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: 'Inspect Water' }))
+    expect(useGameStore.getState().insightCredits).toBe(0)
+    const before = useGameStore.getState()
+    await user.click(screen.getByRole('button', { name: 'Knowledge Card' }))
+    const water = within(screen.getByRole('article', { name: 'Water' }))
+    expect(water.getByText('New Uses')).toBeVisible()
+    expect(water.getByText('2 of 13 applications discovered')).toBeVisible()
+    expect(water.getByText('Available now in unlocked ages: 1')).toBeVisible()
+    expect(water.getByText('Waiting for other discoveries in unlocked ages: 6')).toBeVisible()
+    expect(water.getByText('Reserved for later ages: 4')).toBeVisible()
+    expect(water.queryByText(/Water \+ Water|Quicklime/)).not.toBeInTheDocument()
+    await user.click(water.getByText('Recipe applications (2)'))
+    expect(water.getByRole('button', { name: 'Fire + Water → Steam' })).toBeVisible()
+    await user.click(water.getByRole('button', { name: 'Heat + Water → Steam' }))
+    const steam = within(screen.getByRole('article', { name: 'Steam' }))
+    expect(steam.getByRole('button', { name: 'Use on Worktable' })).toBeDisabled()
+    await user.click(steam.getByText('View Discovery Trail'))
+    expect(await steam.findByText('Fire + Water → Steam')).toBeVisible()
+    expect(steam.getByText('Heat + Water → Steam')).toBeVisible()
+    expect(steam.queryByText('Mist + Heat → Steam')).not.toBeInTheDocument()
+    await user.click(steam.getByRole('button', { name: 'Back to previous card' }))
+    expect(screen.getByRole('article', { name: 'Water' })).toBeVisible()
+    expect(useGameStore.getState()).toBe(before)
+  })
+
+  it('keeps unresearched discoveries usable and reports exhaustion separately from terminal status', async () => {
+    const user = userEvent.setup()
+    useGameStore.setState({
+      discoveredIds: elements.map(({ id }) => id),
+      discoveredRecipeIds: recipes.map(({ id }) => id),
+      unlockedEraIds: eras.map(({ id }) => id),
+    })
+    render(<Journal {...props} onViewHistory={vi.fn()} />)
+    await user.click(screen.getByRole('button', { name: 'Inspect Heat' }))
+    await user.click(screen.getByRole('button', { name: 'Knowledge Card' }))
+    const card = within(screen.getByRole('article', { name: 'Heat' }))
+    expect(card.getByText('Historical research is in progress.')).toBeVisible()
+    expect(card.getByText(/Exhausted for now/)).toBeVisible()
+    expect(card.getByText(/Recipe applications/)).toBeVisible()
+    await user.click(card.getByText('View Discovery Trail'))
+    expect(await card.findByText(/Gameplay discovery routes/)).toBeVisible()
+    expect(card.queryByText('Atlas history: Heat')).toBeNull()
+    expect(card.queryByText('View Full History')).toBeNull()
+    expect(card.queryByText('Historical overview')).toBeNull()
   })
 
   it('labels discovered earlier materials without revealing unknown collection members', async () => {

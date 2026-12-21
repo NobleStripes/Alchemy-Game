@@ -2,10 +2,12 @@ import { elements, recipes, eras, collections } from './index.ts'
 import { historicalResearch } from './research.ts'
 import { recipeReviews } from './recipeReviews.ts'
 import { challenges } from './challenges.ts'
+import rawKnowledgeCards from './knowledgeCards.json' with { type: 'json' }
+import { createKnowledgeCardsSchema } from './knowledgeCards.ts'
 import { createRecipeIndex } from '../engine/resolveCombination.ts'
 import { indexOutgoingRecipes } from '../engine/elementStatus.ts'
 import type { ElementDefinition, RecipeDefinition, EraDefinition, CollectionDefinition } from '../domain/types.ts'
-import type { HistoricalResearchRecord, HistoricalResearchSource } from './schema.ts'
+import type { HistoricalResearchRecord, HistoricalResearchSource, KnowledgeCardContent } from './schema.ts'
 import type { ChallengeDefinition } from './challenges.ts'
 
 export interface RuntimeCatalog {
@@ -27,6 +29,7 @@ export interface RuntimeCatalog {
   readonly sourcesById: ReadonlyMap<string, HistoricalResearchSource>
   readonly terminalElementIds: ReadonlySet<string>
   readonly researchByElementId: ReadonlyMap<string, HistoricalResearchRecord>
+  readonly knowledgeCardsByElementId: ReadonlyMap<string, KnowledgeCardContent>
   readonly challengesById: ReadonlyMap<string, ChallengeDefinition>
   readonly reviewsByRecipeId: ReadonlyMap<string, (typeof recipeReviews.reviews)[number]>
   readonly recipeIndex: ReadonlyMap<string, RecipeDefinition>
@@ -46,8 +49,14 @@ function groupBy<T>(items: readonly T[], key: (item: T) => string) {
 
 /** A single immutable snapshot of all gameplay and educational content. */
 export function createRuntimeCatalog(input: Pick<RuntimeCatalog,
-  'elements' | 'recipes' | 'eras' | 'collections' | 'sources' | 'histories' | 'recipeReviews' | 'challenges'>,
+  'elements' | 'recipes' | 'eras' | 'collections' | 'sources' | 'histories' | 'recipeReviews' | 'challenges'> & {
+    knowledgeCards?: unknown
+  },
 ): RuntimeCatalog {
+  const { knowledgeCards = [] } = input
+  const elementsById = new Map(input.elements.map((item) => [item.id, item]))
+  const sourcesById = new Map(input.sources.map((source) => [source.id, source]))
+  const cards = createKnowledgeCardsSchema(elementsById, sourcesById).parse(knowledgeCards)
   const recipesByIngredient = indexOutgoingRecipes(input.recipes)
   const recipesByResult = groupBy(input.recipes, (recipe) => recipe.result)
   return {
@@ -59,18 +68,19 @@ export function createRuntimeCatalog(input: Pick<RuntimeCatalog,
     histories: input.histories,
     recipeReviews: input.recipeReviews,
     challenges: input.challenges,
-    elementsById: new Map(input.elements.map((item) => [item.id, item])),
+    elementsById,
     elementsByEra: groupBy(input.elements, (element) => element.era),
     elementsByCategory: groupBy(input.elements, (element) => element.category),
     elementEraById: new Map(input.elements.map((element) => [element.id, element.era])),
     recipesById: new Map(input.recipes.map((recipe) => [recipe.id, recipe])),
     recipesByIngredient,
     recipesByResult,
-    sourcesById: new Map(input.sources.map((source) => [source.id, source])),
+    sourcesById,
     terminalElementIds: new Set(input.elements
       .filter(({ id }) => recipesByResult.has(id) && !recipesByIngredient.has(id))
       .map(({ id }) => id)),
     researchByElementId: new Map(input.histories.map((item) => [item.elementId, item])),
+    knowledgeCardsByElementId: new Map(cards.map((card) => [card.elementId, card])),
     challengesById: new Map(input.challenges.map((item) => [item.id, item])),
     reviewsByRecipeId: new Map(input.recipeReviews.map((item) => [item.recipeId, item])),
     recipeIndex: createRecipeIndex(input.recipes),
@@ -82,6 +92,7 @@ export const coreRuntimeCatalog = createRuntimeCatalog({
   elements, recipes, eras, collections,
   sources: historicalResearch.sources,
   histories: historicalResearch.records,
+  knowledgeCards: rawKnowledgeCards,
   recipeReviews: recipeReviews.reviews,
   challenges,
 })

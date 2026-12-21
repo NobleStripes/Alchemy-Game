@@ -92,6 +92,24 @@ const historicalCitedText = z.strictObject({
   sourceIds: historicalSourceIds.nonempty(),
 })
 
+export const knowledgeCardContentSchema = z.strictObject({
+  elementId: historicalId,
+  reviewedHistoryHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  template: z.enum([
+    'natural-material', 'natural-phenomenon', 'object', 'technology', 'institution',
+    'intellectual', 'biological',
+  ]),
+  overview: historicalCitedText,
+  highlights: z.array(historicalCitedText).optional(),
+  process: z.array(historicalCitedText).optional(),
+  significance: historicalCitedText.optional(),
+  curiosity: historicalCitedText.optional(),
+  uncertainty: historicalCitedText.optional(),
+})
+
+export type CardStatement = z.infer<typeof historicalCitedText>
+export type KnowledgeCardContent = z.infer<typeof knowledgeCardContentSchema>
+
 export const historicalSourceSchema = z.strictObject({
   id: historicalId,
   title: historicalText,

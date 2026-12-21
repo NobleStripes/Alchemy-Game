@@ -4,6 +4,7 @@ import './discoveryTrail.css'
 
 interface DiscoveryTrailProps {
   elementId: string
+  label?: string
   onCombinationPrepared?: () => void
   onViewHistory?: (elementId: string, trigger: HTMLButtonElement) => void
 }
@@ -20,7 +21,7 @@ interface TrailNodeProps extends DiscoveryTrailProps {
 }
 
 function TrailNode({ elementId, ancestors, onInspect, onCombinationPrepared, onViewHistory }: TrailNodeProps) {
-  const { elementsById, recipesByResult, reviewsByRecipeId, eras } = useGameStore((s) => s.catalog)
+  const { elementsById, recipesByResult, reviewsByRecipeId, researchByElementId, eras } = useGameStore((s) => s.catalog)
   const discovered = useGameStore((s) => s.discoveredIds)
   const performed = useGameStore((s) => s.discoveredRecipeIds)
   const prepare = useGameStore((s) => s.prepareCombination)
@@ -47,7 +48,7 @@ function TrailNode({ elementId, ancestors, onInspect, onCombinationPrepared, onV
             {expanded ? 'Collapse' : 'Expand'} {element.name}
           </button>
         )}
-        {onViewHistory && (
+        {onViewHistory && researchByElementId.has(elementId) && (
           <button type="button" onClick={(event) => onViewHistory(elementId, event.currentTarget)}>
             Atlas history: {element.name}
           </button>
@@ -118,7 +119,7 @@ export function DiscoveryTrail(props: DiscoveryTrailProps) {
   const [open, setOpen] = useState(false)
   return (
     <details className="discovery-trail" onToggle={(event) => setOpen(event.currentTarget.open)}>
-      <summary>How I Discovered This</summary>
+      <summary>{props.label ?? 'How I Discovered This'}</summary>
       {open && <TrailExplorer key={props.elementId} {...props} />}
     </details>
   )

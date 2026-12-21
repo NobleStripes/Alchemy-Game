@@ -19,6 +19,8 @@ import { AgeSummaries } from './AgeSummaries'
 import { RecentExperiments } from './RecentExperiments'
 import { DiscoveryTrail } from './DiscoveryTrail'
 import { ElementIcon } from '../../components/ElementIcon'
+import { KnowledgeCard } from '../knowledgeCards/KnowledgeCard'
+import { selectKnowledgeCard } from '../knowledgeCards/knowledgeCardSelectors'
 
 interface JournalProps {
   eraId: string
@@ -37,8 +39,13 @@ export function Journal({
   onCombinationPrepared,
   onViewHistory,
 }: JournalProps) {
+  const catalog = useGameStore((state) => state.catalog)
   const { collections, elements, elementsById, elementsByEra, eras, recipesById,
-    recipesByIngredient, recipesByResult } = useGameStore((state) => state.catalog)
+    recipesByIngredient, recipesByResult } = catalog
+  const selectElement = useGameStore((state) => state.selectElement)
+  const slotsLocked = useGameStore((state) => state.firstSlotLocked && state.secondSlotLocked)
+  const [cardPath, setCardPath] = useState<string[]>([])
+  const cardTrigger = useRef<HTMLButtonElement>(null)
   const discoveredIds = useGameStore((state) => state.discoveredIds)
   const discoveredRecipeIds = useGameStore(
     (state) => state.discoveredRecipeIds,
@@ -56,7 +63,7 @@ export function Journal({
   const prepareCombination = useGameStore((state) => state.prepareCombination)
   const rewardedCollectionIds = useGameStore((state) => state.rewardedCollectionIds)
   const era = eras.find((candidate) => candidate.id === eraId)
-  const [selection, setSelection] = useState<{ id: string, page: string } | null>(null)
+  const [selection, setSelection] = useState<{ id: string, page: string, newUses: boolean } | null>(null)
   const selectedElementId = selection?.page === eraId ? selection.id : null
   const research = useRef<HTMLDetailsElement>(null)
   const newUseIds = useGameStore((state) => state.newUseIds)
@@ -64,7 +71,9 @@ export function Journal({
   const [formulaSearch, setFormulaSearch] = useState('')
 
   function inspect(id: string) {
-    setSelection({ id, page: eraId })
+    if (!discoveredIds.includes(id)) return
+    setCardPath([])
+    setSelection({ id, page: eraId, newUses: newUseIds.includes(id) })
     if (newUseIds.includes(id)) dismissNewUses(id)
     if (research.current) {
       research.current.open = true
@@ -111,6 +120,16 @@ export function Journal({
     ...(recipesByResult.get(selectedElement.id) ?? []),
   ] : [])
   const knownRecipes = performed.filter((recipe) => relatedRecipes.has(recipe))
+  const cardId = cardPath.at(-1)
+  const card = cardId && selectedElement
+    ? selectKnowledgeCard(catalog, cardId, {
+        discovered: new Set(discoveredIds),
+        performed: new Set(discoveredRecipeIds),
+        unlocked: new Set(unlockedEraIds),
+        exhausted: exhaustedIds,
+        newUses: newUseIds.includes(cardId) || (selection?.id === cardId && selection.newUses),
+      })
+    : undefined
   const hiddenRecipeCount = relatedRecipes.size - knownRecipes.length
   const failedPartners = selectedElement
     ? elements.filter((element) =>
@@ -443,6 +462,7 @@ export function Journal({
         <section className="element-detail" aria-live="polite">
           {selectedElement ? (
             <>
+            {!card && <>
             <div className="element-detail-heading">
               <span className="detail-sigil" data-category={selectedElement.category} aria-hidden="true">
                 <ElementIcon element={selectedElement} />
@@ -458,7 +478,17 @@ export function Journal({
             ) : exhaustedIds.has(selectedElement.id) ? (
               <p className="element-status">Exhausted for now: every outgoing formula in unlocked ages has been performed. Another age may expose new uses.</p>
             ) : null}
-            {onViewHistory && (
+            </>}
+            <button
+              ref={cardTrigger}
+              type="button"
+              className="journal-element-btn view-history-button"
+              aria-expanded={Boolean(card)}
+              onClick={() => setCardPath(card ? [] : [selectedElement.id])}
+            >
+              Knowledge Card
+            </button>
+            {onViewHistory && !card && (
               <button
                 type="button"
                 className="journal-element-btn view-history-button"
@@ -470,6 +500,31 @@ export function Journal({
               </button>
             )}
 
+            {card ? (
+              <KnowledgeCard
+                card={card}
+                slotsLocked={slotsLocked}
+                onNavigate={(id) => setCardPath([...cardPath, id])}
+                onBack={cardPath.length > 1 ? () => setCardPath(cardPath.slice(0, -1)) : undefined}
+                trail={(
+                  <DiscoveryTrail
+                    label="View Discovery Trail"
+                    elementId={card.element.id}
+                    onCombinationPrepared={onCombinationPrepared}
+                    onViewHistory={onViewHistory}
+                  />
+                )}
+                onClose={() => {
+                  setCardPath([])
+                  cardTrigger.current?.focus()
+                }}
+                onViewHistory={onViewHistory}
+                onUseOnWorktable={(id) => {
+                  selectElement(id)
+                  onCombinationPrepared?.()
+                }}
+              />
+            ) : <>
             <DiscoveryTrail
               elementId={selectedElement.id}
               onCombinationPrepared={onCombinationPrepared}
@@ -521,6 +576,7 @@ export function Journal({
                 </ul>
               </>
             )}
+            </>}
             </>
           ) : (
             <p className="journal-empty">

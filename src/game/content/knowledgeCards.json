@@ -1,0 +1,299 @@
+[
+  {
+    "elementId": "steam",
+    "reviewedHistoryHash": "3f882a43829c7c9eb150fa4834e05a520637fde28bd60400091ab573385dfb89",
+    "template": "natural-phenomenon",
+    "overview": {
+      "text": "Aristotle described water as cold and moist, fire as hot and dry. Modern chemistry explains what happens when water turns to vapor differently: the water changes its physical state, but its molecules remain H2O.",
+      "sourceIds": ["mit-aristotle-elements", "usgs-evaporation", "openstax-matter"]
+    },
+    "process": [
+      {
+        "text": "Liquid water absorbs energy from its surroundings.",
+        "sourceIds": ["usgs-evaporation"]
+      },
+      {
+        "text": "Water molecules escape from the surface as vapor, even below the boiling point.",
+        "sourceIds": ["usgs-evaporation"]
+      },
+      {
+        "text": "As the vapor cools, it can condense into tiny liquid droplets.",
+        "sourceIds": ["usgs-condensation"]
+      }
+    ],
+    "significance": {
+      "text": "Calling water an element meant something different to Aristotle. In modern chemistry, water is a compound of two elements, hydrogen and oxygen.",
+      "sourceIds": ["mit-aristotle-elements", "openstax-matter"]
+    },
+    "curiosity": {
+      "text": "Water vapor itself is invisible. The white plume you see above a kettle is a cloud of tiny liquid droplets, much like mist.",
+      "sourceIds": ["usgs-condensation"]
+    },
+    "uncertainty": { "text": "These modern explanations describe a recurring natural process. They cannot tell us when someone first noticed vapor.", "sourceIds": ["usgs-evaporation", "usgs-condensation"] }
+  },
+  {
+    "elementId": "ember",
+    "template": "natural-phenomenon",
+    "reviewedHistoryHash": "59c6a1a8d63e7db0e6b12ad0e3d9f51d2432f457b0552dd11791c11c86591b50",
+    "overview": { "text": "Fire starts the game as a symbolic essence. In fifth-century BCE Greece, Empedocles counted fire among four enduring roots of nature. Modern chemistry describes combustion as a reaction.", "sourceIds": ["sep-empedocles", "openstax-combustion"] },
+    "process": [
+      { "text": "A fuel reacts with an oxidant.", "sourceIds": ["openstax-combustion"] },
+      { "text": "The reaction releases energy as heat.", "sourceIds": ["openstax-combustion"] },
+      { "text": "Light or a visible flame often accompanies that release.", "sourceIds": ["openstax-combustion"] }
+    ],
+    "significance": { "text": "Empedocles used the mixing and separation of enduring roots to explain how things could change without their basic constituents disappearing.", "sourceIds": ["sep-empedocles"] },
+    "curiosity": { "text": "Aristotle paired heat with dryness to describe elemental fire. In his scheme, water had the opposite pair of qualities: cold and moisture.", "sourceIds": ["mit-aristotle-elements"] },
+    "uncertainty": { "text": "The date of a Greek philosophical account does not tell us when people first controlled fire.", "sourceIds": ["sep-empedocles"] }
+  },
+  {
+    "elementId": "tide",
+    "template": "natural-phenomenon",
+    "reviewedHistoryHash": "abf0c6477bc935e6b2188da10ecbaae3d0c17c10f98bbefc4d28a6afb88bf9c3",
+    "overview": { "text": "Aristotle called elemental water cold and moist. Today chemists describe pure water as a compound, and hydrologists trace its movement between oceans, land and the atmosphere.", "sourceIds": ["mit-aristotle-elements", "openstax-matter", "usgs-water-cycle"] },
+    "process": [
+      { "text": "Solar energy drives evaporation from bodies of water.", "sourceIds": ["usgs-water-cycle"] },
+      { "text": "Water vapor can condense into cloud droplets.", "sourceIds": ["usgs-water-cycle"] },
+      { "text": "Precipitation returns water to land and sea.", "sourceIds": ["usgs-water-cycle"] }
+    ],
+    "significance": { "text": "Following water through the ground, ice and atmosphere connects resources that look quite separate, from inland lakes to distant oceans.", "sourceIds": ["usgs-water-cycle"] },
+    "curiosity": { "text": "A water molecule contains two hydrogen atoms and one oxygen atom. Dissolved salts can change a sample without changing that formula.", "sourceIds": ["openstax-matter"] },
+    "uncertainty": { "text": "The formula H2O is a modern explanation, not a discovery attributed to the Greek philosophers.", "sourceIds": ["openstax-matter", "mit-aristotle-elements"] }
+  },
+  {
+    "elementId": "stone",
+    "template": "intellectual",
+    "reviewedHistoryHash": "126b56fee7dbf4f63a9fa61b36c9068b935c5d008b4151bf8103387e05491171",
+    "overview": { "text": "In Greek natural philosophy, earth helped explain solid matter. Empedocles called it a root of nature. A century later, Aristotle described elemental earth through cold and dryness.", "sourceIds": ["sep-empedocles", "mit-aristotle-elements"] },
+    "process": [
+      { "text": "Empedocles counted earth among four enduring roots.", "sourceIds": ["sep-empedocles"] },
+      { "text": "He explained change through their mixing and separation.", "sourceIds": ["sep-empedocles"] },
+      { "text": "Aristotle linked dryness to qualities such as hardness.", "sourceIds": ["mit-aristotle-elements"] }
+    ],
+    "significance": { "text": "The idea let philosophers discuss what different solids had in common, long before chemists distinguished elements, compounds and mixtures as they do today.", "sourceIds": ["mit-aristotle-elements", "openstax-matter"] },
+    "curiosity": { "text": "One piece of granite can contain several different minerals. A solid that looks like a single object can be a chemical mixture.", "sourceIds": ["openstax-matter"] },
+    "uncertainty": { "text": "Aristotle distinguished elementary bodies from familiar examples. His category of earth does not describe every soil or stone.", "sourceIds": ["mit-aristotle-elements"] }
+  },
+  {
+    "elementId": "gale",
+    "template": "intellectual",
+    "reviewedHistoryHash": "aefabdc57964cdeb969ff18cffbd65ade46710dc42a262646ddc35320e4b6dee",
+    "overview": { "text": "What did Greek philosophers mean by air? Empedocles included it among four roots of nature. Aristotle later described elemental air as hot and moist, even though a breeze can feel cold.", "sourceIds": ["sep-empedocles", "mit-aristotle-elements"] },
+    "process": [
+      { "text": "Empedocles treated air as a lasting constituent of things.", "sourceIds": ["sep-empedocles"] },
+      { "text": "Aristotle classified the elements by paired qualities.", "sourceIds": ["mit-aristotle-elements"] },
+      { "text": "Modern chemistry identifies atmospheric air as a mixture of gases.", "sourceIds": ["openstax-matter"] }
+    ],
+    "significance": { "text": "Aristotle's scheme grouped air with fire through heat and with water through moisture, connecting three elements through just two qualities.", "sourceIds": ["mit-aristotle-elements"] },
+    "curiosity": { "text": "The term aither in accounts of Empedocles can refer to the upper atmosphere rather than the ordinary air people breathe.", "sourceIds": ["sep-empedocles"] },
+    "uncertainty": { "text": "The poems survive in fragments. Translating an ancient term as air does not settle its precise meaning.", "sourceIds": ["sep-empedocles"] }
+  },
+  {
+    "elementId": "clay",
+    "template": "natural-material",
+    "reviewedHistoryHash": "1c6371e8aa0ffbae71f01af0dc46fb8802b58b418f3f4e4fd00324aa19c38894",
+    "overview": { "text": "Clay can mean a family of minerals or particles of a very small size. Weathering can create clay minerals, while moving water can gather existing particles into deposits.", "sourceIds": ["usgs-clays"] },
+    "process": [
+      { "text": "Potters select clay with suitable working properties.", "sourceIds": ["ucl-pottery-production"] },
+      { "text": "Moist clay can be shaped and left to dry.", "sourceIds": ["usgs-clays", "ucl-pottery-production"] },
+      { "text": "Firing transforms the dried form into ceramic.", "sourceIds": ["ucl-pottery-production"] }
+    ],
+    "curiosity": { "text": "A surviving Mesopotamian account records barley on clay. The same kind of material that could hold goods could also record them.", "sourceIds": ["met-barley-account", "ucl-pottery-production"] },
+    "uncertainty": { "text": "A fine texture alone does not establish what minerals a deposit contains or how well it will work for pottery.", "sourceIds": ["usgs-clays"] }
+  },
+  {
+    "elementId": "rock",
+    "template": "natural-material",
+    "reviewedHistoryHash": "4b488a57ab34000f67bb3e5937db2825fcbc2d6bdc59b481c2354f1e30dfa4c6",
+    "overview": { "text": "A rock can record cooling magma, layers of sediment or changes under heat and pressure. A toolmaker working that rock thousands of years later leaves a different kind of record.", "sourceIds": ["bc-rock-cycle", "smithsonian-stone-tools"] },
+    "process": [
+      { "text": "Toolmakers selected suitable stone.", "sourceIds": ["smithsonian-stone-tools"] },
+      { "text": "They struck a core with a hammerstone.", "sourceIds": ["smithsonian-stone-tools"] },
+      { "text": "The resulting flakes and core preserve traces of the work.", "sourceIds": ["smithsonian-stone-tools"] }
+    ],
+    "curiosity": { "text": "Obsidian is natural volcanic glass. Molten material can cool so quickly that crystals have little opportunity to grow before it solidifies.", "sourceIds": ["bc-magma-crystallization"] },
+    "uncertainty": { "text": "Dating the formation of a rock does not date the moment someone shaped it into a tool.", "sourceIds": ["bc-rock-cycle", "smithsonian-stone-tools"] }
+  },
+  {
+    "elementId": "salt",
+    "template": "natural-material",
+    "reviewedHistoryHash": "7e8d1355d91b7af52fe859bc594b7f345caa166b14c6f1824573b84bfc95c16c",
+    "overview": { "text": "People recovered salt from brine and mined it from rock. At Bronze Age Hallstatt, animal bones and wooden basins also suggest that people used salt to preserve pork.", "sourceIds": ["usgs-evaporation", "nhm-hallstatt-picks", "hallstatt-meat-industry"] },
+    "process": [
+      { "text": "Salt ponds hold saline water.", "sourceIds": ["usgs-evaporation"] },
+      { "text": "Evaporation concentrates the dissolved salts.", "sourceIds": ["usgs-evaporation"] },
+      { "text": "At sufficient concentration, minerals can crystallize from the brine.", "sourceIds": ["bc-carbonate-rocks"] }
+    ],
+    "curiosity": { "text": "At Hallstatt, discarded wooden pick handles survived alongside grooves in the mine. Some handles were shaped from oak, others from beech.", "sourceIds": ["nhm-hallstatt-picks"] },
+    "uncertainty": { "text": "Researchers interpret the basins as curing facilities. The remains do not preserve a complete account of the process.", "sourceIds": ["hallstatt-meat-industry"] }
+  },
+  {
+    "elementId": "pottery",
+    "template": "object",
+    "reviewedHistoryHash": "ddb5b9fb5ad64c565b6aa6a3e3abad2edf0bcc7ec12c002cc0fac0ff01481c08",
+    "overview": { "text": "At Xianrendong Cave in China, researchers report pottery from contexts about 20,000 years old. Mobile foragers made these ceramics long before farming became part of life there.", "sourceIds": ["xianrendong-pottery"] },
+    "process": [
+      { "text": "In Egyptian examples, potters selected and prepared clay.", "sourceIds": ["ucl-pottery-production"] },
+      { "text": "They shaped vessels by hand or with a wheel.", "sourceIds": ["ucl-pottery-production"] },
+      { "text": "They dried the vessels before firing them.", "sourceIds": ["ucl-pottery-production"] }
+    ],
+    "curiosity": { "text": "Pottery does not require a kiln. An Egyptian production survey describes firing in the open as well as firing inside kilns.", "sourceIds": ["ucl-pottery-production"] },
+    "uncertainty": { "text": "The study abstract proposes cooking as a possible use. It does not establish what every vessel contained.", "sourceIds": ["xianrendong-pottery"] }
+  },
+  {
+    "elementId": "needle",
+    "template": "object",
+    "reviewedHistoryHash": "afae73d5e9407076f31018d93cf8c2f78cf931ea2b97e95881ff2e48a899616d",
+    "overview": { "text": "At La Prele, a camp dating back roughly 12,900 years, small bone needles offer clues to fine stitching. The tools survived even though complete outfits did not.", "sourceIds": ["plos-la-prele-needles"] },
+    "process": [
+      { "text": "Makers selected animal bone for the tool.", "sourceIds": ["plos-la-prele-needles"] },
+      { "text": "They shaped it into a slender point.", "sourceIds": ["plos-la-prele-needles"] },
+      { "text": "An eye near the opposite end could hold a strand for stitching.", "sourceIds": ["plos-la-prele-needles"] }
+    ],
+    "curiosity": { "text": "Researchers identified bones from relatives of dogs and cats as well as hares among the materials people chose for needles at La Prele.", "sourceIds": ["plos-la-prele-needles"] },
+    "uncertainty": { "text": "Identifying the animal behind a needle does not identify the animal whose hide it might have stitched.", "sourceIds": ["plos-la-prele-needles"] }
+  },
+  {
+    "elementId": "sewing",
+    "template": "technology",
+    "reviewedHistoryHash": "77be0e0d8459fce8a2cd668df31e68913cc45ed615693171381b11dd1b0f3d1b",
+    "overview": { "text": "Closely spaced stitches can join pieces into a fitted covering. Researchers studying bone needles from La Prele suggest that people at this prehistoric camp may have made tailored clothing.", "sourceIds": ["plos-la-prele-needles"] },
+    "process": [
+      { "text": "A needle carries a strand through material.", "sourceIds": ["plos-la-prele-needles"] },
+      { "text": "Repeated stitches join adjoining edges.", "sourceIds": ["plos-la-prele-needles"] },
+      { "text": "Close seams can give a covering a fitted shape.", "sourceIds": ["plos-la-prele-needles"] }
+    ],
+    "curiosity": { "text": "An awl and a needle can both pierce material. The researchers distinguish coarser holes made with awls from the fine seams possible with needles.", "sourceIds": ["plos-la-prele-needles"] },
+    "uncertainty": { "text": "The steps describe stitching in general. The actual threads and seam patterns used at La Prele remain unknown.", "sourceIds": ["plos-la-prele-needles"] }
+  },
+  {
+    "elementId": "boat",
+    "template": "technology",
+    "reviewedHistoryHash": "96826355ce11f05ca9911a226ea1b16c81322382585925bf702a221246641d84",
+    "overview": { "text": "Boats carried goods between communities by water. Egyptian accounts of sailcloth and evidence of Roman cargo transport illuminate different parts of that story: equipment and journeys.", "sourceIds": ["ucl-textile-other-uses", "whe-roman-trade"] },
+    "process": [
+      { "text": "On sailing vessels, a textile sail catches the wind.", "sourceIds": ["ucl-textile-other-uses"] },
+      { "text": "Ropes help hold the sail in position.", "sourceIds": ["ucl-textile-other-uses"] },
+      { "text": "Cargo vessels could carry goods between ports along maritime routes.", "sourceIds": ["whe-roman-trade"] }
+    ],
+    "curiosity": { "text": "A history of weaving can also tell us about travel. In Egypt, cloth could carry goods as a sack or catch wind as a sail.", "sourceIds": ["ucl-textile-other-uses"] },
+    "uncertainty": { "text": "These examples cannot date the first boat. Not every vessel had a sail or carried goods for trade.", "sourceIds": ["ucl-textile-other-uses", "whe-roman-trade"] }
+  },
+  {
+    "elementId": "textile",
+    "template": "object",
+    "reviewedHistoryHash": "0276f04f25535155e557c43ba8402c464f51c8b23bf4757963eb04c9d25123eb",
+    "overview": { "text": "A scrap of Egyptian linen can preserve decisions a weaver made long ago. The joins in its yarn and the way strands cross reveal different stages of production.", "sourceIds": ["ucl-textile-tools"] },
+    "process": [
+      { "text": "Workers prepared fibers and joined them into yarn.", "sourceIds": ["ucl-textile-tools"] },
+      { "text": "They arranged one set of strands as the warp.", "sourceIds": ["ucl-textile-tools"] },
+      { "text": "They worked the weft across the warp to form cloth.", "sourceIds": ["ucl-textile-tools"] }
+    ],
+    "curiosity": { "text": "Some early Egyptian cloth contains short lengths of weft. A weaver could build a much larger surface from many short strands.", "sourceIds": ["ucl-textile-tools"] },
+    "uncertainty": { "text": "Surviving linen is only a sample. It cannot represent every Egyptian workshop or every way of making textiles.", "sourceIds": ["ucl-textile-tools"] }
+  },
+  {
+    "elementId": "loom",
+    "template": "technology",
+    "reviewedHistoryHash": "92289d1d4c1522dc7adb8db4b76287e12197029894d5a5c1c48938a98b5ce542",
+    "overview": { "text": "A loom keeps threads in order as a weaver turns yarn into cloth. Egyptian workshop scenes show looms laid out along the ground, while later examples include upright arrangements.", "sourceIds": ["ucl-textile-tools"] },
+    "process": [
+      { "text": "The weaver arranges the warp threads on the loom.", "sourceIds": ["ucl-textile-tools"] },
+      { "text": "Rods help separate groups of threads to make a passage.", "sourceIds": ["ucl-textile-tools"] },
+      { "text": "The weaver passes the weft across through that opening.", "sourceIds": ["ucl-textile-tools"] }
+    ],
+    "curiosity": { "text": "A spindle and a loom do different jobs. A spindle helps prepare the strand that the loom will later organize for weaving.", "sourceIds": ["ucl-textile-tools"] },
+    "uncertainty": { "text": "Some surviving wooden parts have only tentative identifications. A workshop picture can help interpret them without resolving every detail.", "sourceIds": ["ucl-textile-tools"] }
+  },
+  {
+    "elementId": "kiln",
+    "template": "technology",
+    "reviewedHistoryHash": "69eb2c3e6af0223a50e60ee0d7e4404e471de60f0474fccec672f3d513c51a31",
+    "overview": { "text": "A kiln directs heat and airflow during firing. In the greater Indus region during the third millennium BCE, potters used open firing places alongside structures with one or two chambers.", "sourceIds": ["harappa-kiln-summary", "ucl-pottery-kilns"] },
+    "process": [
+      { "text": "In an updraft kiln, heat rises from a fire below.", "sourceIds": ["ucl-pottery-kilns", "harappa-kiln-summary"] },
+      { "text": "Hot gases pass through the chamber holding the pottery.", "sourceIds": ["ucl-pottery-kilns"] },
+      { "text": "A vent provides an exit for gases.", "sourceIds": ["ucl-pottery-kilns"] }
+    ],
+    "curiosity": { "text": "A fired pot alone cannot tell you whether its maker owned a kiln. Potters could also fire vessels in the open.", "sourceIds": ["ucl-pottery-production"] },
+    "uncertainty": { "text": "The published Indus study summary leaves the origins of double-chamber kilns unresolved. It does not identify a first inventor.", "sourceIds": ["harappa-kiln-summary"] }
+  },
+  {
+    "elementId": "pottery-wheel",
+    "template": "technology",
+    "reviewedHistoryHash": "b5c164b1d4d5f9af93898b5d6b4099089f30a696545c9fa5beb9db1b89cb4592",
+    "overview": { "text": "The pottery wheel brought rotation to an established craft. Berg places its Near Eastern development in the fifth millennium BCE, when potters could combine hand shaping with stages of wheel work.", "sourceIds": ["berg-potters-wheel", "xianrendong-pottery"] },
+    "process": [
+      { "text": "The potter prepares workable clay.", "sourceIds": ["ucl-pottery-production"] },
+      { "text": "Rotation moves the clay past the potter's shaping hands.", "sourceIds": ["berg-potters-wheel"] },
+      { "text": "The finished shape still needs drying and firing.", "sourceIds": ["ucl-pottery-production"] }
+    ],
+    "curiosity": { "text": "Some pottery from China predates these Near Eastern wheels by many thousands of years. A wheel was never essential to making a pot.", "sourceIds": ["xianrendong-pottery", "berg-potters-wheel"] },
+    "uncertainty": { "text": "Berg's abstract distinguishes partial wheel use from throwing an entire vessel. It cannot trace every regional route of adoption.", "sourceIds": ["berg-potters-wheel"] }
+  },
+  {
+    "elementId": "coin",
+    "template": "object",
+    "reviewedHistoryHash": "591c5d3b473fb95cec7ffe0a35338324c36aedfc1092da950d35ecb608d4642e",
+    "overview": { "text": "A Greek coin could carry a city's identity far beyond its boundaries. Its design pointed to an issuing authority, while local conventions helped determine how people valued it.", "sourceIds": ["whe-greek-coinage"] },
+    "process": [
+      { "text": "Mint workers prepared a metal blank.", "sourceIds": ["whe-greek-coinage"] },
+      { "text": "They placed it between engraved dies.", "sourceIds": ["whe-greek-coinage"] },
+      { "text": "A strike impressed the designs into the metal.", "sourceIds": ["whe-greek-coinage"] }
+    ],
+    "curiosity": { "text": "Greek coin makers worked with more than silver and gold. Their materials also included electrum and alloys made with copper.", "sourceIds": ["whe-greek-coinage"] },
+    "uncertainty": { "text": "A coin could circulate long after minting. Its production date need not match the date someone buried or lost it.", "sourceIds": ["whe-greek-coinage", "whe-roman-coinage"] }
+  },
+  {
+    "elementId": "trade",
+    "template": "institution",
+    "reviewedHistoryHash": "e16dad7130d9288712ba6b94d8acd1893b57566660103399afcc2c737d1a7d04",
+    "overview": { "text": "In the Roman world, trade could mean a local exchange or a journey across the sea. Moving goods between regions brought merchants, transport workers and public authorities into contact.", "sourceIds": ["whe-roman-trade"] },
+    "process": [
+      { "text": "Some goods changed hands near where people produced them.", "sourceIds": ["whe-roman-trade"] },
+      { "text": "Other goods traveled by land or sea to distant markets.", "sourceIds": ["whe-roman-trade"] },
+      { "text": "Private traders and public authorities both shaped these networks.", "sourceIds": ["whe-roman-trade"] }
+    ],
+    "curiosity": { "text": "Distance alone did not determine the cost of a journey. Whether cargo traveled over land or by sea also mattered to Roman traders.", "sourceIds": ["whe-roman-trade"] },
+    "uncertainty": { "text": "Finding an object far from its source does not identify every person who handled it along the way.", "sourceIds": ["whe-roman-trade"] }
+  },
+  {
+    "elementId": "aqueduct",
+    "template": "technology",
+    "reviewedHistoryHash": "d4427c932cdcb12496aeac417b38d39810a3c3f3f404ca8198901a11628d7154",
+    "overview": { "text": "An aqueduct carries water across terrain. Roman arches are famous, but water channels and tunnels existed earlier in the Aegean and Mesopotamia. Many Roman conduits ran close to the ground.", "sourceIds": ["whe-aqueduct", "whe-roman-engineering"] },
+    "process": [
+      { "text": "Surveyors planned a descending route for an open channel.", "sourceIds": ["whe-roman-engineering"] },
+      { "text": "Gravity carried water along the channel, sometimes across a bridge.", "sourceIds": ["whe-aqueduct", "whe-roman-engineering"] },
+      { "text": "Settling tanks allowed sediment to drop out before distribution.", "sourceIds": ["whe-roman-engineering"] },
+      { "text": "Workers cleared obstructions and repaired leaks.", "sourceIds": ["whe-roman-engineering"] }
+    ],
+    "curiosity": { "text": "The arches did not pump water uphill. They held the channel at the height needed to keep water flowing downhill across a gap.", "sourceIds": ["whe-aqueduct", "whe-roman-engineering"] },
+    "uncertainty": { "text": "A city's water supply did not guarantee every household a private connection. Public fountains served many users.", "sourceIds": ["whe-aqueduct", "whe-roman-engineering"] }
+  },
+  {
+    "elementId": "citizenship",
+    "template": "institution",
+    "reviewedHistoryHash": "4e56e287f5ac8927a315ebc1f191746a1c5f5dd24681949504689e0f9caf2cfb",
+    "overview": { "text": "Who could help govern a city? Aristotle defined citizens by their part in public decisions or judgments. In Athens, women, enslaved people and foreigners lacked full political participation.", "sourceIds": ["sep-aristotle-politics"] },
+    "process": [
+      { "text": "Local rules determined who qualified to participate.", "sourceIds": ["sep-aristotle-politics"] },
+      { "text": "Eligible Athenians could deliberate in assemblies and councils.", "sourceIds": ["sep-aristotle-politics"] },
+      { "text": "Jury service gave citizens a role in judgments too.", "sourceIds": ["sep-aristotle-politics"] }
+    ],
+    "curiosity": { "text": "The Roman Republic also had citizen assemblies, but magistrates and the Senate shared political power. Wealth and status affected whose voice carried weight.", "sourceIds": ["whe-roman-republic", "whe-roman-senate"] },
+    "uncertainty": { "text": "Aristotle argued for a particular political order. His account cannot stand for every Greek community or every form of belonging.", "sourceIds": ["sep-aristotle-politics"] }
+  },
+  {
+    "elementId": "sundial",
+    "template": "technology",
+    "reviewedHistoryHash": "727fc56b9f53c571a7d6a0a64a6fe7b5097acf3bccd8edaa56a053e1c73f3cc3",
+    "overview": { "text": "A sundial makes the changing position of the sun readable through a shadow. The Roman writer Vitruvius described several designs and explained why the dial's location mattered.", "sourceIds": ["vitruvius-sundials"] },
+    "process": [
+      { "text": "The maker lays out markings suited to the location.", "sourceIds": ["vitruvius-sundials"] },
+      { "text": "A projecting part called a gnomon casts a shadow.", "sourceIds": ["vitruvius-sundials"] },
+      { "text": "The shadow's position against the marks indicates a division of daylight.", "sourceIds": ["vitruvius-sundials"] }
+    ],
+    "curiosity": { "text": "Dividing daylight into equal parts can produce longer hours in summer than in winter. A modern clock keeps its hours the same length.", "sourceIds": ["vitruvius-sundials"] },
+    "uncertainty": { "text": "Vitruvius names designers, but one written account cannot independently verify every attribution or date the first sundial.", "sourceIds": ["vitruvius-sundials"] }
+  }
+]

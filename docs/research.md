@@ -10,6 +10,24 @@ This separation keeps factual entries and bibliographic references out of gamepl
 
 Historical entries now appear in the top-level **Atlas** section, reached from the persistent application header. **Play** retains the gameplay Guide and recipe assistance. Atlas is independent of the currently selected age and shares the same discoveries and reading markers; moving between sections neither changes gameplay context nor adds save fields.
 
+## Knowledge Card editorial summaries
+
+In **Play → Guide**, inspect a discovery and choose **Knowledge Card**. The card keeps the overview whole. Expand the process, historical context, related discoveries, performed recipe applications or numbered sources for more detail. **View Full History** opens the Atlas when a research record exists. **Use on Worktable** selects the discovery without combining it or overriding locked slots. Close the card with **Close** or Escape while focus is inside it.
+
+Aim for roughly 100–150 words of visible prose: 25–40 for the overview, 20–35 each for significance and an optional “Did you know?”, and 15–30 for uncertainty. Prefer 3–5 short, cited process steps. Longer significance and uncertainty passages expand as whole sections. Keep essential qualifications in the overview itself.
+
+[`knowledgeCards.json`](../src/game/content/knowledgeCards.json) contains optional card summaries keyed by catalog element ID. Each record supplies a template and a cited overview; highlights, process steps, significance, curiosity and uncertainty are optional. Statements reuse verified source IDs from the combined research registry. `npm run validate:research` rejects unknown elements or sources, pending sources used as citations, and duplicate cards. A discovery does not need a card or a full historical record.
+
+The [Knowledge Card selector](../src/features/knowledgeCards/knowledgeCardSelectors.ts) uses editorial text where supplied and otherwise passes through full research passages, citations and uncertainties without truncation. Without research, the card shows the gameplay description, age, category and a research-in-progress notice. Editorial data never changes saves or recipe outcomes.
+
+**Your discoveries** counts outgoing formulas, not unique results. Recorded applications link to discovered results, including alternate routes. Remaining formulas appear only as counts: ready now, waiting for another ingredient in an unlocked age, or reserved for a later result age. Terminal and temporarily exhausted discoveries use the same rules as the Guide. **View Discovery Trail** shows performed routes into the current card. Browsing cards and trails does not mark articles read, spend or award Insight, or change worktable slots. Preparing a formula is a separate action.
+
+### Reviewing cards
+
+Run `npm run validate:cards` for a release check or `npm run report:cards -- --format json` for the offline inventory. Missing cards are allowed. Invalid or duplicate records, removed elements, missing citations and unverified sources fail validation. Length, possible missing qualifications and article drift are editorial warnings, not automatic judgments about accuracy. A qualification warning means the full article records uncertainty but the dedicated card relies on inherited text.
+
+Each `reviewedHistoryHash` records the SHA-256 of the schema-parsed article serialized as JSON. An edit to any article field, including a citation or qualification, changes its fingerprint; whitespace outside the JSON values does not. Compare the article and card, verify each claim and update the text first. Only then copy that entry's `currentHash` from the report into its `reviewedHistoryHash`. Neither command writes review decisions or contacts source websites.
+
 ## Application views and state
 
 [`App.tsx`](../src/App.tsx) keeps all three sections mounted and hides inactive sections. [Section navigation](../src/hooks/useSectionNavigation.ts) tracks the current section (Play by default), the mobile panel and the Guide's history return target. [Challenge navigation](../src/hooks/useChallengeNavigation.ts) tracks the active run and originating card. Switching sections preserves filters, selections, unsaved worktable slots, the last result and unfinished runs. The [Play workspace](../src/features/play/PlayWorkspace.tsx) owns the drag context and overlay; neither extends to the encyclopedia or challenges.

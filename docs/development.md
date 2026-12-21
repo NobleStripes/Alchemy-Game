@@ -33,6 +33,8 @@ Production builds separate dependencies and static Atlas research into vendor, r
 | --- | --- |
 | `validate:content` | Check content schemas, references, pair uniqueness and gated reachability. |
 | `validate:research` | Validate combined Atlas data, source references and recipe reviews. |
+| `validate:cards` | Check card records, citations, editorial budgets and article review fingerprints. |
+| `report:cards` | List dedicated and fallback coverage, templates, missing summaries, editorial warnings and article changes. |
 | `docs:check` | Read-only check of the generated README table and current claims in seven documents. |
 | `report:catalog` | Show graph counts and per-age statistics. JSON includes sorted IDs, ingredient usage, alternate routes and cross-age formulas. |
 | `report:research` | Audit historical coverage, changes since release, claims, source receipts and recipe reviews. |
@@ -46,6 +48,7 @@ All reporting and validation commands default to terminal text. Use `--format te
 npm run --silent report:catalog -- --format json
 npm run report:compare -- --baseline docs/baselines/catalog-235-311-182.json
 npm run report:research -- --format markdown
+npm run report:cards -- --format markdown
 ```
 
 `npm run docs:update` updates only the README table between the `catalog-stats` markers. Both commands reject missing, duplicate or reversed markers. Review the prose separately and run `npm run docs:check` before release. `npm run snapshot:catalog` emits deterministic release JSON; use `-- --output reports/candidate.json` to save a new candidate.
