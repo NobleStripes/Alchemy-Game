@@ -48,12 +48,12 @@ function ResearchEntry({
       )}
       <h4>Historical overview</h4>
       {passage(record.historicalOverview)}
-      <AtlasChronology record={record} citations={citations} />
+      <AtlasChronology record={record} citations={citations} headingId="article-chronology" />
       <h4>{isHistoricalModel ? 'Concept and use' : 'Manufacture and use'}</h4>
       {passage(record.manufactureOrUse)}
       <h4>Why it mattered</h4>
       {passage(record.historicalSignificance)}
-      <AtlasEvidence record={record} passage={passage} />
+      <AtlasEvidence record={record} passage={passage} headingId="article-evidence" />
       <details open className="article-secondary">
         <summary><h4>Gameplay interpretation</h4></summary>
         <span className="history-indicator">Symbolic combinations: gameplay abstractions</span>

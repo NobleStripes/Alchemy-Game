@@ -55,6 +55,8 @@ it('keeps steps, evidence and full references expandable alongside cited summari
   expect(screen.getByText(record.approximateDates[0].note)).not.toBeVisible()
   await user.click(screen.getByText('Dates, geography and evidence'))
   expect(screen.getByText(record.approximateDates[0].note)).toBeVisible()
+  expect(document.getElementById('article-chronology')).toBeNull()
+  expect(document.getElementById('article-evidence')).toBeNull()
 })
 
 it('keeps long research passages intact while folding supporting text', async () => {

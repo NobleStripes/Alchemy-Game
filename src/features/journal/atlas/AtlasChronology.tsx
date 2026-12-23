@@ -2,13 +2,14 @@ import type { HistoricalResearchRecord } from '../../../game/content/research'
 import type { ReactNode } from 'react'
 import { dateLabels } from './atlasLabels'
 
-export function AtlasChronology({ record, citations }: {
+export function AtlasChronology({ record, citations, headingId }: {
   record: HistoricalResearchRecord
   citations: (ids: string[]) => ReactNode
+  headingId?: string
 }) {
   return (
     <>
-      <h4 id="article-chronology" tabIndex={-1}>Historical dates and geography</h4>
+      <h4 id={headingId} tabIndex={headingId ? -1 : undefined}>Historical dates and geography</h4>
       {record.associatedRegions.length > 0
         ? <p>Regions: {record.associatedRegions.join('; ')}.</p>
         : <p>No geographical associations are recorded for this entry.</p>}

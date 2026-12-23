@@ -87,7 +87,6 @@
 
 @media (max-width: 420px) {
   .section-nav button svg { display: none; }
-  .mix-heading p { display: none; }
   .transmutation-circle { margin-top: 14px; }
   .slot-row { grid-template-columns: 1fr; }
   .table-slot { min-height: 116px; }

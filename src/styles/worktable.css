@@ -18,7 +18,6 @@
 .mix-heading { text-align: center; }
 .mix-kicker { gap: 5px; color: var(--teal-dark); }
 .mix-heading h1 { margin: 7px 0 0; font: 900 34px/1.08 var(--display); letter-spacing: 0; }
-.mix-heading p { margin: 6px 0 0; color: var(--ink-soft); font-size: 13px; }
 
 .transmutation-circle {
   position: relative;
@@ -198,7 +197,7 @@
   border-radius: var(--radius-card);
 }
 .first-mix strong { color: var(--teal-dark); font-size: 14px; }
-.first-mix-text { margin-top: 6px; font-size: 13px; color: var(--ink); line-height: 1.4; }
+.first-mix-text { margin: 6px 0 0; font-size: 13px; color: var(--ink); line-height: 1.4; }
 .first-mix button {
   min-height: var(--control-size);
   padding: 0 10px;
@@ -209,4 +208,5 @@
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+  cursor: pointer;
 }

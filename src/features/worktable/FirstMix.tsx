@@ -26,7 +26,7 @@ export function FirstMix() {
       {open && (
         <div aria-live="polite" aria-atomic="true">
           <strong>{step.title}</strong>
-          <div className="first-mix-text">{step.text}</div>
+          <p className="first-mix-text">{step.text}</p>
         </div>
       )}
       <button type="button" onClick={toggle}>

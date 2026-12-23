@@ -13,15 +13,16 @@ function methodNote(id: string) {
   }
 }
 
-export function AtlasEvidence({ record, passage }: {
+export function AtlasEvidence({ record, passage, headingId }: {
   record: HistoricalResearchRecord
   passage: (entry: HistoricalResearchRecord['historicalOverview']) => ReactNode
+  headingId?: string
 }) {
   const isHistoricalModel = record.agePlacement.status === 'historical-model'
   const note = methodNote(record.elementId)
   return (
     <>
-      <h4 id="article-evidence" tabIndex={-1}>{isHistoricalModel ? 'Intellectual-history evidence' : 'Archaeological context'}</h4>
+      <h4 id={headingId} tabIndex={headingId ? -1 : undefined}>{isHistoricalModel ? 'Intellectual-history evidence' : 'Archaeological context'}</h4>
       {isHistoricalModel && (
         <p>Philosophical texts attest the historical theory, not its scientific validity. Textual evidence is distinct from excavated artifacts.</p>
       )}

@@ -1130,4 +1130,25 @@ describe('alchemy worktable', () => {
     expect(screen.getByRole('button', { name: 'Fire' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Water' })).toBeInTheDocument()
   })
+
+  it('keeps Atlas jump-to-section targets unique and focused when a Knowledge Card stays open in Play', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: 'Inspect Fire' }))
+    await user.click(screen.getByRole('button', { name: 'Knowledge Card' }))
+    await user.click(screen.getByRole('button', { name: 'View Full History' }))
+
+    expect(document.querySelectorAll('#article-chronology')).toHaveLength(1)
+    expect(document.querySelectorAll('#article-evidence')).toHaveLength(1)
+
+    const atlas = screen.getByRole('main', { name: 'Atlas' })
+    await user.click(within(atlas).getByRole('button', { name: 'Jump to chronology' }))
+    expect(document.getElementById('article-chronology')).toHaveFocus()
+    expect(atlas.contains(document.activeElement)).toBe(true)
+
+    await user.click(within(atlas).getByRole('button', { name: 'Jump to evidence' }))
+    expect(document.getElementById('article-evidence')).toHaveFocus()
+    expect(atlas.contains(document.activeElement)).toBe(true)
+  })
 })
