@@ -57,7 +57,7 @@ function scanningLookup<T>(items: readonly T[], key: (item: T) => string) {
   return lookup
 }
 
-for (const size of [235, 250, 500, 1000]) {
+for (const size of [elements.length, 500, 1000]) {
   const input = benchmarkInput(size)
   const catalog = createRuntimeCatalog(input)
   const { recipes: graph, elements: items, recipesByIngredient, elementEraById } = catalog
@@ -108,7 +108,7 @@ for (const size of [235, 250, 500, 1000]) {
     bench('history scan', () => { scanSearch() }, options)
     bench('history indexed', () => { search() }, options)
     bench('history cached query', () => { searchHistories('water', index) }, options)
-    if (size === 235) {
+    if (size === elements.length) {
       bench('build pair index', () => { createRecipeIndex(graph) }, options)
       bench('validate gated reachability', () => { validateContent(elements, recipes, eras, collections) }, options)
       bench('select contextual hint', () => {

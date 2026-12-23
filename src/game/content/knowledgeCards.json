@@ -295,5 +295,707 @@
     ],
     "curiosity": { "text": "Dividing daylight into equal parts can produce longer hours in summer than in winter. A modern clock keeps its hours the same length.", "sourceIds": ["vitruvius-sundials"] },
     "uncertainty": { "text": "Vitruvius names designers, but one written account cannot independently verify every attribution or date the first sundial.", "sourceIds": ["vitruvius-sundials"] }
+  },
+  {
+    "elementId": "plaster",
+    "template": "technology",
+    "overview": {
+      "text": "Lime plaster starts with rock, becomes workable and sets hard again. At Nahal Ein Gev II in the southern Levant, people used it to cover burials about 12,000 years ago.",
+      "sourceIds": [
+        "friesem-lime-plaster",
+        "waikato-lime-chemical"
+      ]
+    },
+    "process": [
+      {
+        "text": "Intense heat drives carbon dioxide out of limestone, leaving quicklime.",
+        "sourceIds": [
+          "epa-lime-manufacturing"
+        ]
+      },
+      {
+        "text": "Quicklime reacts with water, releasing heat and forming slaked lime.",
+        "sourceIds": [
+          "waikato-lime-chemical"
+        ]
+      },
+      {
+        "text": "The coating hardens as lime takes up carbon dioxide from the air and forms calcium carbonate again.",
+        "sourceIds": [
+          "waikato-lime-chemical"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "The burial covering shows that Natufian communities knew how to turn stone into a durable material they could shape.",
+      "sourceIds": [
+        "friesem-lime-plaster"
+      ]
+    },
+    "curiosity": {
+      "text": "Researchers used infrared light and microscopic examination of the soil to investigate how the covering was made.",
+      "sourceIds": [
+        "friesem-lime-plaster"
+      ]
+    },
+    "uncertainty": {
+      "text": "The cemetery dates one use of lime plaster. It does not tell us when people began coating walls with it.",
+      "sourceIds": [
+        "friesem-lime-plaster"
+      ]
+    },
+    "reviewedHistoryHash": "afca26f9d1d95b0d41265f3cf815bb813acf17be9a4db9ba395b19751eaf66eb"
+  },
+  {
+    "elementId": "counting-token",
+    "template": "object",
+    "overview": {
+      "text": "Could a little clay disc stand for a large measure of grain? Archaeologist Denise Schmandt-Besserat suggests that two discs from Neolithic Mureybet in Syria may belong to an early system for counting goods.",
+      "sourceIds": [
+        "ut-mureybet-tokens"
+      ]
+    },
+    "highlights": [
+      {
+        "text": "The discs came from a layer dated to about 9000–8700 BCE.",
+        "sourceIds": [
+          "ut-mureybet-tokens"
+        ]
+      },
+      {
+        "text": "In the proposed system, a counter's shape and size helped identify the measure it represented.",
+        "sourceIds": [
+          "ut-mureybet-tokens"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "If everyone understood the same shapes, people could compare quantities by handling a few counters instead of moving the contents of a storehouse.",
+      "sourceIds": [
+        "ut-mureybet-tokens"
+      ]
+    },
+    "curiosity": {
+      "text": "One clue comes from a building with four tiny compartments and no door at ground level. People may have filled it with food from above.",
+      "sourceIds": [
+        "ut-mureybet-tokens"
+      ]
+    },
+    "uncertainty": {
+      "text": "Later accounting signs suggest possible meanings, but they cannot tell us exactly what either disc meant to its maker.",
+      "sourceIds": [
+        "ut-mureybet-tokens"
+      ]
+    },
+    "reviewedHistoryHash": "5fb02be75c06af2d0ee8a3f6f898718fa9992d7a6cc2470dca5d0e7148272eaf"
+  },
+  {
+    "elementId": "dye",
+    "template": "natural-material",
+    "overview": {
+      "text": "Blue cotton threads from Huaca Prieta on Peru's north coast still carry traces of indigo after some 6,200 years. Those traces reveal more about the color than about the plant that supplied it.",
+      "sourceIds": [
+        "splitstoser-huaca-indigo"
+      ]
+    },
+    "highlights": [
+      {
+        "text": "Indigotin supplies the main blue color in indigo.",
+        "sourceIds": [
+          "splitstoser-huaca-indigo"
+        ]
+      },
+      {
+        "text": "A related compound, indirubin, survived alongside it in a piece of twined cotton.",
+        "sourceIds": [
+          "splitstoser-huaca-indigo"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "A few surviving threads preserve evidence that Andean textile makers knew how to use plant colorants as well as cotton fibers.",
+      "sourceIds": [
+        "splitstoser-huaca-indigo"
+      ]
+    },
+    "curiosity": {
+      "text": "Researchers tested eight fabrics with blue coloring. Only five gave clear chemical evidence of indigo dye.",
+      "sourceIds": [
+        "splitstoser-huaca-indigo"
+      ]
+    },
+    "uncertainty": {
+      "text": "Several plants yield the same pair of compounds, so the team could not identify the exact source from the dye alone.",
+      "sourceIds": [
+        "splitstoser-huaca-indigo"
+      ]
+    },
+    "reviewedHistoryHash": "57f87097e7b023ef6afe7e03ffc9f1dfb66ba19ae931e6473e2062be8a06e61a"
+  },
+  {
+    "elementId": "dyeing",
+    "template": "technology",
+    "overview": {
+      "text": "Blue wool can emerge from a yellow dye bath. The change happens in air. Wool found at Timna in Israel preserves evidence of this kind of blue alongside a red that needed different treatment.",
+      "sourceIds": [
+        "sukenik-timna-dyeing"
+      ]
+    },
+    "process": [
+      {
+        "text": "In an indigo vat, the dye changes into a yellow form that dissolves in water.",
+        "sourceIds": [
+          "sukenik-timna-dyeing"
+        ]
+      },
+      {
+        "text": "Wool takes up this soluble form in the bath.",
+        "sourceIds": [
+          "sukenik-timna-dyeing"
+        ]
+      },
+      {
+        "text": "Oxygen in the air turns the dye blue on the fibers.",
+        "sourceIds": [
+          "sukenik-timna-dyeing"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "By switching the color of the threads running across the cloth, weavers could build stripes into the fabric itself.",
+      "sourceIds": [
+        "sukenik-timna-dyeing"
+      ]
+    },
+    "curiosity": {
+      "text": "One Timna fragment carries both plant blue and madder red. The red colorants come from the roots of the madder plant.",
+      "sourceIds": [
+        "sukenik-timna-dyeing"
+      ]
+    },
+    "uncertainty": {
+      "text": "The wool dates from the late 13th to 10th centuries BCE. Its discovery at Timna does not tell us where the dyeing took place.",
+      "sourceIds": [
+        "sukenik-timna-dyeing"
+      ]
+    },
+    "reviewedHistoryHash": "3e77c3d1c61253f2b0aab4e5b4534c0abb7dd1c16451dae6f4d340e46c9c05bc"
+  },
+  {
+    "elementId": "measuring-rod",
+    "template": "object",
+    "overview": {
+      "text": "Kha took two measuring rods to the grave in Egypt. One was a folding wooden tool, probably for work. The other was a gift covered in gold leaf and inscribed with a king's achievements.",
+      "sourceIds": [
+        "egizio-kha-folding-cubit",
+        "egizio-kha-royal-cubit"
+      ]
+    },
+    "highlights": [
+      {
+        "text": "An Egyptian cubit was roughly a forearm plus a hand's breadth.",
+        "sourceIds": [
+          "egizio-kha-royal-cubit"
+        ]
+      },
+      {
+        "text": "The folding rod was 26.3 cm closed and 52.6 cm open.",
+        "sourceIds": [
+          "egizio-kha-folding-cubit"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "People's arms differ in length. A rigid rod gave workers a measure they could carry between jobs and compare against the same way each time.",
+      "sourceIds": [
+        "egizio-kha-royal-cubit",
+        "egizio-kha-folding-cubit"
+      ]
+    },
+    "curiosity": {
+      "text": "For all its gold, the royal rod was the shorter one. At 52.4 cm, it fell just two millimetres short of the folding rod.",
+      "sourceIds": [
+        "egizio-kha-royal-cubit",
+        "egizio-kha-folding-cubit"
+      ]
+    },
+    "uncertainty": {
+      "text": "The tomb tells us which tools Kha owned, but not which objects he measured with them.",
+      "sourceIds": [
+        "egizio-kha-royal-cubit",
+        "egizio-kha-folding-cubit"
+      ]
+    },
+    "reviewedHistoryHash": "a398980d6768fd7d75284764d70fee44b4eb56df54f670c980899fc2f61d724c"
+  },
+  {
+    "elementId": "surveying",
+    "template": "technology",
+    "overview": {
+      "text": "Sell part of a field and a new question arises: where exactly is the boundary? A Babylonian clay plan from Sippar shows how one field was divided between about 1900 and 1600 BCE.",
+      "sourceIds": [
+        "unsw-sippar-survey"
+      ]
+    },
+    "process": [
+      {
+        "text": "Identify which piece of land changes hands.",
+        "sourceIds": [
+          "unsw-sippar-survey"
+        ]
+      },
+      {
+        "text": "Lay out the new boundaries, checking the angles where lines meet.",
+        "sourceIds": [
+          "unsw-sippar-survey"
+        ]
+      },
+      {
+        "text": "Record the division on a plan alongside details of the sale.",
+        "sourceIds": [
+          "unsw-sippar-survey"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "A plan tied a legal agreement to a particular piece of ground. A line drawn in clay could explain which part of a field belonged to whom.",
+      "sourceIds": [
+        "unsw-sippar-survey"
+      ]
+    },
+    "curiosity": {
+      "text": "In a separate dispute, the prize was a stand of date palms on a property line. The local administrator agreed to send a surveyor.",
+      "sourceIds": [
+        "unsw-sippar-survey"
+      ]
+    },
+    "uncertainty": {
+      "text": "Daniel Mansfield proposes that surveyors checked right angles with special sets of lengths. The plan doesn't show them at work.",
+      "sourceIds": [
+        "unsw-sippar-survey"
+      ]
+    },
+    "reviewedHistoryHash": "e2c12f8f6e5d79b87b5ebf398a0e15375eb0eaad16d9e0a2d18220c329badddb"
+  },
+  {
+    "elementId": "calendar",
+    "template": "intellectual",
+    "overview": {
+      "text": "Year 37, fourth month of the flood season, day 29. That date fills the opening line of a legal document from Lahun in Egypt. Only then does Mery set out his plans for his family.",
+      "sourceIds": [
+        "ucl-mery-deed"
+      ]
+    },
+    "highlights": [
+      {
+        "text": "The Egyptian year had twelve months in three groups of four, plus five extra days.",
+        "sourceIds": [
+          "ucl-egyptian-calendar"
+        ]
+      },
+      {
+        "text": "Those 365 days fell about a quarter of a day short of a solar year.",
+        "sourceIds": [
+          "ucl-egyptian-calendar"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "Mery cancelled an earlier deed and asked that his son take over his temple post. Dates helped put changes like these in order.",
+      "sourceIds": [
+        "ucl-mery-deed"
+      ]
+    },
+    "curiosity": {
+      "text": "Centuries later, the Alexandrian calendar added a sixth extra day every fourth year to bring the count closer to the solar cycle.",
+      "sourceIds": [
+        "ucl-egyptian-calendar"
+      ]
+    },
+    "uncertainty": {
+      "text": "The scribe knew the exact day. Translating that date into our calendar is harder: scholars place the document around 1818 BCE.",
+      "sourceIds": [
+        "ucl-mery-deed"
+      ]
+    },
+    "reviewedHistoryHash": "1c075386e4116825e056fd6e62a7e62201c19dd6991b97396941372ddf3ecbc8"
+  },
+  {
+    "elementId": "water-clock",
+    "template": "technology",
+    "overview": {
+      "text": "On a cloudy night, a bowl of water could tell the time. Inside a stone vessel from Karnak in Egypt, rows of carved hollows let an observer track the night as the water drained.",
+      "sourceIds": [
+        "egypt-museum-karnak-clock"
+      ]
+    },
+    "process": [
+      {
+        "text": "Fill the vessel with water.",
+        "sourceIds": [
+          "egypt-museum-karnak-clock"
+        ]
+      },
+      {
+        "text": "Let water escape through a small opening at the bottom.",
+        "sourceIds": [
+          "egypt-museum-karnak-clock"
+        ]
+      },
+      {
+        "text": "Compare the falling surface with the marks inside the vessel.",
+        "sourceIds": [
+          "egypt-museum-karnak-clock"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "Unlike a sundial, the clock needed no sunlight. Even when the stars were hidden, the water level gave a visible sign of passing time.",
+      "sourceIds": [
+        "egypt-museum-karnak-clock",
+        "vitruvius-sundials"
+      ]
+    },
+    "curiosity": {
+      "text": "Each night had twelve hours. That meant an hour on a long winter night lasted longer than one on a short summer night.",
+      "sourceIds": [
+        "egypt-museum-karnak-clock"
+      ]
+    },
+    "uncertainty": {
+      "text": "The marks show how to read the clock, but they don't prove that the water level fell at a perfectly steady rate.",
+      "sourceIds": [
+        "egypt-museum-karnak-clock"
+      ]
+    },
+    "reviewedHistoryHash": "57a7bfb154883f7b400feb4d05ce04a4cd42ff35a6aecc02e16248931bf5d6f9"
+  },
+  {
+    "elementId": "joinery",
+    "template": "technology",
+    "overview": {
+      "text": "A wooden wedge once helped hold a well together at Altscherbitz in eastern Germany. Its builders shaped two pieces of oak so the end of one passed right through the other.",
+      "sourceIds": [
+        "tegel-well-joinery"
+      ]
+    },
+    "process": [
+      {
+        "text": "The carpenter shaped a projecting tongue, or tenon, on one timber.",
+        "sourceIds": [
+          "tegel-well-joinery"
+        ]
+      },
+      {
+        "text": "The tongue went through a matching opening called a mortise.",
+        "sourceIds": [
+          "tegel-well-joinery"
+        ]
+      },
+      {
+        "text": "A wedge through the projecting end kept the joint from pulling apart.",
+        "sourceIds": [
+          "tegel-well-joinery"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "Fitted joints let builders assemble a sturdy frame from separate boards long before iron tools were available.",
+      "sourceIds": [
+        "tegel-well-joinery"
+      ]
+    },
+    "curiosity": {
+      "text": "The well had two kinds of connections. Above the fitted frame, notches locked the corners of the lining together.",
+      "sourceIds": [
+        "tegel-well-joinery"
+      ]
+    },
+    "uncertainty": {
+      "text": "Tree rings point to construction in 5099 BCE. They cannot tell us how long carpenters had known the joint.",
+      "sourceIds": [
+        "tegel-well-joinery"
+      ]
+    },
+    "reviewedHistoryHash": "dd1cbbd91ea97c8ae88d9378a2d40f522bf203ad8b7fe23cdea0f50269d28194"
+  },
+  {
+    "elementId": "oil-press",
+    "template": "technology",
+    "overview": {
+      "text": "A stone roller and a heavy wooden beam did different jobs in the oil workshops of seventh-century BCE Ekron. The roller crushed olives. The beam squeezed more liquid from the pulp.",
+      "sourceIds": [
+        "bas-ekron-presses"
+      ]
+    },
+    "process": [
+      {
+        "text": "Workers crushed the fruit in a large stone basin.",
+        "sourceIds": [
+          "bas-ekron-presses"
+        ]
+      },
+      {
+        "text": "They carried the pulp in straw baskets to presses beside the basin.",
+        "sourceIds": [
+          "bas-ekron-presses"
+        ]
+      },
+      {
+        "text": "Weights pulled down on the beam, pressing the baskets while liquid drained away.",
+        "sourceIds": [
+          "bas-ekron-presses"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "The repeated layout of basins and presses shows how Ekron organized olive processing on a scale large enough for export.",
+      "sourceIds": [
+        "bas-ekron-presses"
+      ]
+    },
+    "curiosity": {
+      "text": "The basket had two jobs: keeping the pulp together and letting the liquid escape.",
+      "sourceIds": [
+        "bas-ekron-presses"
+      ]
+    },
+    "uncertainty": {
+      "text": "Archaeologists reported 115 installations. Counting presses cannot tell us how many worked during any one harvest.",
+      "sourceIds": [
+        "bas-ekron-presses"
+      ]
+    },
+    "reviewedHistoryHash": "b1eef125d2f44aeb3fca234e175eacb06226e4bdc0b3a37773ea457860f87f39"
+  },
+  {
+    "elementId": "olive-oil",
+    "template": "natural-material",
+    "overview": {
+      "text": "What remains when the oil is gone? At Kfar Samir on Israel's Carmel coast, a deposit of crushed olive stones, pulp and pollen points to oil extraction about 7,000 years ago.",
+      "sourceIds": [
+        "galili-carmel-olives"
+      ]
+    },
+    "process": [
+      {
+        "text": "In the later workshops of Ekron, crushing the olives released some of their oil.",
+        "sourceIds": [
+          "bas-ekron-presses"
+        ]
+      },
+      {
+        "text": "Pressing the pulp yielded more oil mixed with watery juice.",
+        "sourceIds": [
+          "bas-ekron-presses"
+        ]
+      },
+      {
+        "text": "Workers collected the liquid in storage jars where the oil could separate.",
+        "sourceIds": [
+          "bas-ekron-presses"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "The same fruit could become food served whole or a liquid that producers at Ekron exported.",
+      "sourceIds": [
+        "galili-carmel-olives",
+        "bas-ekron-presses"
+      ]
+    },
+    "curiosity": {
+      "text": "Researchers compared the ancient debris with waste from a working oil mill on Mount Carmel. Both contained abundant olive pollen.",
+      "sourceIds": [
+        "galili-carmel-olives"
+      ]
+    },
+    "uncertainty": {
+      "text": "Olive stones alone do not prove oil production. At nearby Hishuley Carmel, researchers favor preparation of olives for eating.",
+      "sourceIds": [
+        "galili-carmel-olives"
+      ]
+    },
+    "reviewedHistoryHash": "9ce2511dc7520ddbb8f82e6fae47c796b3ca1ee7d6beb04e7bf9c4c66286fd99"
+  },
+  {
+    "elementId": "stylus",
+    "template": "object",
+    "overview": {
+      "text": "An iron point could leave a message in wax and traces of it in wood. At a site in London, archaeologists found both Roman writing tools and the marks that survived beneath the wax.",
+      "sourceIds": [
+        "mola-walbrook-stylus",
+        "mola-bloomberg-tablets"
+      ]
+    },
+    "process": [
+      {
+        "text": "Fill the recess of a wooden tablet with darkened beeswax.",
+        "sourceIds": [
+          "mola-bloomberg-tablets"
+        ]
+      },
+      {
+        "text": "Draw the point of a stylus through the wax to form letters.",
+        "sourceIds": [
+          "mola-bloomberg-tablets"
+        ]
+      },
+      {
+        "text": "Use the surface again. Deeper scratches can overlap in the wood below.",
+        "sourceIds": [
+          "mola-bloomberg-tablets"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "The wax has disappeared, but strokes that reached the wood preserve glimpses of everyday writing, from financial agreements to someone practising the alphabet.",
+      "sourceIds": [
+        "mola-bloomberg-tablets"
+      ]
+    },
+    "curiosity": {
+      "text": "One stylus from around 70 CE carries a message on the tool itself. The giver jokes that an empty purse ruled out a grander present.",
+      "sourceIds": [
+        "mola-walbrook-stylus"
+      ]
+    },
+    "uncertainty": {
+      "text": "Wax boards were known much earlier in Mesopotamia. Their survival alone cannot tell us what metal, if any, the writer used.",
+      "sourceIds": [
+        "oracc-writing-media",
+        "mola-walbrook-stylus"
+      ]
+    },
+    "reviewedHistoryHash": "7d71b39e4e01bde68049e0d80a6cf5aa0f24c568e5d761de5fb96edbd19d8691"
+  },
+  {
+    "elementId": "gear",
+    "template": "object",
+    "overview": {
+      "text": "The teeth on a gear let one wheel drive another. In a watermill described by the Roman writer Vitruvius, the two wheels turned in different planes.",
+      "sourceIds": [
+        "vitruvius-watermills"
+      ]
+    },
+    "process": [
+      {
+        "text": "A waterwheel turned an axle carrying an upright toothed drum.",
+        "sourceIds": [
+          "vitruvius-watermills"
+        ]
+      },
+      {
+        "text": "The drum's teeth pushed against those of a larger wheel lying flat.",
+        "sourceIds": [
+          "vitruvius-watermills"
+        ]
+      },
+      {
+        "text": "The horizontal wheel turned a shaft that spun the millstone.",
+        "sourceIds": [
+          "vitruvius-watermills"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "Gears could also model time. The ancient Greek Antikythera mechanism used at least 30 bronze gears to track events including phases of the Moon.",
+      "sourceIds": [
+        "pakzad-antikythera-gears"
+      ]
+    },
+    "curiosity": {
+      "text": "X-rays revealed hidden gears and lettering inside the corroded remains of the roughly 2,000-year-old calculator.",
+      "sourceIds": [
+        "pakzad-antikythera-gears"
+      ]
+    },
+    "uncertainty": {
+      "text": "The calculator survives in 82 fragments. Its gears and the Roman mill account tell us little about who invented gearing.",
+      "sourceIds": [
+        "pakzad-antikythera-gears",
+        "vitruvius-watermills"
+      ]
+    },
+    "reviewedHistoryHash": "86a6d2d3d8c26c5e207ca3fcb6bfec7084b14afe172eac45858569ecb59a6424"
+  },
+  {
+    "elementId": "tessera",
+    "template": "object",
+    "overview": {
+      "text": "A tessera is one small piece of a mosaic. Roman artists set stone or glass pieces beside one another to build pictures and patterns on floors and walls.",
+      "sourceIds": [
+        "getty-roman-mosaics"
+      ]
+    },
+    "process": [
+      {
+        "text": "Choose a piece for its color.",
+        "sourceIds": [
+          "getty-apolausis"
+        ]
+      },
+      {
+        "text": "Set it beside other pieces on a surface.",
+        "sourceIds": [
+          "getty-roman-mosaics"
+        ]
+      },
+      {
+        "text": "Repeat contrasting colors to form a band or a ray.",
+        "sourceIds": [
+          "getty-apolausis"
+        ]
+      }
+    ],
+    "significance": {
+      "text": "A single stone can be part of a line, a patch of color or the edge of a figure, depending on its neighbors.",
+      "sourceIds": [
+        "getty-apolausis"
+      ]
+    },
+    "curiosity": {
+      "text": "The colorful rays on the bath floor near Antioch are made of stone, even though Roman artists also worked with glass.",
+      "sourceIds": [
+        "getty-apolausis",
+        "getty-roman-mosaics"
+      ]
+    },
+    "uncertainty": {
+      "text": "Identifying the stone does not identify the tool used to shape it or the person who placed it.",
+      "sourceIds": [
+        "getty-apolausis"
+      ]
+    },
+    "reviewedHistoryHash": "58590b145494b4efba43d6d83335cef7b34bcf058ad17c52459826b9a9f13bde"
+  },
+  {
+    "elementId": "mosaic",
+    "template": "object",
+    "overview": {
+      "text": "On a bath floor near Antioch around 400 CE, small stone pieces formed birds, a long-eared animal eating grapes and bands of twisting geometric patterns.",
+      "sourceIds": [
+        "getty-apolausis"
+      ]
+    },
+    "significance": {
+      "text": "Visitors could walk across the picture. Its setting in a bath matters as much to its history as the animals it shows.",
+      "sourceIds": [
+        "getty-apolausis"
+      ]
+    },
+    "curiosity": {
+      "text": "The birds have different company: a pair of partridges fills one side panel while a single woodcock occupies the other.",
+      "sourceIds": [
+        "getty-apolausis"
+      ]
+    },
+    "uncertainty": {
+      "text": "The central animal might be a hare or a rabbit. The catalogue leaves both readings open.",
+      "sourceIds": [
+        "getty-apolausis"
+      ]
+    },
+    "reviewedHistoryHash": "7dbd9d9f7f4ce4af82cac744e6c817442e1a8838406da9e6c0834a05f3448c79"
   }
 ]

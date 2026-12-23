@@ -188,3 +188,25 @@
 .attempt-result .era-unlocked, .attempt-result .insight-earned { margin-top: 5px; color: var(--teal-dark); font-weight: 900; }
 .circle-quiet { width: 100%; gap: var(--gap-sm); justify-content: center; color: var(--ink-soft); }
 .circle-quiet p { margin: 0; font-size: 11px; }
+
+.first-mix { max-width: 26rem; margin-inline: auto; }
+.first-mix[data-open='true'] {
+  margin-top: 10px;
+  padding: 12px 14px 0;
+  background: var(--surface);
+  border: 1px solid var(--verdigris);
+  border-radius: var(--radius-card);
+}
+.first-mix strong { color: var(--teal-dark); font-size: 14px; }
+.first-mix-text { margin-top: 6px; font-size: 13px; color: var(--ink); line-height: 1.4; }
+.first-mix button {
+  min-height: var(--control-size);
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--teal-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

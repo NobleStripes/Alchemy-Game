@@ -58,11 +58,11 @@ The shipped catalog is base-only; DLC research is deferred.
 
 | Catalog | Histories | Verified sources | Pending leads | Unresearched discoveries |
 | --- | ---: | ---: | ---: | ---: |
-| Base: 235 discoveries / 311 recipes | 182 | 190 | 2 | 53 |
+| Base: 250 discoveries / 341 recipes | 197 | 207 | 2 | 53 |
 
 The earlier pilot is not included in a shipped manifest or active Atlas. Existing legacy reading markers are preserved as inactive archive records. All base explanations and bibliography remain free.
 
-Research covers **182 of 235 elements**, including all **48 Age V discoveries**. All 167 preceding records remain unchanged. The registry contains **190 verified sources and two pending sources**, including recipe-review background. The remaining **53 elements** have no full research record. These focused entries are not exhaustive histories or certification of every claim in existing gameplay descriptions. There are **210 chronology entries**, including explicitly undated natural processes; archaeological dates identify evidence or regional contexts, not universal inventions.
+Research covers **197 of 250 elements**, including all **51 Age V discoveries**. All 182 preceding records remain unchanged. The 15 new discoveries have dedicated cards, bringing coverage to 36 authored cards and 214 fallbacks. The registry contains **207 verified sources and two pending sources**, including recipe-review background. The remaining **53 elements** have no full research record. These focused entries are not exhaustive histories or certification of every claim in existing gameplay descriptions. There are **229 chronology entries**, including explicitly undated natural processes; archaeological dates identify evidence or regional contexts, not universal inventions.
 
 The 15-entry evidence batch fills existing gaps in writing materials, color and images, dwellings and storage, transport, law and mapping. It keeps the blank Hemaka roll separate from the written Wadi el-Jarf archive, calcite minimum ages separate from paint dates, and Girsu shell ages separate from canal construction. The Basket entry uses the reported excavation-team briefing for the intact vessel and its approximate date. The full Murabba‘at Cave 4 chapter remains a pending lead; the entry does not claim a named weave, plant species or precise calibrated range from it. Six short descriptions were revised (Basket, Chariot, House, Ink, Map and Pigment); ingredients, recipes, eras and save data did not change.
 
@@ -80,7 +80,7 @@ One new scholarly receipt raises the registry to **161 verified sources and one 
 
 The Danish paddle paragraph, Penn primary-production paragraph/caption and GEM original HTML description were rechecked for travel, reduction and alignment limits. Each of the three new routes has a cited review; reused pottery and flour routes retain their own notes. Later-age equipment does not redetermine earlier pottery, walls, grain processing or water travel. New related links remain discovered-only and factual reading stays free. Independent scholarly review and remaining backlog work are not claimed complete.
 
-The earlier G/H [release baseline](catalog-plan.md#release-baseline-225-discoveries-and-291-formulas) changed no research totals or source-verification statuses. The subsequent **235 discoveries / 167 histories** checkpoint paired ten new discovery histories with ten original-gap histories. The current backlog-only batch adds 15 more histories without adding discoveries. Candidate approval still requires direct evidence and semantic/recipe review; recipe-count growth and benchmark results cannot substitute for historical research.
+The earlier G/H [release baseline](catalog-plan.md#release-baseline-225-discoveries-and-291-formulas) changed no research totals or source-verification statuses. The subsequent **235 discoveries / 167 histories** checkpoint paired ten new discovery histories with ten original-gap histories. The Atlas-only batch added 15 more histories without adding discoveries. Candidate approval still requires direct evidence and semantic/recipe review; recipe-count growth and benchmark results cannot substitute for historical research.
 
 ### Production foundations and paired milestones
 
@@ -92,7 +92,7 @@ Seven passage-specific receipts cover Paleolithic grinding, UCL's Egyptian texti
 
 The spindle-free Yarn route keeps early strand production independent of the Bronze Age Spindle example. Raw Fibre, prepared Yarn, Loom and finished Textile remain distinct; not every yarn was draft-spun or every loom weighted. Mud Brick remains dried earth despite its legacy recipe ID; Fired Brick represents firing suitable shaped clay, not every earth mixture. Tin Ore remains a pre-existing geological resource, distinct from reduction to metal and subsequent alloying. Tin deliberately has no unsupported dates or ancient provenance. All eleven formulas have individual cautions and retain the previous 232 routes.
 
-Milestones pair 200, 210, 225, 235 and 250 elements with at least 97, 117, 147, 167 and 197 full histories. The 235/167 checkpoint left 68 gaps and needed 30 more histories to reach 197. The 235/182 checkpoint leaves 53 gaps and needs 15 more histories to reach 197. The Atlas batch supplied the 15 paired old-gap histories in advance; every new discovery still requires its own history. Source and dated-entry counts are not quality quotas, and independent scholarly review remains pending.
+Milestones pair 200, 210, 225, 235 and 250 elements with at least 97, 117, 147, 167 and 197 full histories. The 235/167 checkpoint left 68 gaps and needed 30 more histories to reach 197. The 235/182 checkpoint left 53 gaps. The [250/341 expansion](catalog-plan.md#milestone-250-workshops-measurement-and-records) reached 197 histories without changing that backlog. The Atlas batch supplied the 15 paired old-gap histories in advance; every new discovery still requires its own history. Source and dated-entry counts are not quality quotas, and independent scholarly review remains pending.
 
 ### Phase 9I natural resources and phenomena
 

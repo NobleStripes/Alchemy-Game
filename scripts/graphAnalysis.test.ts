@@ -89,8 +89,8 @@ it('separates indirect gate losses, mandatory nodes and lost completions in stil
 it('agrees with baseline reachability and keeps brainstorming candidates out of validation failures', () => {
   const report = graphReport()
   expect(report.errors).toEqual([])
-  expect(report.lists.terminalIdeas).toHaveLength(42)
-  expect(report.lists.singleUseIdeas).toHaveLength(80)
+  expect(report.lists.terminalIdeas).toHaveLength(36)
+  expect(report.lists.singleUseIdeas).toHaveLength(83)
   expect(report.sections.discoveries.filter((row) => row.gated !== null)).toHaveLength(report.summary.reachable)
   expect(report.sections.removals).toHaveLength(core.elements.length)
 })

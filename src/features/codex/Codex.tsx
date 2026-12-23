@@ -9,6 +9,7 @@ import {
 } from '../../game/state/selectors'
 import { useGameStore } from '../../game/state/useGameStore'
 import { ElementIcon } from '../../components/ElementIcon'
+import { createTileGesture } from './tileGesture'
 
 function EraShelf({ eraId, children }: { eraId: string; children: ReactNode }) {
   const ref = useRef<HTMLElement | null>(null)
@@ -45,6 +46,7 @@ function ElementTile({ elementId, onSelected, status }: ElementTileProps) {
   const toggleFavorite = useGameStore((state) => state.toggleFavorite)
   const { attributes, listeners, setNodeRef, isDragging } =
     useDraggable({ id: `element/${elementId}` })
+  const [gesture] = useState(createTileGesture)
   const tileRef = useRef<HTMLDivElement | null>(null)
   useLayoutEffect(() => {
     const node = tileRef.current
@@ -82,6 +84,12 @@ function ElementTile({ elementId, onSelected, status }: ElementTileProps) {
       onClick={() => onSelected(element.id)}
       {...listeners}
       {...attributes}
+      {...gesture}
+      onPointerDown={(event) => {
+        if (event.pointerType !== 'touch' && !(event.target as Element).closest('button')) {
+          listeners?.onPointerDown?.(event)
+        }
+      }}
       aria-describedby={[attributes['aria-describedby'], status ? `element-status-${element.id}` : ''].filter(Boolean).join(' ')}
       aria-pressed={Boolean(slotLabel)}
       onKeyDown={(event) => {

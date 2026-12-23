@@ -48,9 +48,11 @@ describe('graph-derived element status', () => {
   })
 
   it('reports the current graph and distinguishes unused non-produced nodes', () => {
-    expect(getGraphMetrics(elements, recipes)).toEqual({ total: 235, ingredients: 193, terminal: 42, unused: 0 })
+    expect(getGraphMetrics(elements, recipes)).toEqual({ total: 250, ingredients: 214, terminal: 36, unused: 0 })
     expect(getGraphMetrics([...elements, { ...elements[0], id: 'unused' }], recipes).unused).toBe(1)
-    expect(getExhaustedElements(recipes, new Set(elements.map((e) => e.id)))).toContain('wax-tablet')
+    const terminal = getExhaustedElements(recipes, new Set(elements.map((e) => e.id)))
+    expect(terminal).toContain('sealed-tablet')
+    expect(terminal).not.toContain('wax-tablet')
   })
 
   it.each(['ember', 'tool', 'stone-tool', 'bronze-tool', 'iron-tool'])('rejects accidental loss of outgoing uses for %s', (id) => {

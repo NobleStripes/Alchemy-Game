@@ -6,7 +6,7 @@
 
 Retain the original **194 elements and 232 recipes**, including existing regional Age V discoveries. The target is **250 core elements within the same five gameplay ages**. Newly proposed regional modules are separate editorial backlogs, not a runtime module system or part of the additional 56.
 
-The current milestone is implemented: **235 elements, 311 recipes, 182 full histories, 210 chronology entries, 190 verified sources and two pending sources**. The preceding gameplay batch added ten discoveries and twenty formulas, pairing each discovery history with one original-gap history. The latest Atlas batch fills 15 more gaps without adding discoveries or recipes. **53 original elements** still lack full records. No sixth age or DLC is added.
+The current milestone is implemented: **250 elements, 341 recipes, 197 full histories, 229 chronology entries, 207 verified sources and two pending sources**. The [final batch](#milestone-250-workshops-measurement-and-records) adds 15 optional discoveries, each with an onward use, full history and dedicated card. **53 original elements** still lack full records. No sixth age or DLC is added.
 
 Core means selected for the main catalog, not universal invention or adoption. Regional module means a separately bounded comparative proposal. Research-only means history or evidence without a new gameplay node. A **core candidate** below is not accepted content until it passes all gates.
 
@@ -23,7 +23,7 @@ For every candidate:
 
 The baseline inventory below includes every existing ID. Each candidate's nearest semantic overlap is recorded in the tables, not inferred only from spelling. The validator checks exact IDs, normalized duplicate names and pair conflicts; semantic distinctness remains an editorial decision.
 
-The **41 implemented additions** have passage-reviewed evidence, individually checked pairs and full histories. The prior 225 milestone had 31 additions and 25 active deferred candidates, plus six displaced proposals. This batch accepts six active candidates, revisits displaced Sailcloth and Loom Weight, and adds Sewing and Salted Meat to give Needle and Salt useful onward routes. **19 active candidates and four displaced proposals remain deferred**, competing for at most fifteen remaining discoveries toward 250. Their target ages are hypotheses, not historical assertions; the target is not a promise to ship every candidate.
+All 56 expansion discoveries have full histories and reviewed formulas. The milestone sections preserve the candidate queue as it stood at each checkpoint. Proposed gameplay ages are not historical assertions.
 
 ## Milestone 200: accepted production foundations
 
@@ -208,7 +208,7 @@ At the E/F sign-off, coverage was **147/225 histories**, **176 chronology entrie
 
 ### Current deferred and rejected dispositions
 
-The **19 active deferred candidates** are Joinery, Dye, Dyeing, Fermentation, Oil Press, Olive Oil, Plaster, Gear, Water Clock, Gnomon, Calendar, Abacus, Surveying, Measuring Rod, Counting Token, Stylus, Mosaic, Tessera and Wheelbarrow. Generic Chisel, Drill, Mallet and Lost-Wax Casting remain separately displaced/deferred. Sailcloth and Loom Weight were displaced earlier but are now accepted alongside Lamp, Wick, Lever, Winch, Sundial and Dome in the 235 batch.
+At 235, the **19 active deferred candidates** were Joinery, Dye, Dyeing, Fermentation, Oil Press, Olive Oil, Plaster, Gear, Water Clock, Gnomon, Calendar, Abacus, Surveying, Measuring Rod, Counting Token, Stylus, Mosaic, Tessera and Wheelbarrow. Generic Chisel, Drill, Mallet and Lost-Wax Casting remain separately displaced/deferred. Sailcloth and Loom Weight were displaced earlier but are now accepted alongside Lamp, Wick, Lever, Winch, Sundial and Dome in the 235 batch.
 
 Rejected interpretations: all pottery is wheel-thrown; any pot becomes a crucible by firing; all ancient crucibles use refractory fabric; heating alone proves annealing or hardens copper like steel; a bob preserves its missing cord or proves a particular pyramid survey; undershot must universally precede overshot; all waterwheels are river-fed; a reconstruction is a complete surviving machine; powered milling invented flour. No requested node required replacement, and no redundant discovery was added to fill a quota.
 
@@ -285,7 +285,7 @@ Lever, Winch, Sundial and Dome are now accepted in the 235 batch. Lever uses the
 | `dome` / Dome | Classical Antiquity | Arch, Concrete, Public Bath: a different spanning form; do not make concrete universal or necessary. |
 | `wheelbarrow` / Wheelbarrow | Classical Antiquity | Wheel, Cart, Wagon: a distinct load-carrying arrangement; regional evidence decides main-catalog versus module scope. |
 
-The original screen gave **56 named core slots**. At the 225 baseline, 31 were shipped and 25 active candidates remained blocked, with six displaced proposals separate. The 235 batch accepts six active candidates, two formerly displaced proposals and two additions outside that screen. There are now 41 discoveries beyond the 194 baseline; 19 active candidates and four displaced proposals remain unapproved. At most fifteen can fit the 250 target, so the queue is not a promise that all candidates will qualify.
+The original screen gave **56 named core slots**. At the 225 baseline, 31 were shipped and 25 active candidates remained blocked, with six displaced proposals separate. The 235 batch accepts six active candidates, two formerly displaced proposals and two additions outside that screen. At that point there were 41 discoveries beyond the 194 baseline; 19 active candidates and four displaced proposals remained unapproved. At most fifteen can fit the 250 target, so the queue is not a promise that all candidates will qualify.
 
 ## Regional-module and research-only dispositions
 
@@ -340,10 +340,10 @@ The [compatibility and performance evidence](educational-qa.md#gameplay-compatib
 | 219 | 4 after 215 | 25 | 25 | 135 / 219 | 84 | Implemented Stone Age materials and watercraft batch |
 | 225 | 6 after 219 | 31 | 31 | 147 / 225 | 78 | Released baseline with 291 recipes; G/H compatibility evidence recorded |
 | 235 | 10 after 225 | 41 | 41 | 167 / 235 | 68 | Implemented everyday crafts and practical engineering; 311 recipes |
-| 235 (Atlas update) | 0 | 41 | 56 | 182 / 235 | 53 | Current checkpoint; 15 existing discoveries gained histories |
-| 250 | 15 after 235 | 56 | 56 | 197 / 250 | 53 | Evidence/chain gate pending |
+| 235 (Atlas update) | 0 | 41 | 56 | 182 / 235 | 53 | 15 existing discoveries gained histories |
+| 250 | 15 after 235 | 56 | 56 | 197 / 250 | 53 | Implemented; 341 recipes and 36 dedicated cards |
 
-The [everyday-craft batch](#milestone-235-everyday-crafts-and-practical-engineering) reached **235/167**, leaving 68 missing histories and 30 more histories to reach 197. The Atlas update reached **235/182**, leaving 53 missing histories and **15 more histories to reach 197**. The 15 histories added ahead of the next gameplay batch count toward the cumulative old-gap target. Nineteen active candidates and four displaced proposals remain deferred, so not every queued item can fit; reject or replace redundancy after evidence and chain review. Re-run compatibility and graph benchmarks at each accepted batch; recipe and source counts are not padding targets.
+The Atlas update after the [everyday-craft batch](#milestone-235-everyday-crafts-and-practical-engineering) supplied the final 15 old-gap histories in advance. The 250 batch reached 197 histories by adding only new discovery histories.
 
 Every addition needs its own full history and a corresponding old-gap history, which can be researched in advance. Each batch requires unique IDs/pairs, no unused nodes, reviewed recipe semantics, legacy-only completion paths and save compatibility. Source counts and dated-entry counts are not quality quotas; appropriate undated records are preferable to false precision. Independent scholarly review and human learning outcomes remain separate.
 
@@ -369,6 +369,25 @@ The [twenty-formula table](optional-content.md#everyday-crafts-and-practical-eng
 The ten paired original-gap histories are **Needle, Hide, Clothing, Meat, Food, Storage, Sail, Boat, Trade and Merchant**. Their histories bound the selected evidence rather than claiming universal origins. Egyptian containers, Hallstatt basins, Paleolithic needles and Roman trade belong to separate contexts. Unsupported dates and independent-development assertions remain empty.
 
 At the 235/167 checkpoint, **250/197** was 15 discoveries and 30 histories away. The subsequent Atlas update closed 15 of those history gaps. This is not preparation or approval for another age. Regression coverage is in [everydayCrafts.test.ts](../src/game/content/everydayCrafts.test.ts); all prior snapshots remain protected.
+
+## Milestone 250: workshops, measurement and records
+
+The [thirty routes](optional-content.md#workshops-measurement-and-records) add two Stone, six Bronze, four Iron and three Classical discoveries. All are optional. Four deferred candidates remain outside the 250: Gnomon overlaps Sundial, Abacus would need a separate counting-device tradition, Fermentation needs a more specific product chain, and Wheelbarrow needs a regionally grounded transport branch. The four previously displaced proposals remain deferred.
+
+| Discovery | Distinction from existing content |
+| --- | --- |
+| Plaster | A surface covering, not Lime Mortar between blocks. The cited burial deposit is not a house wall. |
+| Counting Token | A discrete counter, not a Seal or a necessary ancestor of Writing. |
+| Dye / Dyeing | A colorant and a textile operation, distinct from Pigment and weaving. Plant + Fibre lets the player reach dyed yarn before Textile. |
+| Measuring Rod / Surveying | An instrument for length, not Standardized Weights; measuring land, not depicting it on a Map. |
+| Calendar / Water Clock | A recurring schedule versus elapsed time measured by flow; neither duplicates Sundial. |
+| Joinery | Fitted wooden pieces, not simply Adhesive or Saw. Earlier stone-tool joints predate this workshop grouping. |
+| Oil Press / Olive Oil | Pressing differs from grinding; the product is specific to olives, not any Crop or generic lamp fuel. |
+| Stylus | A point for wax rather than the existing Writing Reed. |
+| Gear | Meshing teeth transmit motion; a Wheel need not have teeth. |
+| Tessera / Mosaic | One prepared unit versus a designed surface. Stone and glass routes converge without making the Antioch pavement glass. |
+
+Of 42 previously terminal elements, Clothing, Granary, Canal, Manuscript, Wax Tablet and Public Bath now have uses. The remaining 36 retain their endpoints rather than forcing unrelated combinations. Fourteen of the previous 80 single-use ingredients gained routes: Wall, Glass, Art, Storage, Saw, Lathe, Amphora, Slaked Lime, Grinding Stone, Standardized Weights, Iron Chisel, Adhesive, Waterwheel and Sundial. Five former endpoints and twelve new discoveries each have one use, so the total rises to 83. Manuscript now has two uses. All 15 additions have an onward use; no new formula replaces an existing path.
 
 ## Validation and regression gates
 

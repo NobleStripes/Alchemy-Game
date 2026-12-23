@@ -1,4 +1,5 @@
 import { useDroppable } from '@dnd-kit/core'
+import { FirstMix } from './FirstMix'
 import { useState } from 'react'
 import { CopyPlus, FlaskConical, Lock, LockOpen, Sparkles, Trash2, X } from 'lucide-react'
 import { selectPairFeedback } from '../../game/state/experimentHistory'
@@ -111,7 +112,7 @@ export function Worktable() {
           Experiment table
         </span>
         <h1 id="worktable-title" tabIndex={-1}>What will you make?</h1>
-        <p>Pick two elements and mix them together.</p>
+        <FirstMix />
       </div>
 
       <div className="transmutation-circle" data-ready={isReady}>

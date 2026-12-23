@@ -152,10 +152,10 @@ describe('Guide preparation', () => {
     await user.click(screen.getByRole('button', { name: 'Knowledge Card' }))
     const water = within(screen.getByRole('article', { name: 'Water' }))
     expect(water.getByText('New Uses')).toBeVisible()
-    expect(water.getByText('2 of 13 applications discovered')).toBeVisible()
+    expect(water.getByText('2 of 14 applications discovered')).toBeVisible()
     expect(water.getByText('Available now in unlocked ages: 1')).toBeVisible()
     expect(water.getByText('Waiting for other discoveries in unlocked ages: 6')).toBeVisible()
-    expect(water.getByText('Reserved for later ages: 4')).toBeVisible()
+    expect(water.getByText('Reserved for later ages: 5')).toBeVisible()
     expect(water.queryByText(/Water \+ Water|Quicklime/)).not.toBeInTheDocument()
     await user.click(water.getByText('Recipe applications (2)'))
     expect(water.getByRole('button', { name: 'Fire + Water → Steam' })).toBeVisible()
@@ -218,8 +218,8 @@ describe('Guide preparation', () => {
     })
     const { rerender } = render(<Journal {...props} eraId={age.id} challengeName={age.name}
       discoveryGoal={age.discoveryGoal} landmarkIds={age.landmarkIds} />)
-    expect(screen.getByText('48', { selector: '.progress-summary strong' })).toBeVisible()
-    expect(ageElements).toHaveLength(48)
+    expect(screen.getByText('51', { selector: '.progress-summary strong' })).toBeVisible()
+    expect(ageElements).toHaveLength(51)
     for (const category of new Set(ageElements.map((element) => element.category))) {
       const count = ageElements.filter((element) => element.category === category).length
       const label = category[0].toUpperCase() + category.slice(1)
@@ -235,7 +235,7 @@ describe('Guide preparation', () => {
       discoveryGoal={age.discoveryGoal} landmarkIds={age.landmarkIds} />)
     expect(within(archive).getByText('Recorded Formulas (2)')).toBeVisible()
     expect(within(archive).getByText(formula(agoraRoutes[1].inputs))).toBeVisible()
-    expect(within(screen.getByLabelText('Discovery record')).getAllByRole('button')).toHaveLength(48)
+    expect(within(screen.getByLabelText('Discovery record')).getAllByRole('button')).toHaveLength(ageElements.length)
   })
 
   it('archives a formula after its attempt is evicted and reloaded, without saving on preparation', async () => {

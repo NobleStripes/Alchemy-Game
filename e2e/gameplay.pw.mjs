@@ -570,3 +570,49 @@ for (const [width, height] of viewports) {
     }
   })
 }
+
+test.describe('touch shelf and first experiment', () => {
+  test.use({ hasTouch: true, viewport: { width: 360, height: 740 } })
+
+  test('a swipe followed by a compatibility click leaves the shelf open', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Show Elements panel' }).tap()
+    const fire = shelf(page).getByRole('button', { name: 'Fire', exact: true })
+    await fire.evaluate((node) => {
+      const pointer = (type, y) => node.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, pointerType: 'touch', pointerId: 6, isPrimary: true, clientY: y,
+      }))
+      pointer('pointerdown', 120)
+      pointer('pointermove', 75)
+      pointer('pointerup', 119)
+      node.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
+    })
+    await expect(fire).toBeVisible()
+    await expect(fire).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('.drag-preview')).toHaveCount(0)
+    await fire.tap()
+    await expect(page.locator('.first-mix')).toContainText('2 of 3')
+  })
+
+  test('skip, replay, mix in reverse order and finish without overwriting saves', async ({ page }) => {
+    await page.goto('/')
+    const guide = page.locator('.first-mix')
+    await expect(guide.locator('p')).toBeVisible()
+    const before = await stored(page)
+    await guide.getByRole('button', { name: 'Skip walkthrough' }).tap()
+    await page.reload()
+    await guide.getByRole('button', { name: 'Start walkthrough' }).tap()
+    expect(await stored(page)).toBe(before)
+    await select(page, 'tide', { touch: true })
+    await expect(guide).toContainText('choose Fire')
+    await select(page, 'ember', { touch: true })
+    await expect(guide).toContainText('3 of 3')
+    await page.getByRole('button', { name: 'Combine', exact: true }).tap()
+    await expect(guide).toContainText('You made Steam')
+    const after = await stored(page)
+    await guide.getByRole('button', { name: 'Finish walkthrough' }).tap()
+    expect(await stored(page)).toBe(after)
+    await page.reload()
+    await expect(guide).toContainText('Start walkthrough')
+  })
+})

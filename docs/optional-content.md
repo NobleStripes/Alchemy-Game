@@ -8,7 +8,7 @@ Open **Challenges** in the persistent main navigation for Rainmaker and all elev
 
 This guide describes implemented content. The [catalog plan](catalog-plan.md) separately tracks proposed discoveries, regional modules and research-only work; evidence-blocked candidates are not playable additions.
 
-The playable catalog is base-only: **235 elements and 311 recipes** across five ages. Existing optional base discoveries and regional histories remain included; they are not DLC. There is no Regional Modules manager or playable pilot. See [legacy archive compatibility](saves.md#regional-modules-and-durable-archives).
+The playable catalog is base-only: **250 elements and 341 recipes** across five ages. Existing optional base discoveries and regional histories remain included; they are not DLC. There is no Regional Modules manager or playable pilot. See [legacy archive compatibility](saves.md#regional-modules-and-durable-archives).
 
 - [Classical Antiquity and Iron Age branches](#classical-antiquity-and-iron-age-branches)
 - [Achaemenid pilot gameplay](#achaemenid-pilot-gameplay)
@@ -17,6 +17,7 @@ The playable catalog is base-only: **235 elements and 311 recipes** across five 
 - [Stone Age materials and watercraft](#stone-age-materials-and-watercraft)
 - [Specialized production and water power](#specialized-production-and-water-power)
 - [Everyday crafts and practical engineering](#everyday-crafts-and-practical-engineering)
+- [Workshops, measurement and records](#workshops-measurement-and-records)
 - [Landmark track and learning labs](#landmark-track-and-learning-labs)
 - [Engineering](#engineering)
 - [Commerce](#commerce)
@@ -33,7 +34,7 @@ The pilot is not shipped or playable. Existing legacy archive records remain ina
 
 ## Classical Antiquity and Iron Age branches
 
-Classical Antiquity is a mandatory core gameplay page with 48 core discoveries,
+Classical Antiquity is a mandatory core gameplay page with 51 core discoveries,
 not a removable regional pack. It unlocks after Iron, Iron Tool, Road and Market.
 Its approximate 800 BCE-500 CE gameplay frame covers overlapping Mediterranean
 histories, not a universal period or a necessary stage in every society's history.
@@ -45,6 +46,28 @@ All 41 discoveries added after the initial seven Age V discoveries are optional 
 
 Optional Iron Age Rotary Quern, Lathe and Alphabet branches provide additional grinding, woodworking and writing discoveries. Their histories distinguish earlier precedents from regional evidence rather than dating all three inventions to that gameplay page. See the [five gameplay pages](gameplay.md#five-gameplay-pages) for progression requirements.
 
+## Workshops, measurement and records
+
+These optional combinations are clues, not instructions or claims about invention. Each new discovery has a dedicated Knowledge Card and a full Atlas history, giving the catalog **197 histories and 53 remaining gaps**. The result's age controls when a route becomes available.
+
+| Discovery | How to discover it | Further combinations |
+| --- | --- | --- |
+| Plaster | Slaked Lime + Wall | + House → Home |
+| Counting Token | Clay + Storage | + Granary → Trade |
+| Dye | Plant + Fibre | + Yarn → Dyeing |
+| Dyeing | Dye + Yarn | + Loom → Textile; + Clothing → Trade |
+| Measuring Rod | Reed + Standardized Weights | + Field → Surveying |
+| Surveying | Measuring Rod + Field | + Canal → Map; + Map → Cartography |
+| Calendar | Writing + Crop | + Manuscript → Historical Writing |
+| Water Clock | Pottery + Water | + Sundial → Knowledge |
+| Joinery | Saw + Adhesive | + Cart → Wagon; + Timber → Bridge |
+| Oil Press | Lever + Grinding Stone | + Crop → Olive Oil |
+| Olive Oil | Oil Press + Crop | + Amphora → Maritime Trade |
+| Stylus | Iron + Wax Tablet | + Manuscript → Commentary |
+| Gear | Wheel + Lathe | + Waterwheel → Watermill |
+| Tessera | Glass + Iron Chisel or Rock + Masonry | + Art → Mosaic |
+| Mosaic | Tessera + Art | + Public Bath → Knowledge |
+
 ## Everyday crafts and practical engineering
 
 The latest base-game batch adds **ten discoveries and twenty recipes** within the existing ages:
@@ -54,7 +77,7 @@ The latest base-game batch adds **ten discoveries and twenty recipes** within th
 - Iron Age: **Loom Weight and Lever**.
 - Classical Antiquity: **Winch, Sundial and Dome**.
 
-The graph now contains **235 discoveries, 311 recipes, 193 ingredients, 42 terminals and zero unused nodes**. Needle, Salt and Textile gain their first outgoing recipes. Each addition has an onward use and a full history; ten original gaps also gain histories: Needle, Hide, Clothing, Meat, Food, Storage, Sail, Boat, Trade and Merchant. That batch ended with **167 histories and 68 remaining gaps**. The subsequent Atlas update brought coverage to **182 histories and 53 remaining gaps** without changing the recipe graph.
+That checkpoint contained **235 discoveries, 311 recipes, 193 ingredients, 42 terminals and zero unused nodes**. Needle, Salt and Textile gain their first outgoing recipes. Each addition has an onward use and a full history; ten original gaps also gain histories: Needle, Hide, Clothing, Meat, Food, Storage, Sail, Boat, Trade and Merchant. That batch ended with **167 histories and 68 remaining gaps**. The subsequent Atlas update brought coverage to **182 histories and 53 remaining gaps** without changing the recipe graph.
 
 These are optional routes, not new age requirements. The older 225/291 graph still completes every age; goals, grants, landmarks, collections, labs, rewards and v7 save fields are unchanged. Existing exhausted ingredients can become useful again under Hide Mastered. New formula notes appear only after their particular formula is performed.
 

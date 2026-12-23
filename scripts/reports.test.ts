@@ -44,11 +44,11 @@ it('rejects an incompatible baseline with machine-readable errors', () => {
   expect(report.warnings).toEqual([])
 })
 
-it('matches the Phase 0 graph and counts ingredient uses once per formula, not per slot or result', () => {
+it('matches the current graph and counts ingredient uses once per formula, not per slot or result', () => {
   const { summary, tables } = catalogMetrics()
-  expect(summary).toMatchObject({ elements: 235, recipes: 311, terminal: 42, singleUse: 80, unused: 0 })
+  expect(summary).toMatchObject({ elements: 250, recipes: 341, terminal: 36, singleUse: 83, unused: 0 })
   expect(tables.ages.map((age) => [age.elements, age.recipes, age.reachable])).toEqual([
-    [43, 53, 43], [58, 84, 58], [58, 92, 58], [28, 29, 28], [48, 53, 48],
+    [43, 53, 43], [60, 87, 60], [64, 102, 64], [32, 35, 32], [51, 64, 51],
   ])
   for (const row of tables.ingredientUsage) {
     const uses = coreRuntimeCatalog.recipes.filter((recipe) => recipe.inputs.includes(row.id))

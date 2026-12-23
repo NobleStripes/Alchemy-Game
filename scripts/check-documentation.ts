@@ -8,15 +8,15 @@ await runReport('docs:check', async () => {
   const { histories, missingHistories, chronologyEntries, verifiedSources } = researchMetrics().summary
   const totals = `${elements.length} elements and ${recipes.length} recipes`
   const research = [`${chronologyEntries} chronology entries`, `${verifiedSources} verified sources`]
-  const remaining = `${197 - histories} more histories to reach 197`
+  const milestone = histories >= 197 ? 'reached 197 histories' : `${197 - histories} more histories to reach 197`
   const claims = {
     'README.md': [totals, `${histories} researched entries`, `${verifiedSources} verified sources`],
     'docs/development.md': [`${missingHistories} catalog elements`, `all ${recipes.length} formulas`],
     'docs/gameplay.md': [totals, `${histories} researched entries`, `remaining ${missingHistories} discoveries`],
     'docs/optional-content.md': [totals, `${histories} histories and ${missingHistories} remaining gaps`],
-    'docs/research.md': [`${histories} of ${elements.length} elements`, `${missingHistories} elements`, remaining, ...research],
-    'docs/catalog-plan.md': [`${elements.length} elements, ${recipes.length} recipes, ${histories} full histories`, remaining, ...research],
-    'docs/educational-qa.md': [`${elements.length} discoveries, ${recipes.length} recipes and ${histories} full histories`, remaining, ...research],
+    'docs/research.md': [`${histories} of ${elements.length} elements`, `${missingHistories} elements`, milestone, ...research],
+    'docs/catalog-plan.md': [`${elements.length} elements, ${recipes.length} recipes, ${histories} full histories`, milestone, ...research],
+    'docs/educational-qa.md': [`${elements.length} discoveries, ${recipes.length} recipes and ${histories} full histories`, milestone, ...research],
   }
   const errors: string[] = []
   for (const [file, expected] of Object.entries(claims)) {

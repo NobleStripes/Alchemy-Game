@@ -32,7 +32,7 @@ describe('historical Atlas evidence batch', () => {
   })
 
   it('appends exactly the requested histories and applies only the approved short-description exceptions', () => {
-    expect(historicalResearch.records.slice(167).map((record) => record.elementId).sort())
+    expect(historicalResearch.records.slice(167, 182).map((record) => record.elementId).sort())
       .toEqual(examples.map(([id]) => id).sort())
     expect(Object.fromEntries(elements
       .filter(({ id }) => Object.hasOwn(atlasDescriptionCorrections, id))

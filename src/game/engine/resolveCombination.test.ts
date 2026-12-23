@@ -406,7 +406,7 @@ describe('Bronze Age content', () => {
     )
     const bronzeEra = eras.find((era) => era.id === 'bronze-age')
 
-    expect(bronzeElements).toHaveLength(58)
+    expect(bronzeElements).toHaveLength(64)
     expect(bronzeEra?.discoveryGoal).toBe(23)
     expect(bronzeEra?.landmarkIds).toEqual([
       'bronze',
@@ -453,11 +453,11 @@ describe('Iron Age content', () => {
     expect(elementsById.get(result)?.era).toBe('iron-age')
   })
 
-  it('contains twenty-eight nonstarter elements and preserves the approved gate', () => {
+  it('contains thirty-two nonstarter elements and preserves the approved gate', () => {
     const ironElements = elements.filter((element) => element.era === 'iron-age')
-    expect(ironElements).toHaveLength(28)
+    expect(ironElements).toHaveLength(32)
     expect(ironElements.every((element) => !element.starter)).toBe(true)
-    expect(recipes.filter((recipe) => elementsById.get(recipe.result)?.era === 'iron-age')).toHaveLength(29)
+    expect(recipes.filter((recipe) => elementsById.get(recipe.result)?.era === 'iron-age')).toHaveLength(35)
     expect(eras.find((era) => era.id === 'iron-age')).toMatchObject({
       unlockRequires: ['bronze', 'forge', 'law', 'city'],
       grants: ['iron-ore'],
@@ -761,18 +761,18 @@ describe('content contracts', () => {
     )
   })
 
-  it.each([0, -1, 1.5, 29])('rejects an impossible Iron discovery goal of %s', (discoveryGoal) => {
+  it.each([0, -1, 1.5, 33])('rejects an impossible Iron discovery goal of %s', (discoveryGoal) => {
     const invalidEras = eras.map((era) => era.id === 'iron-age' ? { ...era, discoveryGoal } : era)
     expect(validateContent(elements, recipes, invalidEras)).toContain(
-      `Era iron-age has impossible discovery goal ${discoveryGoal} with 28 reachable elements.`,
+      `Era iron-age has impossible discovery goal ${discoveryGoal} with 32 reachable elements.`,
     )
   })
 
   it('uses gated reachable discoveries, not nominal element count, to validate goals', () => {
     const disconnected = recipes.filter((recipe) => recipe.result !== 'market')
-    const invalidEras = eras.map((era) => era.id === 'iron-age' ? { ...era, discoveryGoal: 27 } : era)
+    const invalidEras = eras.map((era) => era.id === 'iron-age' ? { ...era, discoveryGoal: 31 } : era)
     expect(validateContent(elements, disconnected, invalidEras)).toContain(
-      'Era iron-age has impossible discovery goal 27 with 26 reachable elements.',
+      'Era iron-age has impossible discovery goal 31 with 30 reachable elements.',
     )
   })
 })

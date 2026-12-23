@@ -40,15 +40,15 @@ const index = createRecipeIndex(recipes)
 
 describe('everyday crafts and practical engineering', () => {
   it('adds exactly ten useful discoveries, twenty routes and twenty full histories', () => {
-    expect(elements).toHaveLength(235)
-    expect(recipes).toHaveLength(311)
-    expect(elements.slice(225).map((element) => element.id)).toEqual(additions)
-    expect(recipes.slice(291).map((recipe) => recipe.id)).toEqual(routes.map((route) => route[3]))
+    const milestoneElements = elements.slice(0, 235)
+    const milestoneRecipes = recipes.slice(0, 311)
+    expect(milestoneElements.slice(225).map((element) => element.id)).toEqual(additions)
+    expect(milestoneRecipes.slice(291).map((recipe) => recipe.id)).toEqual(routes.map((route) => route[3]))
     expect(historicalResearch.records.slice(147, 167).map((record) => record.elementId)).toEqual([...additions, ...backlog])
-    expect(getGraphMetrics(elements, recipes)).toEqual({ total: 235, ingredients: 193, terminal: 42, unused: 0 })
-    expect(eras.map((era) => elements.filter((element) => element.era === era.id).length)).toEqual([43, 58, 58, 28, 48])
-    expect(validateContent(elements, recipes, eras, collections)).toEqual([])
-    for (const id of additions) {
+    expect(getGraphMetrics(milestoneElements, milestoneRecipes)).toEqual({ total: 235, ingredients: 193, terminal: 42, unused: 0 })
+    expect(eras.map((era) => milestoneElements.filter((element) => element.era === era.id).length)).toEqual([43, 58, 58, 28, 48])
+    expect(validateContent(milestoneElements, milestoneRecipes, eras, collections)).toEqual([])
+    for (const { id } of elements.slice(225)) {
       expect(elements.find((element) => element.id === id)?.starter).toBe(false)
       expect(recipes.some((recipe) => recipe.inputs.includes(id))).toBe(true)
     }

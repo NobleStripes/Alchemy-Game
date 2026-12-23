@@ -514,6 +514,333 @@
       "url": "https://www.bmimages.com/preview.asp?image=01613595898",
       "publicationDate": null,
       "verification": { "status": "verified", "checkedOn": "2026-11-23", "accessedUrl": "https://www.bmimages.com/preview.asp?image=01613595898", "accessLevel": "collection-record", "locator": "Image and item fields for clay medium and approximate sixth-century BCE dating; fuller reading of the design is supported by the existing Cartography receipt." }
+    },
+    {
+      "id": "tegel-well-joinery",
+      "title": "Early Neolithic Water Wells Reveal the World's Oldest Wood Architecture",
+      "authors": [
+        "Willy Tegel",
+        "Rengert Elburg",
+        "Dietrich Hakelberg",
+        "Harald Stäuble",
+        "Ulf Büntgen"
+      ],
+      "institution": "PLOS ONE",
+      "sourceType": "peer-reviewed-study",
+      "url": "https://doi.org/10.1371/journal.pone.0051374",
+      "publicationDate": "2012-12-19",
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0051374",
+        "accessLevel": "selected-passages",
+        "locator": "Abstract and Results and Discussion, Figs. 2–5: waterlogged oak in eastern Germany, well A at Altscherbitz, 5099 BCE construction activity inferred from tree rings, adze shaping, notched corners, mortise-and-tenon frames and projecting tenons keyed with wedges. The ring series begins earlier than construction. No global priority or adhesive inferred."
+      }
+    },
+    {
+      "id": "splitstoser-huaca-indigo",
+      "title": "Early pre-Hispanic use of indigo blue in Peru",
+      "authors": [
+        "Jeffrey C. Splitstoser",
+        "Tom D. Dillehay",
+        "Jan Wouters",
+        "Ana Claro"
+      ],
+      "institution": "Science Advances",
+      "sourceType": "peer-reviewed-study",
+      "url": "https://doi.org/10.1126/sciadv.1501623",
+      "publicationDate": "2016-09-14",
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5023320/",
+        "accessLevel": "selected-passages",
+        "locator": "Abstract, Fig. 1, Table 1 (2009.052.01.B&C, level 44, about 6200 cal BP), adjoining discussion of indigo-producing plants and Results: north Peruvian cotton, twining, indigotin and indirubin, five positive samples among eight examined. The age is contextual and the dye components alone cannot distinguish plant genera."
+      }
+    },
+    {
+      "id": "sukenik-timna-dyeing",
+      "title": "Early evidence (late 2nd millennium BCE) of plant-based dyeing of textiles from Timna, Israel",
+      "authors": [
+        "Naama Sukenik",
+        "David Iluz",
+        "Zohar Amar",
+        "Alexander Varvak",
+        "Vanessa Workman",
+        "Orit Shamir",
+        "Erez Ben-Yosef"
+      ],
+      "institution": "PLOS ONE",
+      "sourceType": "peer-reviewed-study",
+      "url": "https://doi.org/10.1371/journal.pone.0179014",
+      "publicationDate": "2017-06-28",
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0179014",
+        "accessLevel": "selected-passages",
+        "locator": "Textile descriptions (Figs. 2, 4), Tables 4–5, Madder and woad discussion and Fig. 12 (IAA 2014–9255): changing weft colors, madder roots, mordants, soluble reduced dye and oxidation on wool, possible woad. Discussion compares Amarna ca. 1350 BCE with late 13th–10th century BCE Timna wool, fine spinning and weaving, and constraints on local cultivation. Process explanation is not a recovered recipe."
+      }
+    },
+    {
+      "id": "bas-ekron-presses",
+      "title": "Image Details: bsba310605500l.jpg (Ekron olive-oil installations)",
+      "authors": [],
+      "institution": "Biblical Archaeology Society, BAS Library",
+      "sourceType": "library-collection",
+      "url": "https://library.biblicalarchaeology.org/images/bsba310605500ljpg/",
+      "publicationDate": null,
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://library.biblicalarchaeology.org/images/bsba310605500ljpg/",
+        "accessLevel": "collection-record",
+        "locator": "Photograph credited to Douglas Guthrie, caption paragraphs 1–3: seventh-century BCE Ekron, 115 installations reported, stone roller and basin flanked by presses, straw baskets and weighted beam reconstruction, separation in storage jars and exports. Photo credit is not an attribution of caption authorship. No output estimate, priority or proposed transmission route adopted."
+      }
+    },
+    {
+      "id": "galili-carmel-olives",
+      "title": "Early production of table olives at a mid-7th millennium BP submerged site off the Carmel coast (Israel)",
+      "authors": [
+        "E. Galili",
+        "D. Langgut",
+        "J. F. Terral",
+        "O. Barazani",
+        "A. Dag",
+        "L. Kolska Horwitz",
+        "I. Ogloblin Ramirez",
+        "B. Rosen",
+        "M. Weinstein-Evron",
+        "S. Chaim",
+        "E. Kremer",
+        "S. Lev-Yadun",
+        "E. Boaretto",
+        "Z. Ben-Barak-Zelas",
+        "A. Fishman"
+      ],
+      "institution": "Scientific Reports",
+      "sourceType": "peer-reviewed-study",
+      "url": "https://doi.org/10.1038/s41598-020-80772-6",
+      "publicationDate": "2021-01-26",
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7838305/",
+        "accessLevel": "selected-passages",
+        "locator": "Abstract, comparison preceding Fig. 5, radiocarbon discussion referring to SI Appendix 3c and comparison with modern mill waste: Kfar Samir assemblage ca. 7000 BP, crushed pits, pulp, pollen, nearby basins and possible strainers. The younger Hishuley Carmel material is interpreted as table olives. Neither a surviving beam press nor a direct date on liquid oil."
+      }
+    },
+    {
+      "id": "pakzad-antikythera-gears",
+      "title": "Improved X-ray computed tomography reconstruction of the largest fragment of the Antikythera Mechanism, an ancient Greek astronomical calculator",
+      "authors": [
+        "Ashkan Pakzad",
+        "Francesco Iacoviello",
+        "Andrew Ramsey",
+        "Robert Speller",
+        "Jennifer Griffiths",
+        "Tony Freeth",
+        "Adam Gibson"
+      ],
+      "institution": "PLOS ONE",
+      "sourceType": "peer-reviewed-study",
+      "url": "https://doi.org/10.1371/journal.pone.0207430",
+      "publicationDate": "2018-11-09",
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0207430",
+        "accessLevel": "selected-passages",
+        "locator": "Abstract and Introduction, opening paragraphs: ancient Greek device roughly 2000 years old, at least 30 bronze gears, lunar phases and eclipses, 82 fragments recovered from a wreck in 1900–01, 2005 imaging and reanalysis of Fragment A. Rounded age only; no precise manufacture year, workshop location or gear-cutting technique."
+      }
+    },
+    {
+      "id": "egizio-kha-folding-cubit",
+      "title": "Folding cubit rod",
+      "authors": [],
+      "institution": "Museo Egizio, Turin",
+      "sourceType": "museum-collection",
+      "url": "https://collezioni.museoegizio.it/en-GB/material/S_8391/",
+      "publicationDate": null,
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://collezioni.museoegizio.it/en-GB/material/S_8391/",
+        "accessLevel": "collection-record",
+        "locator": "Suppl. 8391: title, wood, dimensions 26.3 cm and 52.6 cm, 1425–1353 BCE, Eighteenth Dynasty, Deir el-Medina TT8, Schiaparelli excavation in 1906. The dimensions do not document a particular job."
+      }
+    },
+    {
+      "id": "egizio-kha-royal-cubit",
+      "title": "Royal cubit rod inscribed with the name of pharaoh Amenhotep II",
+      "authors": [],
+      "institution": "Museo Egizio, Turin",
+      "sourceType": "museum-collection",
+      "url": "https://collezioni.museoegizio.it/en-GB/material/S_8647/",
+      "publicationDate": null,
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://collezioni.museoegizio.it/en-GB/material/S_8647/",
+        "accessLevel": "collection-record",
+        "locator": "Suppl. 8647: introductory comparison of the roughly 52 cm standard, Kha's probable working rod and this gilded royal gift with relief text; dimensions, 1425–1353 BCE and Tomb of Kha provenance."
+      }
+    },
+    {
+      "id": "unsw-sippar-survey",
+      "title": "Australian mathematician reveals world's oldest example of applied geometry",
+      "authors": [
+        "Isabelle Dubach"
+      ],
+      "institution": "UNSW Sydney, School of Mathematics and Statistics research news",
+      "sourceType": "archaeology-institution",
+      "url": "https://www.unsw.edu.au/news/2021/08/australian-mathematician-reveals-world-s-oldest-example-of-appli",
+      "publicationDate": "2021-08-04",
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://www.unsw.edu.au/news/2021/08/australian-mathematician-reveals-world-s-oldest-example-of-appli",
+        "accessLevel": "selected-passages",
+        "locator": "Opening interview with Daniel Mansfield on clay plan Si.427, sale and subdivision; Sippar photograph caption (1900–1600 BCE); separate date-palm dispute and 'Creating right angles' example. University account of archaeological research, not the journal paper. The headline's priority claim is not adopted."
+      }
+    },
+    {
+      "id": "ut-mureybet-tokens",
+      "title": "The Invention of Tokens",
+      "authors": [
+        "Denise Schmandt-Besserat"
+      ],
+      "institution": "University of Texas at Austin; Royal Numismatic Society, Tokens, Culture, Connections, Communities, Special Publication 51 (2019)",
+      "sourceType": "archaeology-institution",
+      "url": "https://sites.utexas.edu/dsb/tokens/the-invention-of-tokens/",
+      "publicationDate": null,
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://sites.utexas.edu/dsb/tokens/the-invention-of-tokens/",
+        "accessLevel": "selected-passages",
+        "locator": "Author's chapter text: introduction; 'The appearance of tokens coincided with the cultivation of cereals' (two discs, Mureybet IIIb, Syria, 9000–8700 BC, cereal pollen and grains); 'Tokens coincided with the creation of food reserves' and fig. 2; 'Tokens administered large quantities of cereals' (tentative values inferred from later signs). Storage, commodity assignments and redistribution are the author's interpretations."
+      }
+    },
+    {
+      "id": "mola-walbrook-stylus",
+      "title": "‘I went to Rome and all I got you was this stylus!’ Rare inscribed Roman writing implement discovered beneath Bloomberg’s European HQ goes on display",
+      "authors": [
+        "MOLA team"
+      ],
+      "institution": "Museum of London Archaeology",
+      "sourceType": "archaeology-institution",
+      "url": "https://www.mola.org.uk/discoveries/news/i-went-rome-and-all-i-got-you-was-stylus-rare-inscribed-roman-writing-implement",
+      "publicationDate": "2019-07-28",
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://www.mola.org.uk/discoveries/news/i-went-rome-and-all-i-got-you-was-stylus-rare-inscribed-roman-writing-implement",
+        "accessLevel": "selected-passages",
+        "locator": "Excavation location on the Walbrook, iron tool for wax-filled wooden tablets dated around AD 70, one inscribed example among over 200 styluses, and Roger Tomlin's translation of the gift inscription. No named writer or match to a particular tablet."
+      }
+    },
+    {
+      "id": "mola-bloomberg-tablets",
+      "title": "Archaeological research into Britain’s oldest hand-written documents released",
+      "authors": [
+        "MOLA team"
+      ],
+      "institution": "Museum of London Archaeology",
+      "sourceType": "archaeology-institution",
+      "url": "https://www.mola.org.uk/discoveries/news/archaeological-research-britains-oldest-hand-written-documents-released",
+      "publicationDate": "2016-06-01",
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://www.mola.org.uk/discoveries/news/archaeological-research-britains-oldest-hand-written-documents-released",
+        "accessLevel": "selected-passages",
+        "locator": "Opening paragraphs on Roman London accounts, correspondence and legal uses; collection highlights (financial document dated 8 January AD 57); below film heading on recessed wood, blackened beeswax, stylus scoring, lost wax and overlapping texts. No priority claim taken from headline."
+      }
+    },
+    {
+      "id": "ucl-mery-deed",
+      "title": "The deed of conveyance of Mery UC 32037",
+      "authors": [],
+      "institution": "University College London, Digital Egypt for Universities",
+      "sourceType": "archaeology-institution",
+      "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/lahun/legalmery.html",
+      "publicationDate": null,
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://www.ucl.ac.uk/museums-static/digitalegypt/lahun/legalmery.html",
+        "accessLevel": "selected-passages",
+        "locator": "Legal documents from Lahun: opening description of original papyrus, about 1818 BC; date line separate from eight lines of terms, first and second terms concerning Intef and cancellation of an earlier deed. The year in the document differs from the modern estimated BCE date."
+      }
+    },
+    {
+      "id": "ucl-egyptian-calendar",
+      "title": "The Egyptian - Coptic calendar",
+      "authors": [],
+      "institution": "University College London, Digital Egypt for Universities",
+      "sourceType": "archaeology-institution",
+      "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/calendar.html",
+      "publicationDate": null,
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/calendar.html",
+        "accessLevel": "selected-passages",
+        "locator": "Opening distinction between the ancient 365-day year and the Alexandrian civil year introduced in Egypt in 30–26 BC; table of three groups of four months, five additional days and a sixth in an intercalation. Julian equivalents are not applied to Middle Kingdom documents."
+      }
+    },
+    {
+      "id": "egypt-museum-karnak-clock",
+      "title": "Clepsydra of Karnak – The Oldest Known Water Clock",
+      "authors": [],
+      "institution": "Egypt Museum (independent virtual collection, not the holding museum)",
+      "sourceType": "museum-essay",
+      "url": "https://egypt-museum.com/clepsydra-of-karnak/",
+      "publicationDate": null,
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://egypt-museum.com/clepsydra-of-karnak/",
+        "accessLevel": "selected-passages",
+        "locator": "JE 37525: opening description of carved columns and outlet; water-level reading and seasonal hours; broken vessel and royal vignette; closing identification of calcite, Karnak Temple find in 1904 and reign of Amenhotep III, c. 1391–1353 BC. Secondary illustrated account, not an excavation report or performance test. No priority or perfectly uniform flow claim; update date is not publication date."
+      }
+    },
+    {
+      "id": "getty-roman-mosaics",
+      "title": "Roman Mosaics in the J. Paul Getty Museum",
+      "authors": [
+        "Alexis Belis"
+      ],
+      "institution": "J. Paul Getty Museum",
+      "sourceType": "museum-essay",
+      "url": "https://www.getty.edu/publications/romanmosaics/",
+      "publicationDate": null,
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://www.getty.edu/publications/romanmosaics/",
+        "accessLevel": "selected-passages",
+        "locator": "Opening overview on the materials, placement and dates of the Roman mosaics in the collection; Excavating the Past on architectural contexts."
+      }
+    },
+    {
+      "id": "getty-apolausis",
+      "title": "Roman Mosaics, catalogue 7: Mosaic Floor with Animals",
+      "authors": [
+        "Alexis Belis"
+      ],
+      "institution": "J. Paul Getty Museum",
+      "sourceType": "museum-collection",
+      "url": "https://www.getty.edu/publications/romanmosaics/catalogue/7/",
+      "publicationDate": null,
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-23",
+        "accessedUrl": "https://www.getty.edu/publications/romanmosaics/catalogue/7/",
+        "accessLevel": "collection-record",
+        "locator": "70.AH.96.1–.5: object heading for date and material, Provenance for excavation site, Commentary for colors, borders and animals. Use the pavement date, not the conflicting building chronology."
+      }
     }
   ],
   "records": [
@@ -3642,6 +3969,1574 @@
       "historicalUncertainty": ["The field plan does not establish who commissioned it or exactly how it was used. These surviving clay maps do not settle what earlier maps on perishable surfaces looked like."],
       "gameplaySimplifications": ["The Papyrus and Charcoal route is a symbolic clue, not a description of either tablet. Lenses, compasses and voyages are not prerequisites for mapmaking."],
       "furtherResearch": [{ "question": "How can the scale, labels or measurements in a map help distinguish its subject from its intended use?", "sourceIds": ["penn-nippur-field-map", "bmimages-world-tablet", "whe-babylonian-map"] }]
+    },
+    {
+      "elementId": "plaster",
+      "elementName": "Plaster",
+      "historicalOverview": {
+        "text": "Lime plaster is a workable material that hardens into a durable covering. An early example comes from a surprising setting: at Nahal Ein Gev II in the southern Levant, Natufian people covered burials with lime plaster.",
+        "sourceIds": [
+          "friesem-lime-plaster"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "The lime cycle helps explain how a rock can become a spreadable coating and harden again. Heating limestone produces quicklime. Its reaction with water releases heat and forms slaked lime. As the lime takes up carbon dioxide from air, calcium carbonate forms again.",
+        "sourceIds": [
+          "epa-lime-manufacturing",
+          "waikato-lime-chemical"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "Stone Age placement reflects the Natufian cemetery evidence from about 12,000 years ago. It illustrates knowledge of lime processing in a burial context, rather than dating the adoption of plastered house walls.",
+        "sourceIds": [
+          "friesem-lime-plaster"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "limestone",
+          "relationship": "documented",
+          "category": "material",
+          "explanation": "Limestone supplies calcium carbonate in the lime cycle.",
+          "sourceIds": [
+            "epa-lime-manufacturing"
+          ]
+        },
+        {
+          "elementId": "slaked-lime",
+          "relationship": "documented",
+          "category": "material",
+          "explanation": "Slaked lime reacts with carbon dioxide as a lime covering hardens.",
+          "sourceIds": [
+            "waikato-lime-chemical"
+          ]
+        },
+        {
+          "elementId": "wall",
+          "relationship": "gameplay-abstraction",
+          "explanation": "A wall represents a surface to cover. The early evidence here comes from burials.",
+          "sourceIds": [
+            "friesem-lime-plaster"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "About 12,000 years ago: Natufian burial covering",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "regions": [
+            "Nahal Ein Gev II, southern Levant"
+          ],
+          "sourceIds": [
+            "friesem-lime-plaster"
+          ],
+          "note": "The date describes a cemetery context and its plaster, not the start of architectural plastering."
+        }
+      ],
+      "associatedRegions": [
+        "Nahal Ein Gev II, southern Levant"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "Researchers examined the burial covering with infrared spectroscopy and studied its microscopic structure in soil samples. Together these methods supported identification of high-quality lime plaster.",
+          "evidenceType": "excavated-context",
+          "interpretation": "attested",
+          "sourceIds": [
+            "friesem-lime-plaster"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "The burial covering shows that people could transform rock into a workable material before the large-scale plaster production associated with later farming communities. A cemetery preserves evidence of that skill outside ordinary building work.",
+        "sourceIds": [
+          "friesem-lime-plaster"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "The chemistry explains hardening but cannot recover the makers' intentions or identify the first plastered wall."
+      ],
+      "gameplaySimplifications": [
+        "Slaked Lime and Wall name a binder and a possible surface. They do not describe the burial deposit or provide instructions for handling hot, reactive lime."
+      ],
+      "furtherResearch": [
+        {
+          "question": "How can microscopic structure help distinguish processed lime from naturally deposited carbonate?",
+          "sourceIds": [
+            "friesem-lime-plaster",
+            "waikato-lime-chemical"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "counting-token",
+      "elementName": "Counting Token",
+      "historicalOverview": {
+        "text": "Two small clay discs from the Neolithic settlement of Mureybet in Syria may have helped people keep track of goods. Denise Schmandt-Besserat interprets objects like these as counters, drawing together evidence from cereal cultivation, possible stores and much later accounting signs.",
+        "sourceIds": [
+          "ut-mureybet-tokens"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "People shaped clay into discs, cones and spheres. In the proposed accounting system, a shape and size stood for a particular measure of goods. A group of counters could then stand for several measures without anyone moving the grain itself. The exact values assigned to early shapes remain conjectural.",
+        "sourceIds": [
+          "ut-mureybet-tokens"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "Stone Age placement reflects the Neolithic context of Mureybet level IIIb, about 9000–8700 BCE. The excavated layer dates the discs, not the idea of counting.",
+        "sourceIds": [
+          "ut-mureybet-tokens"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "clay",
+          "relationship": "documented",
+          "explanation": "The study groups the discs with shaped clay objects from early farming settlements.",
+          "sourceIds": [
+            "ut-mureybet-tokens"
+          ]
+        },
+        {
+          "elementId": "storage",
+          "relationship": "documented",
+          "explanation": "The proposed link to stored food rests partly on small partitioned buildings interpreted as granaries.",
+          "sourceIds": [
+            "ut-mureybet-tokens"
+          ]
+        },
+        {
+          "elementId": "crop",
+          "relationship": "documented",
+          "explanation": "The layer containing the discs also produced cereal pollen and charred grains.",
+          "sourceIds": [
+            "ut-mureybet-tokens"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "c. 9000–8700 BCE: Mureybet level IIIb",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "bounds": {
+            "startYear": -9000,
+            "endYear": -8700,
+            "approximate": true
+          },
+          "regions": [
+            "Mureybet, Syria"
+          ],
+          "sourceIds": [
+            "ut-mureybet-tokens"
+          ],
+          "note": "The chapter dates this archaeological level, not a recorded transaction or the invention of numbers."
+        }
+      ],
+      "associatedRegions": [
+        "Mureybet, Syria"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "The reported assemblage consists of two discs. The same level yielded abundant cereal pollen and carbonized grains, including barley and einkorn.",
+          "evidenceType": "excavated-context",
+          "interpretation": "attested",
+          "sourceIds": [
+            "ut-mureybet-tokens"
+          ]
+        },
+        {
+          "text": "A building divided into four small cells with no ground-level door is interpreted as a storehouse. Its presence supports a possible accounting context but does not tell us what either disc represented.",
+          "evidenceType": "interpretation",
+          "interpretation": "hypothesis",
+          "sourceIds": [
+            "ut-mureybet-tokens"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "If the accounting interpretation is right, a handful of objects could carry information about a much larger reserve. People who shared the convention could compare quantities without a written list.",
+        "sourceIds": [
+          "ut-mureybet-tokens"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "The argument works backward from later signs. Similar shapes need not have meant the same thing for thousands of years, and the two discs alone cannot establish a redistribution system."
+      ],
+      "gameplaySimplifications": [
+        "Clay and Storage evoke one proposed use. Storing food does not automatically produce a token system, and tokens need not lead to writing."
+      ],
+      "furtherResearch": [
+        {
+          "question": "Where within the settlement were the discs recovered relative to the proposed storage cells?",
+          "sourceIds": [
+            "ut-mureybet-tokens"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "dye",
+      "elementName": "Dye",
+      "historicalOverview": {
+        "text": "A dye is a coloring substance that fibers can take up. A blue thread may retain traces of that substance for millennia. At Huaca Prieta on Peru's north coast, researchers identified indigo compounds in ancient cotton yarn.",
+        "sourceIds": [
+          "splitstoser-huaca-indigo"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "Several kinds of plants can supply indigo blue. The main blue compound, indigotin, occurs alongside a related compound called indirubin. Dyers can make the colorant soluble in a vat so it can enter fibers. The chemistry of the yarn is easier to identify than the original plant.",
+        "sourceIds": [
+          "splitstoser-huaca-indigo"
+        ]
+      },
+      "agePlacement": {
+        "status": "earlier-precedents",
+        "text": "Bronze Age placement groups dye with textile crafts. The Peruvian evidence comes from a much earlier local Preceramic context; a metal-age label would misdescribe that sequence.",
+        "sourceIds": [
+          "splitstoser-huaca-indigo"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "plant",
+          "relationship": "documented",
+          "category": "material",
+          "explanation": "Several plant genera produce indigo compounds, including likely South American sources for the Huaca Prieta blue.",
+          "sourceIds": [
+            "splitstoser-huaca-indigo"
+          ]
+        },
+        {
+          "elementId": "textile",
+          "relationship": "documented",
+          "category": "cultural",
+          "explanation": "The researchers detected indigo compounds in both twined and woven fabrics.",
+          "sourceIds": [
+            "splitstoser-huaca-indigo"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "About 6,200 calibrated years before present: level 44",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "regions": [
+            "Huaca Prieta, northern coastal Peru"
+          ],
+          "sourceIds": [
+            "splitstoser-huaca-indigo"
+          ],
+          "note": "Table 1 associates this age with the level of a twined sample. It does not date a dye vat."
+        }
+      ],
+      "associatedRegions": [
+        "Huaca Prieta, northern coastal Peru"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "Sample 2009.052.01.B&C yielded both indigotin and indirubin. The investigators identified indigoid dye in five of eight fabrics selected for their blue color.",
+          "evidenceType": "artifact",
+          "interpretation": "attested",
+          "sourceIds": [
+            "splitstoser-huaca-indigo"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "The surviving color connects the history of cotton working to knowledge of local plants. Chemical analysis can recover part of that knowledge even where the workers left no identifiable dye equipment in the sample.",
+        "sourceIds": [
+          "splitstoser-huaca-indigo"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "Indigofera is a candidate, but the chemical signature does not identify a unique plant genus or vat procedure."
+      ],
+      "gameplaySimplifications": [
+        "Plant and Fibre suggest a color source and its intended use. Fibre is not an ingredient for extracting dye."
+      ],
+      "furtherResearch": [
+        {
+          "question": "Why might two samples with similar blue threads yield different chemical results?",
+          "sourceIds": [
+            "splitstoser-huaca-indigo"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "dyeing",
+      "elementName": "Dyeing",
+      "historicalOverview": {
+        "text": "Dyeing is the craft of getting color into fibers and making it stay. Wool textiles recovered at Timna in Israel carry both red from madder and blue from a plant source of indigotin. The colors required different kinds of preparation.",
+        "sourceIds": [
+          "sukenik-timna-dyeing"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "Madder roots supply red colorants. A treatment called a mordant helps them bind to wool. Indigo blue follows another path: the wool takes up a soluble form of the dye and turns blue in air. Weavers could change the color of the crosswise threads to make bands.",
+        "sourceIds": [
+          "sukenik-timna-dyeing"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "Bronze Age placement has a regional parallel in dyed textiles reported from Amarna around 1350 BCE. The Timna study covers later material extending into the Iron Age. Its discussion distinguishes Egyptian linen traditions from the wool found at Timna.",
+        "sourceIds": [
+          "sukenik-timna-dyeing"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "yarn",
+          "relationship": "documented",
+          "category": "manufacturing",
+          "explanation": "Colored crosswise yarns form contrasting bands in the Timna cloth.",
+          "sourceIds": [
+            "sukenik-timna-dyeing"
+          ]
+        },
+        {
+          "elementId": "textile",
+          "relationship": "documented",
+          "category": "cultural",
+          "explanation": "The fabrics preserve skilled spinning and dense weaving alongside evidence of coloring.",
+          "sourceIds": [
+            "sukenik-timna-dyeing"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "Around 1350 BCE: textiles at the Workmen's Village",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "bounds": {
+            "startYear": -1350,
+            "endYear": -1350,
+            "approximate": true
+          },
+          "regions": [
+            "Amarna, Egypt"
+          ],
+          "sourceIds": [
+            "sukenik-timna-dyeing"
+          ],
+          "note": "Egyptian comparison cited in the Timna study, not part of its newly analyzed sample."
+        },
+        {
+          "dateRange": "Late 13th to 10th centuries BCE: dyed wool assemblage",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "regions": [
+            "Timna, Israel"
+          ],
+          "sourceIds": [
+            "sukenik-timna-dyeing"
+          ],
+          "note": "Range for the group of finds, not a single production episode or a date for a local workshop."
+        }
+      ],
+      "associatedRegions": [
+        "Amarna, Egypt",
+        "Timna, Israel"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "Chemical analysis of textile IAA 2014–9255 identified both madder and plant-based indigotin. Its colors link two dyeing techniques in one piece of cloth.",
+          "evidenceType": "artifact",
+          "interpretation": "attested",
+          "sourceIds": [
+            "sukenik-timna-dyeing"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "The Timna bands depended on coordination between color preparation and weaving. The proposed dye plants could not grow at Timna, raising a further question about which materials or finished goods reached the site from elsewhere.",
+        "sourceIds": [
+          "sukenik-timna-dyeing"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "Woad is a likely source of the blue, not a certain identification. Finding the cloth at Timna does not locate the dye bath."
+      ],
+      "gameplaySimplifications": [
+        "Dye and Yarn stand for the craft. Wool could take color before spinning, and different colorants called for different treatments."
+      ],
+      "furtherResearch": [
+        {
+          "question": "What evidence could distinguish imported dyed cloth from wool colored locally with imported materials?",
+          "sourceIds": [
+            "sukenik-timna-dyeing"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "measuring-rod",
+      "elementName": "Measuring Rod",
+      "historicalOverview": {
+        "text": "Two rods buried with Kha at Deir el-Medina embody much the same length but tell different stories. One folds in half. The other bears gold leaf and a royal inscription. Both give physical form to the Egyptian cubit, a standard described in terms of a forearm and the breadth of a hand.",
+        "sourceIds": [
+          "egizio-kha-folding-cubit",
+          "egizio-kha-royal-cubit"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "Kha's wooden folding rod measures 26.3 cm closed and 52.6 cm at full length. Opening it gave the user a fixed length to compare against an object instead of relying on the size of an individual arm. The museum suggests this was the rod Kha took to work.",
+        "sourceIds": [
+          "egizio-kha-folding-cubit",
+          "egizio-kha-royal-cubit"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "The Bronze Age placement draws on these Eighteenth Dynasty objects from New Kingdom Egypt. The tomb assemblage illustrates a standard already in use, not the moment someone chose it.",
+        "sourceIds": [
+          "egizio-kha-folding-cubit",
+          "egizio-kha-royal-cubit"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "timber",
+          "relationship": "documented",
+          "explanation": "Wood forms the body of both rods, even the one covered with gold leaf.",
+          "sourceIds": [
+            "egizio-kha-folding-cubit",
+            "egizio-kha-royal-cubit"
+          ]
+        },
+        {
+          "elementId": "weight-standard",
+          "relationship": "gameplay-abstraction",
+          "explanation": "An agreed length and an agreed mass solve similar problems of comparison, but one cannot calibrate the other.",
+          "sourceIds": []
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "c. 1425–1353 BCE: Kha's two cubit rods",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "bounds": {
+            "startYear": -1425,
+            "endYear": -1353,
+            "approximate": true
+          },
+          "regions": [
+            "Deir el-Medina, Thebes, Egypt"
+          ],
+          "sourceIds": [
+            "egizio-kha-folding-cubit",
+            "egizio-kha-royal-cubit"
+          ],
+          "note": "The museum assigns this range to both objects. Their excavation in 1906 is a separate event."
+        }
+      ],
+      "associatedRegions": [
+        "Deir el-Medina, Thebes, Egypt"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "The folding rod (Suppl. 8391) and the 52.4 cm gilded rod (Suppl. 8647) came from Kha's tomb, TT8. The latter names Amenhotep II and celebrates his military prowess.",
+          "evidenceType": "artifact",
+          "interpretation": "attested",
+          "sourceIds": [
+            "egizio-kha-folding-cubit",
+            "egizio-kha-royal-cubit"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "A portable standard let a worker carry a common measure from place to place. Its familiar shape also made a fitting royal gift: the gilded version turned an instrument of work into a sign of recognition.",
+        "sourceIds": [
+          "egizio-kha-folding-cubit",
+          "egizio-kha-royal-cubit"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "The working role of the folding rod is probable. The burial does not identify a particular construction project or establish how closely all cubits agreed."
+      ],
+      "gameplaySimplifications": [
+        "Reed suggests a straight length and Standardized Weights suggest agreement. Both surviving examples here are wooden, and neither required a weight to set its length."
+      ],
+      "furtherResearch": [
+        {
+          "question": "Do wear patterns on the two rods support the distinction between working tool and ceremonial gift?",
+          "sourceIds": [
+            "egizio-kha-folding-cubit",
+            "egizio-kha-royal-cubit"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "surveying",
+      "elementName": "Surveying",
+      "historicalOverview": {
+        "text": "When only part of a field changes hands, where does the buyer's land end? Daniel Mansfield reads a clay tablet from Sippar, Si.427, as a survey plan recording just such a division. Its geometry helps describe the land involved in a legal transaction.",
+        "sourceIds": [
+          "unsw-sippar-survey"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "Surveyors had to establish new boundaries on the ground and describe the resulting plots. Mansfield proposes that particular sets of lengths helped them form right angles. A modern illustration is a rectangle with sides of three and four units and a diagonal of five; this example explains the check rather than transcribing the field dimensions.",
+        "sourceIds": [
+          "unsw-sippar-survey"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "Bronze Age placement follows the Old Babylonian context assigned to Si.427, roughly 1900–1600 BCE. It places one example of practical geometry in context without dating the beginnings of land measurement.",
+        "sourceIds": [
+          "unsw-sippar-survey"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "field",
+          "relationship": "documented",
+          "explanation": "The plan concerns the subdivision of a field after a partial sale.",
+          "sourceIds": [
+            "unsw-sippar-survey"
+          ]
+        },
+        {
+          "elementId": "geometry",
+          "relationship": "documented",
+          "explanation": "Mansfield interprets the plan in terms of setting perpendicular boundaries using related lengths.",
+          "sourceIds": [
+            "unsw-sippar-survey"
+          ]
+        },
+        {
+          "elementId": "clay-tablet",
+          "relationship": "documented",
+          "explanation": "The survey survives as a plan on clay, not as boundary markers still standing in the field.",
+          "sourceIds": [
+            "unsw-sippar-survey"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "c. 1900–1600 BCE: Old Babylonian field plan Si.427",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "bounds": {
+            "startYear": -1900,
+            "endYear": -1600,
+            "approximate": true
+          },
+          "regions": [
+            "Sippar, present-day Iraq"
+          ],
+          "sourceIds": [
+            "unsw-sippar-survey"
+          ],
+          "note": "Broad period attributed to the tablet, not the year of the sale."
+        }
+      ],
+      "associatedRegions": [
+        "Sippar, present-day Iraq"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "Si.427 is a clay tablet bearing a plan of a subdivided field at Sippar. Its legal and geometric details are discussed together in the university account.",
+          "evidenceType": "artifact",
+          "interpretation": "attested",
+          "sourceIds": [
+            "unsw-sippar-survey"
+          ]
+        },
+        {
+          "text": "The use of particular number triples to lay out right angles is Mansfield's reconstruction of surveying practice from the plan.",
+          "evidenceType": "interpretation",
+          "interpretation": "hypothesis",
+          "sourceIds": [
+            "unsw-sippar-survey"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "A boundary mattered to people who depended on what grew beside it. A separate tablet in the account describes a dispute over valuable date palms and an administrator's decision to send a surveyor.",
+        "sourceIds": [
+          "unsw-sippar-survey"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "The date-palm dispute is not the transaction drawn on Si.427. The university interview does not independently verify the surveyor's tools, sequence of actions or priority over other traditions."
+      ],
+      "gameplaySimplifications": [
+        "Measuring Rod and Field stand for measurement applied to land. The plan does not identify a particular rod, and surveying is more than measuring one side."
+      ],
+      "furtherResearch": [
+        {
+          "question": "Which measurements on Si.427 distinguish a planned right angle from an approximate sketch?",
+          "sourceIds": [
+            "unsw-sippar-survey"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "calendar",
+      "elementName": "Calendar",
+      "historicalOverview": {
+        "text": "A calendar gives an event a place in a shared sequence of days. An Egyptian deed from Lahun opens with a precise address in time: year 37, fourth month of the flood season, day 29. Only then do the terms of the agreement begin.",
+        "sourceIds": [
+          "ucl-mery-deed"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "The Egyptian calendar grouped twelve months into three sets of four and added five days beyond the months. That made a year of 365 days, about a quarter of a day short of a solar year. A later Alexandrian system added another day every fourth year to keep closer pace with the sun.",
+        "sourceIds": [
+          "ucl-egyptian-calendar"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "The Bronze Age association rests on an original Middle Kingdom papyrus dated to about 1818 BCE. The later correction to the length of the year belongs to a different historical setting.",
+        "sourceIds": [
+          "ucl-mery-deed",
+          "ucl-egyptian-calendar"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "writing",
+          "relationship": "documented",
+          "explanation": "The date has its own line above the eight lines of the deed's main text.",
+          "sourceIds": [
+            "ucl-mery-deed"
+          ]
+        },
+        {
+          "elementId": "papyrus",
+          "relationship": "documented",
+          "explanation": "Mery's legal document survives on papyrus, a material carrier of the date rather than the calendar itself.",
+          "sourceIds": [
+            "ucl-mery-deed"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "c. 1818 BCE: deed of Mery",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "regions": [
+            "Lahun, Egypt"
+          ],
+          "sourceIds": [
+            "ucl-mery-deed"
+          ],
+          "note": "The modern estimate for UC 32037 is approximate even though the scribe specified a day."
+        },
+        {
+          "dateRange": "c. 30–26 BCE: Alexandrian civil year in Egypt",
+          "dateType": "regional-development",
+          "precision": "approximate",
+          "bounds": {
+            "startYear": -30,
+            "endYear": -26,
+            "approximate": true
+          },
+          "regions": [
+            "Egypt"
+          ],
+          "sourceIds": [
+            "ucl-egyptian-calendar"
+          ],
+          "note": "UCL's range for the later civil system with a four-year correction; not the beginning of Egyptian calendars."
+        }
+      ],
+      "associatedRegions": [
+        "Lahun, Egypt",
+        "Egypt"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "Papyrus UC 32037 preserves Mery's request that his son Intef take over his temple post and support him in old age. The text also cancels a previous deed, giving the sequence of documents practical importance.",
+          "evidenceType": "textual-evidence",
+          "interpretation": "attested",
+          "sourceIds": [
+            "ucl-mery-deed"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "A date could distinguish successive arrangements within a family. Over longer intervals, the difference between a counted year and the solar year posed another problem: seasonal names could gradually slip out of step with the seasons.",
+        "sourceIds": [
+          "ucl-mery-deed",
+          "ucl-egyptian-calendar"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "A date naming the flood season does not report actual water levels. The later table of Julian equivalents cannot simply be projected back onto Mery's deed."
+      ],
+      "gameplaySimplifications": [
+        "Writing and Crop evoke a written date and a seasonal cycle. The evidence here concerns a legal agreement, not a harvest prediction or a requirement that all calendars be written."
+      ],
+      "furtherResearch": [
+        {
+          "question": "How do historians connect a document's numbered year to an approximate date in BCE?",
+          "sourceIds": [
+            "ucl-mery-deed"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "water-clock",
+      "elementName": "Water Clock",
+      "historicalOverview": {
+        "text": "Inside a stone vessel from Karnak, rows of small hollows marked the hours of the night. Only one opening needed to let water escape. As the level dropped, an observer could follow the passing hours without watching the stars.",
+        "sourceIds": [
+          "egypt-museum-karnak-clock"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "The calcite vessel has twelve columns of eleven carved depressions. Water drained through a small outlet at the bottom, emerging beneath a seated baboon. The observer compared the surface of the remaining water with a nearby mark. The length of an hour depended on the season because each night was divided into twelve parts.",
+        "sourceIds": [
+          "egypt-museum-karnak-clock"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "The Bronze Age placement follows the New Kingdom example associated with Amenhotep III at Karnak Temple. Its royal imagery helps assign this vessel to a reign rather than date the invention of water clocks.",
+        "sourceIds": [
+          "egypt-museum-karnak-clock"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "sundial",
+          "relationship": "documented",
+          "explanation": "A sundial uses a shadow cast by the sun. The changing water level offers a different signal that can be read at night.",
+          "sourceIds": [
+            "egypt-museum-karnak-clock",
+            "vitruvius-sundials"
+          ]
+        },
+        {
+          "elementId": "pottery",
+          "relationship": "gameplay-abstraction",
+          "explanation": "A pot suggests the shape of a vessel, but the Karnak example is carved stone.",
+          "sourceIds": []
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "c. 1391–1353 BCE: reign associated with the Karnak clock",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "bounds": {
+            "startYear": -1391,
+            "endYear": -1353,
+            "approximate": true
+          },
+          "regions": [
+            "Karnak Temple, Egypt"
+          ],
+          "sourceIds": [
+            "egypt-museum-karnak-clock"
+          ],
+          "note": "Reign range used by the illustrated account, not a precise manufacturing date. The fragments were found in 1904."
+        }
+      ],
+      "associatedRegions": [
+        "Karnak Temple, Egypt"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "The account identifies the fragmentary find as JE 37525. Alongside the carved marks inside, the exterior preserves a representation of Amenhotep III and figures associated with the months.",
+          "evidenceType": "artifact",
+          "interpretation": "attested",
+          "sourceIds": [
+            "egypt-museum-karnak-clock"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "The clock made a stretch of darkness measurable even when clouds hid the stars. Its seasonal divisions also remind us that calling two intervals an hour did not necessarily make them equal in duration.",
+        "sourceIds": [
+          "egypt-museum-karnak-clock"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "The illustrated account describes how the clock was meant to work. The marks alone cannot establish how evenly it drained or how closely it tracked an entire night."
+      ],
+      "gameplaySimplifications": [
+        "Pottery suggests a container and Water supplies the flow. The surviving Karnak vessel is calcite, not pottery."
+      ],
+      "furtherResearch": [
+        {
+          "question": "How accurately would a reconstruction reproduce the seasonal night hours indicated by the carved scales?",
+          "sourceIds": [
+            "egypt-museum-karnak-clock"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "joinery",
+      "elementName": "Joinery",
+      "historicalOverview": {
+        "text": "Joinery holds pieces of timber together by giving their meeting surfaces complementary shapes. Waterlogged wells in eastern Germany preserve two solutions in a single structure: notched corners for the sides and fitted frames beneath them.",
+        "sourceIds": [
+          "tegel-well-joinery"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "Carpenters shaped split oak with adzes. In the base of the Altscherbitz well, a projecting tongue called a tenon passed through a matching opening, the mortise. A wooden wedge fitted through a hole in the exposed end, keeping the tongue from slipping back.",
+        "sourceIds": [
+          "tegel-well-joinery"
+        ]
+      },
+      "agePlacement": {
+        "status": "earlier-precedents",
+        "text": "The Iron Age groups this craft with the game's saw and other workshop tools. Neolithic builders had already made intricate joints with stone tools thousands of years earlier.",
+        "sourceIds": [
+          "tegel-well-joinery"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "timber",
+          "relationship": "documented",
+          "category": "material",
+          "explanation": "Split oak supplied the walls and frames of the wells.",
+          "sourceIds": [
+            "tegel-well-joinery"
+          ]
+        },
+        {
+          "elementId": "wedge",
+          "relationship": "documented",
+          "category": "technological",
+          "explanation": "A wedge could lock a projecting tenon in place as well as help split a log.",
+          "sourceIds": [
+            "tegel-well-joinery"
+          ]
+        },
+        {
+          "elementId": "adze",
+          "relationship": "documented",
+          "category": "manufacturing",
+          "explanation": "Tool marks help reconstruct how the carpenters trimmed the boards.",
+          "sourceIds": [
+            "tegel-well-joinery"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "5099 BCE: construction activity at well A",
+          "dateType": "dated-evidence",
+          "precision": "year-resolved",
+          "bounds": {
+            "startYear": -5099,
+            "endYear": -5099,
+            "approximate": false
+          },
+          "regions": [
+            "Altscherbitz, eastern Germany"
+          ],
+          "sourceIds": [
+            "tegel-well-joinery"
+          ],
+          "note": "Tree rings date timber felling associated with construction, not the day each joint was cut."
+        }
+      ],
+      "associatedRegions": [
+        "Altscherbitz, eastern Germany"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "The oak frame at well A preserves the projecting ends, holes and wooden keys together. Other timbers show how notches interlocked at the corners of the lining.",
+          "evidenceType": "artifact",
+          "interpretation": "attested",
+          "sourceIds": [
+            "tegel-well-joinery"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "The carpenters could build a large, stable lining from individual boards. The different joints above and below show that they chose a connection to suit its place in the structure.",
+        "sourceIds": [
+          "tegel-well-joinery"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "Waterlogging preserved wood that often decays elsewhere. These wells cannot date the beginnings of joinery."
+      ],
+      "gameplaySimplifications": [
+        "Saw and Adhesive suggest shaping and fastening. Neither is required by the keyed joint described here."
+      ],
+      "furtherResearch": [
+        {
+          "question": "How can a tool mark and a tree ring answer different questions about the same board?",
+          "sourceIds": [
+            "tegel-well-joinery"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "oil-press",
+      "elementName": "Oil Press",
+      "historicalOverview": {
+        "text": "An oil press applies pressure to crushed fruit to recover liquid from the pulp. At Ekron, presses stood beside large stone basins. Their arrangement preserves a distinction that a single machine name can obscure: crushing and pressing were separate jobs.",
+        "sourceIds": [
+          "bas-ekron-presses"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "In the reconstruction of an Ekron workshop, a stone roller crushed the olives in a basin. Workers transferred the remaining pulp to straw baskets on the presses. A weighted wooden beam compressed the baskets, and workers collected the liquid for separation in jars.",
+        "sourceIds": [
+          "bas-ekron-presses"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "The Iron Age setting follows the seventh-century BCE concentration of equipment at Ekron. Evidence of much earlier oil extraction at Kfar Samir does not establish that those workers used the same weighted beam design.",
+        "sourceIds": [
+          "bas-ekron-presses",
+          "galili-carmel-olives"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "basket",
+          "relationship": "documented",
+          "category": "manufacturing",
+          "explanation": "Straw baskets held the pulp under the beam while liquid escaped.",
+          "sourceIds": [
+            "bas-ekron-presses"
+          ]
+        },
+        {
+          "elementId": "lever",
+          "relationship": "documented",
+          "category": "technological",
+          "explanation": "The weighted wooden beam provided leverage for pressing the baskets.",
+          "sourceIds": [
+            "bas-ekron-presses"
+          ]
+        },
+        {
+          "elementId": "grinding-stone",
+          "relationship": "gameplay-abstraction",
+          "explanation": "The clue represents crushing in a basin with a roller, not the use of a grain grinder as a press.",
+          "sourceIds": [
+            "bas-ekron-presses"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "Seventh century BCE: Ekron oil workshops",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "bounds": {
+            "startYear": -700,
+            "endYear": -601,
+            "approximate": true
+          },
+          "regions": [
+            "Ekron, southern Levant"
+          ],
+          "sourceIds": [
+            "bas-ekron-presses"
+          ],
+          "note": "Date of a regional production center, not the invention of mechanical pressing."
+        }
+      ],
+      "associatedRegions": [
+        "Ekron, southern Levant",
+        "Kfar Samir, Carmel coast of Israel"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "The BAS photograph and caption identify the basin, flanking press stones and weights. The caption reports 115 installations and reconstructs how workers used the equipment.",
+          "evidenceType": "excavated-context",
+          "interpretation": "attested",
+          "sourceIds": [
+            "bas-ekron-presses"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "Repeating the same arrangement across many installations let Ekron concentrate fruit processing on a large scale. The presses were part of a larger operation that also needed baskets, jars and workers to move the pulp.",
+        "sourceIds": [
+          "bas-ekron-presses"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "A count of installations cannot establish how many ran together or the quantity of oil produced in a particular harvest."
+      ],
+      "gameplaySimplifications": [
+        "Lever and Grinding Stone combine two stages of production into one clue and omit the baskets, supporting stones and collection vessels."
+      ],
+      "furtherResearch": [
+        {
+          "question": "Which parts of the pressing sequence can be inferred from the positions of the stone fittings alone?",
+          "sourceIds": [
+            "bas-ekron-presses"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "olive-oil",
+      "elementName": "Olive Oil",
+      "historicalOverview": {
+        "text": "Olive oil is the oily part of the liquid released from crushed olives. On the Carmel coast of Israel, the remains of the fruit offer a way to study extraction long after the oil itself has disappeared.",
+        "sourceIds": [
+          "galili-carmel-olives",
+          "bas-ekron-presses"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "Crushing opens the fruit and releases some oil. Pressing the remaining pulp can recover more liquid, but it still contains water. At Ekron, storage jars gave the oil a place to separate from the watery portion before use or shipment.",
+        "sourceIds": [
+          "bas-ekron-presses"
+        ]
+      },
+      "agePlacement": {
+        "status": "earlier-precedents",
+        "text": "Iron Age placement pairs the product with the large workshops of Ekron. Waste at Kfar Samir points to oil extraction thousands of years before those installations, without requiring an identical press.",
+        "sourceIds": [
+          "galili-carmel-olives",
+          "bas-ekron-presses"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "storage",
+          "relationship": "documented",
+          "category": "manufacturing",
+          "explanation": "A storage jar could serve in separation as well as hold the resulting oil.",
+          "sourceIds": [
+            "bas-ekron-presses"
+          ]
+        },
+        {
+          "elementId": "trade",
+          "relationship": "documented",
+          "category": "economic",
+          "explanation": "The BAS account identifies oil as an export of Ekron.",
+          "sourceIds": [
+            "bas-ekron-presses"
+          ]
+        },
+        {
+          "elementId": "crop",
+          "relationship": "gameplay-abstraction",
+          "explanation": "The crop token means olives specifically and leaves the status of the ancient trees open.",
+          "sourceIds": [
+            "galili-carmel-olives"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "About 7,000 years before present: Kfar Samir processing waste",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "regions": [
+            "Kfar Samir, Carmel coast of Israel"
+          ],
+          "sourceIds": [
+            "galili-carmel-olives"
+          ],
+          "note": "Radiocarbon chronology of the assemblage interpreted as extraction waste, not a direct date on oil."
+        },
+        {
+          "dateRange": "Seventh century BCE: large-scale processing at Ekron",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "bounds": {
+            "startYear": -700,
+            "endYear": -601,
+            "approximate": true
+          },
+          "regions": [
+            "Ekron, southern Levant"
+          ],
+          "sourceIds": [
+            "bas-ekron-presses"
+          ],
+          "note": "Later regional example of pressing and separation, not evidence of continuous production between the two sites."
+        }
+      ],
+      "associatedRegions": [
+        "Kfar Samir, Carmel coast of Israel",
+        "Hishuley Carmel, Israel",
+        "Ekron, southern Levant"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "A pit at Kfar Samir held crushed olive stones and pulp. Nearby stone basins and woven objects from another pit add context to the deposit.",
+          "evidenceType": "excavated-context",
+          "interpretation": "attested",
+          "sourceIds": [
+            "galili-carmel-olives"
+          ]
+        },
+        {
+          "text": "The researchers compared fragmentation and pollen with modern mill waste. They favor oil extraction at Kfar Samir and preparation of olives for eating at Hishuley Carmel.",
+          "evidenceType": "interpretation",
+          "interpretation": "hypothesis",
+          "sourceIds": [
+            "galili-carmel-olives"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "The same fruit could supply two different products. Distinguishing table olives from oil by their discarded remains helps reveal food-processing choices, while Ekron shows how a separated liquid became an export.",
+        "sourceIds": [
+          "galili-carmel-olives",
+          "bas-ekron-presses"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "Broken olive stones alone cannot establish extraction. The interpretation depends on their abundance, associated pollen and comparison with other deposits."
+      ],
+      "gameplaySimplifications": [
+        "Oil Press and Crop select one route from olives to oil. The clue skips crushing, collection and separation and does not apply to every crop."
+      ],
+      "furtherResearch": [
+        {
+          "question": "Why compare pollen as well as broken olive stones when identifying ancient mill waste?",
+          "sourceIds": [
+            "galili-carmel-olives"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "stylus",
+      "elementName": "Stylus",
+      "historicalOverview": {
+        "text": "A stylus for wax makes a line by pressing into a soft surface. In Roman London, archaeologists found an iron example that carried writing of its own: a gift inscription joking about the sender's empty purse. Wax boards themselves have a much earlier history in Mesopotamia.",
+        "sourceIds": [
+          "mola-walbrook-stylus",
+          "oracc-writing-media"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "Roman writers drew the point through blackened beeswax in a recessed wooden tablet. Sometimes the tip went deep enough to score the wood. Reusing the tablet left overlapping traces that researchers now examine under angled light and magnification.",
+        "sourceIds": [
+          "mola-bloomberg-tablets",
+          "mola-walbrook-stylus"
+        ]
+      },
+      "agePlacement": {
+        "status": "earlier-precedents",
+        "text": "Iron Age placement groups the stylus with the Assyrian wax-board tradition. References to boards reach back to the late third millennium BCE, while the specific iron writing tool described here is later, from Roman Britain. A board is not evidence for the material of its stylus.",
+        "sourceIds": [
+          "oracc-writing-media",
+          "mola-walbrook-stylus"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "wax-tablet",
+          "relationship": "documented",
+          "explanation": "The London styluses were tools for marking wax set into wood.",
+          "sourceIds": [
+            "mola-walbrook-stylus",
+            "mola-bloomberg-tablets"
+          ]
+        },
+        {
+          "elementId": "writing",
+          "relationship": "documented",
+          "explanation": "Tablets from the excavation preserve traces of financial records and practice letters as well as other texts.",
+          "sourceIds": [
+            "mola-bloomberg-tablets"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "Possibly 612 BCE: deposition of Assyrian writing boards",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "regions": [
+            "Kalhu (Nimrud), Assyria"
+          ],
+          "sourceIds": [
+            "oracc-writing-media"
+          ],
+          "note": "Possible context for the writing surface only, not a date for the London stylus or an associated metal point."
+        },
+        {
+          "dateRange": "c. 70 CE: inscribed iron stylus",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "regions": [
+            "Walbrook, London, Britain"
+          ],
+          "sourceIds": [
+            "mola-walbrook-stylus"
+          ],
+          "note": "MOLA's estimate for a particular excavated tool, not a date for the invention of writing in wax."
+        }
+      ],
+      "associatedRegions": [
+        "Kalhu (Nimrud), Assyria",
+        "Walbrook, London, Britain"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "Among more than 200 styluses recovered from the Bloomberg site in London, the excavation team reports just one with an inscription. The message presents the pointed object as a modest gift.",
+          "evidenceType": "artifact",
+          "interpretation": "attested",
+          "sourceIds": [
+            "mola-walbrook-stylus"
+          ]
+        },
+        {
+          "text": "The wax was gone from the site's writing tablets. Incisions in the wood sometimes preserved several layers of text instead.",
+          "evidenceType": "artifact",
+          "interpretation": "attested",
+          "sourceIds": [
+            "mola-bloomberg-tablets"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "A reusable writing surface served everyday needs from correspondence to legal agreements. The unexpected survival of marks beneath the wax lets readers recover some of those transactions long after the intended surface disappeared.",
+        "sourceIds": [
+          "mola-bloomberg-tablets"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "No surviving message on a tablet is assigned here to the inscribed stylus. The marks in wood preserve only strokes that penetrated the wax."
+      ],
+      "gameplaySimplifications": [
+        "Iron and Wax Tablet evoke the London writing tool and its use. The tablet is not a raw material, and not all styluses were made of iron."
+      ],
+      "furtherResearch": [
+        {
+          "question": "How do readers separate strokes from successive uses of the same writing board?",
+          "sourceIds": [
+            "mola-bloomberg-tablets"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "gear",
+      "elementName": "Gear",
+      "historicalOverview": {
+        "text": "A gear is a toothed wheel that transfers rotation as its teeth engage those of another part. A Roman account of grain milling and a Greek astronomical instrument show how the same idea could move a heavy stone or track celestial cycles.",
+        "sourceIds": [
+          "vitruvius-watermills",
+          "pakzad-antikythera-gears"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "In the watermill described by Vitruvius, a vertical toothed drum turned with the waterwheel axle. Its teeth engaged a larger horizontal wheel. The second wheel turned a shaft connected to the millstone, redirecting the rotation to the grinding surface.",
+        "sourceIds": [
+          "vitruvius-watermills"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "Classical Antiquity placement draws on Greek and Roman examples. The imaging study describes the Antikythera mechanism as roughly two thousand years old. That rounded age dates a sophisticated application rather than the invention of gears.",
+        "sourceIds": [
+          "pakzad-antikythera-gears",
+          "vitruvius-watermills"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "watermill",
+          "relationship": "documented",
+          "category": "technological",
+          "explanation": "The gears in the Roman description transmit waterwheel motion to a millstone.",
+          "sourceIds": [
+            "vitruvius-watermills"
+          ]
+        },
+        {
+          "elementId": "mathematical-astronomy",
+          "relationship": "documented",
+          "category": "intellectual",
+          "explanation": "The Greek calculator used bronze gearing to represent cycles including lunar phases.",
+          "sourceIds": [
+            "pakzad-antikythera-gears"
+          ]
+        },
+        {
+          "elementId": "lathe",
+          "relationship": "gameplay-abstraction",
+          "explanation": "A lathe suggests accurate rotary work, not an identified tool for making the surviving teeth.",
+          "sourceIds": []
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "About 2,000 years ago: Antikythera mechanism",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "regions": [
+            "Ancient Greek Mediterranean"
+          ],
+          "sourceIds": [
+            "pakzad-antikythera-gears"
+          ],
+          "note": "Rounded age in the imaging study. Recovery in 1900–1901 and scanning in 2005 are modern events."
+        }
+      ],
+      "associatedRegions": [
+        "Ancient Greek Mediterranean",
+        "Roman Mediterranean"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "The Antikythera mechanism survives in 82 fragments. X-ray imaging revealed gearing and inscriptions obscured by corrosion and deposits; the researchers describe at least 30 bronze gears.",
+          "evidenceType": "artifact",
+          "interpretation": "attested",
+          "sourceIds": [
+            "pakzad-antikythera-gears"
+          ]
+        },
+        {
+          "text": "Vitruvius, Book X.5.2, describes teeth engaging across two differently oriented wheels. The passage records a design rather than an excavated set of mill gears.",
+          "evidenceType": "textual-evidence",
+          "interpretation": "attested",
+          "sourceIds": [
+            "vitruvius-watermills"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "In a mill, gearing directs power where the work happens. In an astronomical calculator, the linked movements themselves carry information, making recurring events such as lunar phases accessible through a mechanical model.",
+        "sourceIds": [
+          "vitruvius-watermills",
+          "pakzad-antikythera-gears"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "Neither the corroded mechanism nor the mill description establishes a first inventor or a shared manufacturing procedure."
+      ],
+      "gameplaySimplifications": [
+        "Wheel and Lathe evoke rotary craftsmanship. Turning a wheel does not by itself produce teeth that fit a second wheel."
+      ],
+      "furtherResearch": [
+        {
+          "question": "How do inscriptions and X-ray images complement each other when reconstructing a geared calculator?",
+          "sourceIds": [
+            "pakzad-antikythera-gears"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "tessera",
+      "elementName": "Tessera",
+      "historicalOverview": {
+        "text": "Look closely at a Roman mosaic and a continuous line breaks up into separate pieces. Each piece is a tessera. The Getty collection includes work in stone and glass. In the animal pavement from a bath near Antioch the pieces are stone, even where a band of contrasting colors seems to shimmer.",
+        "sourceIds": [
+          "getty-roman-mosaics",
+          "getty-apolausis"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "Mosaic workers set small pieces beside one another on floors or walls. On the Antioch floor, alternating squares of different colors form rays around a central animal. Changing the order of the colors changes the pattern without requiring a different kind of material.",
+        "sourceIds": [
+          "getty-roman-mosaics",
+          "getty-apolausis"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "Classical Antiquity places the unit beside a late Roman example. The date belongs to the assembled pavement, not to the first use of small stones in decoration.",
+        "sourceIds": [
+          "getty-apolausis"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "glass",
+          "relationship": "documented",
+          "category": "material",
+          "explanation": "Glass was an alternative to stone in Roman mosaic work.",
+          "sourceIds": [
+            "getty-roman-mosaics"
+          ]
+        },
+        {
+          "elementId": "mosaic",
+          "relationship": "documented",
+          "explanation": "The individual pieces form borders, figures and fields of pattern.",
+          "sourceIds": [
+            "getty-apolausis"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "c. 400 CE: stone units in the animal pavement",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "regions": [
+            "Antioch, Roman Syria"
+          ],
+          "note": "The museum dates the floor as a whole, not each individual stone.",
+          "sourceIds": [
+            "getty-apolausis"
+          ]
+        }
+      ],
+      "associatedRegions": [
+        "Antioch, Roman Syria"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "The Getty identifies the material of floor 70.AH.96.1–.5 as stone tesserae.",
+          "evidenceType": "artifact",
+          "interpretation": "attested",
+          "sourceIds": [
+            "getty-apolausis"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "The unit connects the scale of a hand placing one stone to the scale of an entire room. Repetition can make a border, while a change of color within that border can pick out an animal.",
+        "sourceIds": [
+          "getty-apolausis"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "The material description does not tell us which tools prepared the pieces or how many workers placed them."
+      ],
+      "gameplaySimplifications": [
+        "Glass and Iron Chisel suggest shaping a piece, not a documented tool kit for the stone floor. The masonry route emphasizes the other material."
+      ],
+      "furtherResearch": [
+        {
+          "question": "Where do changes in color rather than changes in outline create movement in the Antioch pavement?",
+          "sourceIds": [
+            "getty-apolausis"
+          ]
+        }
+      ]
+    },
+    {
+      "elementId": "mosaic",
+      "elementName": "Mosaic",
+      "historicalOverview": {
+        "text": "Near ancient Antioch, in what is now Türkiye, excavators uncovered a bath known as the Bath of Apolausis. Its animal pavement sets three pictures among geometric bands. A long-eared animal eating grapes occupies the middle, with birds to either side. The picture and the surface underfoot were one work.",
+        "sourceIds": [
+          "getty-apolausis"
+        ]
+      },
+      "manufactureOrUse": {
+        "text": "The makers arranged stone tesserae in contrasting bands. A twisting border surrounds the birds; rays of colored squares draw attention to the central picture. The same technique that builds a recognizable animal can fill a much wider area with repeated shapes.",
+        "sourceIds": [
+          "getty-apolausis"
+        ]
+      },
+      "agePlacement": {
+        "status": "regional-gameplay-placement",
+        "text": "The Roman pavement belongs to late antiquity and fits the regional Classical chapter. Its date cannot be used to assign an origin to mosaic work elsewhere.",
+        "sourceIds": [
+          "getty-apolausis"
+        ]
+      },
+      "relatedDiscoveries": [
+        {
+          "elementId": "tessera",
+          "relationship": "documented",
+          "category": "material",
+          "explanation": "The animal pavement is made of many separate stone pieces.",
+          "sourceIds": [
+            "getty-apolausis"
+          ]
+        },
+        {
+          "elementId": "public-bath",
+          "relationship": "gameplay-abstraction",
+          "explanation": "A bath is a setting for this floor; its decoration does not tell us who could enter.",
+          "sourceIds": [
+            "getty-apolausis"
+          ]
+        }
+      ],
+      "approximateDates": [
+        {
+          "dateRange": "c. 400 CE: Mosaic Floor with Animals",
+          "dateType": "dated-evidence",
+          "precision": "approximate",
+          "regions": [
+            "Antioch, Roman Syria"
+          ],
+          "note": "Catalogue attribution for the pavement, not a construction date for the bath.",
+          "sourceIds": [
+            "getty-apolausis"
+          ]
+        }
+      ],
+      "associatedRegions": [
+        "Antioch, Roman Syria"
+      ],
+      "archaeologicalEvidence": [
+        {
+          "text": "The bath was excavated in 1938 near Antioch. Its surviving animal floor combines geometric fields and three figured panels.",
+          "evidenceType": "excavated-context",
+          "interpretation": "attested",
+          "sourceIds": [
+            "getty-apolausis"
+          ]
+        }
+      ],
+      "historicalSignificance": {
+        "text": "A museum visitor may study this pavement like a framed picture. Knowing its original setting changes the question: how would the designs have looked to someone walking through a bath rather than facing a wall?",
+        "sourceIds": [
+          "getty-apolausis"
+        ]
+      },
+      "independentDevelopments": [],
+      "historicalUncertainty": [
+        "The central animal is described as a hare or rabbit. Neither that choice nor a single intended meaning for the scene is certain."
+      ],
+      "gameplaySimplifications": [
+        "Tessera and Art represent many pieces, planning and the work of setting the floor. The bath connection is an invitation to interpret evidence."
+      ],
+      "furtherResearch": [
+        {
+          "question": "How does the pattern framing the central animal differ from the borders around the birds?",
+          "sourceIds": [
+            "getty-apolausis"
+          ]
+        }
+      ]
     }
   ]
 }

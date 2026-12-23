@@ -2,9 +2,9 @@
 
 ## Current base-only merge verification
 
-The suite also passes after the everyday-craft expansion to **235 discoveries
-and 311 formulas**. Its fixtures derive all current core IDs, so downloaded
-backups include the ten new discoveries and twenty new recipes while preserving
+The suite passes after the expansion to **250 discoveries
+and 341 formulas**. Its fixtures derive all current core IDs, so downloaded
+backups include the 15 new discoveries and 30 new recipes while preserving
 inactive archive records. No activation behavior has returned.
 
 The browser suite has been reconciled with the DLC rollback. It no longer

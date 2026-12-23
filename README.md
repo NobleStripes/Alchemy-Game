@@ -1,14 +1,14 @@
 # The Unwritten Atlas
 
-An original combination-discovery game with **235 elements and 311 recipes across five gameplay ages**, a two-slot worktable, an inspectable Guide, and locally saved progress.
+An original combination-discovery game with **250 elements and 341 recipes across five gameplay ages**, a two-slot worktable, an inspectable Guide, and locally saved progress.
 
 <!-- catalog-stats:start -->
 
 | Metric | Count |
 |---|---:|
-| Elements | 235 |
-| Recipes | 311 |
-| Historical entries | 182 |
+| Elements | 250 |
+| Recipes | 341 |
+| Historical entries | 197 |
 | Missing histories | 53 |
 
 <!-- catalog-stats:end -->
@@ -22,11 +22,11 @@ The persistent header switches between **Play** (the default), **Atlas** (Histor
 
 The element shelf groups discoveries into collapsible era drawers with discovered/total counts. **Terminal** means no authored recipe uses the element as an ingredient; **Exhausted for now** means all its outgoing formulas in unlocked ages have been performed. New ages can expose new uses. Optional **Hide Mastered** hides both without disabling selection or history. Search temporarily reveals matches across all discovered elements and filters. The game remembers your shelf preferences.
 
-Origins is an undated, symbolic gameplay prologue. Its four starting essences draw on documented Greek elemental philosophy, not modern chemistry; the combination mechanics are symbolic. Stone, Bronze, and Iron Age pages organize gameplay, not a universal historical timeline. Classical Antiquity is Age V, a regional chapter that unlocks after all four Iron Age landmarks. Its approximate **800 BCE–500 CE** gameplay frame covers overlapping Mediterranean histories, not a universal period or a necessary stage in every society's history; earlier precedents keep their own dates. Its 48 discoveries explore civic spaces, philosophical schools, architecture, commerce, scholarship, administration, water power and natural-history inquiry, with regional comparisons. The Guide's **About Classical Antiquity** disclosure introduces this scope and its limitations. All 41 expansion discoveries are optional even for the unchanged Age V completion target. Existing Scroll, Coin, and Aqueduct discoveries keep their earlier ages and recipes.
+Origins is an undated, symbolic gameplay prologue. Its four starting essences draw on documented Greek elemental philosophy, not modern chemistry; the combination mechanics are symbolic. Stone, Bronze, and Iron Age pages organize gameplay, not a universal historical timeline. Classical Antiquity is Age V, a regional chapter that unlocks after all four Iron Age landmarks. Its approximate **800 BCE–500 CE** gameplay frame covers overlapping Mediterranean histories, not a universal period or a necessary stage in every society's history; earlier precedents keep their own dates. Its 51 discoveries explore civic spaces, philosophical schools, architecture, commerce, scholarship, administration, water power and natural-history inquiry, with regional comparisons. The Guide's **About Classical Antiquity** disclosure introduces this scope and its limitations. All 56 expansion discoveries are optional even for the unchanged Age V completion target. Existing Scroll, Coin, and Aqueduct discoveries keep their earlier ages and recipes.
 
 Empedocles' fifth-century BCE roots and Aristotle's fourth-century BCE elemental qualities provide the [historical foundation](docs/historical-interpretation.md#classical-elements-historical-theory-symbolic-gameplay). This inspiration does not place Greek philosophy before prehistoric humanity. All four starting elements have immediately accessible, sourced Atlas histories.
 
-Historical explanations are free; **Insight reveals recipe leads, never factual information**. The core Atlas has **182 researched entries** and **190 verified sources plus two pending leads**. Natural-history coverage includes Clay, Rock, Sand, Limestone, ores, Salt, Bone, Tree, Timber, Soil, Mud, Sea and five water/weather phenomena. Water's philosophical history also distinguishes the modern water cycle. Natural formation is distinguished from human manufacture; flint and obsidian remain examples under Rock, not new elements. Citizenship distinguishes political membership from residence and equal participation, without treating Greek and Roman institutions as interchangeable. Intellectual histories compare Greek, Mesopotamian, Egyptian, Indian and Chinese examples without equating ancient inquiry with modern science. Fossil and Bird link to optional historical inquiry; the disputed griffin proposal is not established history. Four optional core Age V collections and four isolated labs cover civic life, engineering, commerce, and inquiry.
+Historical explanations are free; **Insight reveals recipe leads, never factual information**. The core Atlas has **197 researched entries** and **207 verified sources plus two pending leads**. The latest 15 discoveries each have a dedicated Knowledge Card, bringing the total to 36. Natural-history coverage includes Clay, Rock, Sand, Limestone, ores, Salt, Bone, Tree, Timber, Soil, Mud, Sea and five water/weather phenomena. Water's philosophical history also distinguishes the modern water cycle. Natural formation is distinguished from human manufacture; flint and obsidian remain examples under Rock, not new elements. Citizenship distinguishes political membership from residence and equal participation, without treating Greek and Roman institutions as interchangeable. Intellectual histories compare Greek, Mesopotamian, Egyptian, Indian and Chinese examples without equating ancient inquiry with modern science. Fossil and Bird link to optional historical inquiry; the disputed griffin proposal is not established history. Four optional core Age V collections and four isolated labs cover civic life, engineering, commerce, and inquiry.
 
 Optional production foundations, engineering, commerce, scholarship and regional branches, plus the landmark track and eleven learning labs, are covered in the [optional content guide](docs/optional-content.md). They extend exploration without increasing existing age-completion requirements; detailed recipes are kept out of this overview.
 

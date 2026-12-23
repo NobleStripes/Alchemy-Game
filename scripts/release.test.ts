@@ -17,7 +17,7 @@ it.each(['\n', '\r\n'])('updates only marked statistics with stable line endings
   const updated = updateStats(`${prefix}${eol}outdated${eol}${suffix}`)
   expect(updated.startsWith(prefix)).toBe(true)
   expect(updated.endsWith(suffix)).toBe(true)
-  expect(updated).toContain(`${eol}| Historical entries | 182 |${eol}| Missing histories | 53 |`)
+  expect(updated).toContain(`${eol}| Historical entries | 197 |${eol}| Missing histories | 53 |`)
   expect(updateStats(updated)).toBe(updated)
 })
 

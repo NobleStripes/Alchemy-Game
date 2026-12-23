@@ -25,11 +25,14 @@ const fresh = (): SavedProgress => parseProgress(JSON.stringify({ version: 1, di
 const failWrites = () => vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('quota') })
 
 describe('campaign state', () => {
-  it('expands a completed 225/291 v7 campaign without reward replay or automatic reading credit', async () => {
+  it.each([
+    [225, 291, 'sewing'],
+    [235, 311, 'mosaic'],
+  ] as const)('expands a completed %i/%i v7 campaign without reward replay or automatic reading credit', async (count, formulas, article) => {
     const previous: SavedProgress = {
       ...fresh(),
-      discoveredIds: elements.slice(0, 225).map((element) => element.id),
-      discoveredRecipeIds: recipes.slice(0, 291).map((recipe) => recipe.id),
+      discoveredIds: elements.slice(0, count).map((element) => element.id),
+      discoveredRecipeIds: recipes.slice(0, formulas).map((recipe) => recipe.id),
       unlockedEraIds: eras.map((era) => era.id),
       activeEraId: 'classical-antiquity',
       rewardedChallengeEraIds: eras.map((era) => era.id),
@@ -45,7 +48,7 @@ describe('campaign state', () => {
     const store = createGameStore()
     expect(snapshotProgress(store.getState())).toEqual(snapshotProgress(previous))
     expect(writes).not.toHaveBeenCalled()
-    for (const recipe of recipes.slice(291)) {
+    for (const recipe of recipes.slice(formulas)) {
       const before = store.getState().discoveredIds.includes(recipe.result)
       expect(store.getState().discoveredIds).toEqual(expect.arrayContaining(recipe.inputs))
       store.getState().transmuteWith(recipe.inputs[1], recipe.inputs[0])
@@ -57,13 +60,13 @@ describe('campaign state', () => {
       discoveredRecipeIds: recipes.map((recipe) => recipe.id),
       experimentHistory: expect.any(Array),
     })
-    expect(store.getState().experimentHistory).toHaveLength(20)
-    store.getState().toggleHistoricalRead('sewing')
+    expect(store.getState().experimentHistory).toHaveLength(recipes.length - formulas)
+    store.getState().toggleHistoricalRead(article)
     await store.flushProgress()
     expect(store.getState().persistenceError).toBeNull()
     const reloaded = createGameStore()
     expect(snapshotProgress(reloaded.getState())).toEqual(snapshotProgress(store.getState()))
-    expect(reloaded.getState().readHistoricalElementIds).toEqual(['pottery', 'sewing'])
+    expect(reloaded.getState().readHistoricalElementIds).toEqual(['pottery', article])
     expect(reloaded.getState().insightCredits).toBe(1)
     expect(loadProgress()?.version).toBe(7)
   })
@@ -657,6 +660,10 @@ describe('campaign state', () => {
 
   it.each([
     ['stone-age', 'stitched-material', 'needle', 'fibre', 'sewing'],
+    ['stone-age', 'stored-quantities', 'clay', 'storage', 'counting-token'],
+    ['bronze-age', 'timed-flow', 'pottery', 'tide', 'water-clock'],
+    ['iron-age', 'wax-point', 'iron', 'wax-tablet', 'stylus'],
+    ['classical-antiquity', 'patterned-surface', 'tessera', 'art', 'mosaic'],
     ['bronze-age', 'salt-preserved-meat', 'salt', 'meat', 'salted-meat'],
     ['iron-age', 'weighted-loom-equipment', 'clay', 'loom', 'loom-weight'],
     ['bronze-age', 'prepared-sail-textile', 'textile', 'boat', 'sailcloth'],

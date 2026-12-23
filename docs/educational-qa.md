@@ -7,9 +7,17 @@ remain historical core-release snapshots.
 
 ## Status and scope
 
+### Workshops, measurement and records
+
+The [250/341 expansion](catalog-plan.md#milestone-250-workshops-measurement-and-records) brings the catalog to **250 discoveries, 341 recipes and 197 full histories**, with 36 dedicated cards, 229 chronology entries and 207 verified sources. The graph reports all 250 reachable, all five ages completable, 214 ingredients, 36 terminals and no unused discoveries. Critical nodes (68) and indirect bottlenecks (33) are unchanged; shared prerequisites rose from 50 to 58. The 235/311/182 snapshot remains the comparison baseline. Regression tests protect its definitions, histories, cards and reviews and replay new formulas from completed v7 campaigns.
+
+Evidence checks distinguish the dates of artifacts from inferred uses. For example, the Mureybet discs survive but their accounting role is interpreted; a London iron stylus does not date Assyrian wax boards. The Getty date around 400 CE refers to the Antioch pavement, not the entire bath. Automated validation cannot settle those interpretations.
+
+`npm run check:release` passed 1,836 tests across 58 files and 24 Chromium scenarios, including all 341 formulas in a fresh campaign and three backup restorations. Separate Chromium checks opened each of the 15 new cards at 360 and 1280 pixels, verified its authored overview and horizontal fit, and followed View Full History to the matching Atlas title. No production chunk exceeded 500 kB.
+
 ### Everyday crafts and practical engineering
 
-The current base catalog has **235 discoveries, 311 recipes and 182 full histories**, with **210 chronology entries, 190 verified sources and two pending leads**. The latest ten discoveries each have an onward use and a full history, paired with ten original-gap histories. The latest Atlas-only batch adds 15 histories; the remaining backlog is **53 discoveries**. Origins receives no new historical craft node; its Salt feeds a later preservation branch.
+The previous base catalog had **235 discoveries, 311 recipes and 182 full histories**, with **210 chronology entries, 190 verified sources and two pending leads**. The latest ten discoveries each have an onward use and a full history, paired with ten original-gap histories. The latest Atlas-only batch adds 15 histories; the remaining backlog is **53 discoveries**. Origins receives no new historical craft node; its Salt feeds a later preservation branch.
 
 The [new content regressions](../src/game/content/everydayCrafts.test.ts) test all twenty routes in both orders, reject reversed duplicates, check assigned-age reachability and retain old-only completion. The original 225/291 definitions, reviews and both research-file prefixes remain fingerprinted. Age, collection and challenge definitions, reward rules and v7 save fields are unchanged. The new batch's seven simplified processes and thirteen symbolic associations carry individual cited cautions; regional examples, inferred garments, missing fuel/equipment and textual machine evidence are explicit.
 
@@ -73,7 +81,7 @@ The earlier 17 October 2026 run compared actual 215/270 and 225/291 snapshots:
 
 Warmup, JIT, GC and shared-machine load affect these observations. Shelf and Guide queries now reuse catalog indexes through [memoized selectors](../src/game/state/selectors.ts); no player progress is stored in the catalog. Re-measure after subsequent batches; keep the existing 500 kB build warning threshold and review research chunks as histories grow. Vitest reports its benchmark API as experimental; that warning does not affect production behavior.
 
-The [paired milestone](catalog-plan.md#paired-element-and-research-milestones) reached 235/167 with ten original-gap histories. The later Atlas update reached 235/182. The 250/197 target now needs 15 more histories to reach 197, not the 30 required at the earlier checkpoint. It approves no deferred candidate or unsupported claim.
+The [paired milestone](catalog-plan.md#paired-element-and-research-milestones) reached 235/167 with ten original-gap histories. The later Atlas update reached 235/182. The 250-element batch reached 197 histories by adding a full entry for each new discovery.
 
 ### Additional recipe connections and research sign-off
 
