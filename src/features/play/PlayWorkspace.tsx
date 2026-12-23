@@ -21,7 +21,7 @@ export function PlayWorkspace({ era, activePanel, onPanelChange, onViewHistory }
       <DndContext {...dragHandlers}>
         <div className="game-layout" data-active-panel={activePanel}>
           <Codex onElementSelected={showCombine} />
-          <Worktable />
+          <Worktable onViewHistory={onViewHistory} />
           <Journal
             eraId={era.id}
             challengeName={era.name}

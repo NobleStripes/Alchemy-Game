@@ -1,6 +1,7 @@
 import { useDroppable } from '@dnd-kit/core'
 import { FirstMix } from './FirstMix'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { DiscoveryDialog } from '../knowledgeCards/DiscoveryDialog'
 import { CopyPlus, FlaskConical, Lock, LockOpen, Sparkles, Trash2, X } from 'lucide-react'
 import { selectPairFeedback } from '../../game/state/experimentHistory'
 import { useGameStore } from '../../game/state/useGameStore'
@@ -87,7 +88,11 @@ function TableSlot({ name, elementId, canRepeat }: TableSlotProps) {
   )
 }
 
-export function Worktable() {
+export function Worktable({ onViewHistory }: {
+  onViewHistory?: (id: string, trigger: HTMLButtonElement) => void
+} = {}) {
+  const reopen = useRef<HTMLButtonElement>(null)
+  const [cardOpen, setCardOpen] = useState(false)
   const { elementsById } = useGameStore((state) => state.catalog)
   const firstSlotId = useGameStore((state) => state.firstSlotId)
   const secondSlotId = useGameStore((state) => state.secondSlotId)
@@ -143,7 +148,12 @@ export function Worktable() {
             type="button"
             className="transmute-button"
             data-ready={isReady}
-            onClick={transmute}
+            onClick={() => {
+              const previous = useGameStore.getState().lastAttempt
+              transmute()
+              const next = useGameStore.getState().lastAttempt
+              setCardOpen(next !== previous && next?.kind === 'discovery' && Boolean(next.resultId))
+            }}
             aria-label="Combine"
           >
             <Sparkles size={18} aria-hidden="true" />
@@ -210,6 +220,23 @@ export function Worktable() {
           </div>
         )}
       </div>
+      {result && lastAttempt?.kind !== 'failure' && (
+        <>
+          <button type="button" className="discovery-reopen" ref={reopen}
+            aria-haspopup="dialog" aria-label={`Open Knowledge Card for ${result.name}`}
+            onClick={() => setCardOpen(true)}>
+            Knowledge Card · {result.name}
+          </button>
+          {cardOpen && (
+            <DiscoveryDialog key={result.id} resultId={result.id} onClose={() => setCardOpen(false)}
+              onHistory={onViewHistory ? (id) => {
+                setCardOpen(false)
+                if (reopen.current) onViewHistory(id, reopen.current)
+              } : undefined}
+            />
+          )}
+        </>
+      )}
     </main>
   )
 }

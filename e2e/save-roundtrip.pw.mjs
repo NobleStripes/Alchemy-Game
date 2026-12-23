@@ -146,6 +146,8 @@ async function combine(page, recipe) {
     await shelf.getByRole('button', { name: names.get(id), exact: true }).click()
   }
   await table.getByRole('button', { name: 'Combine', exact: true }).click()
+  const popup = page.locator('dialog.discovery-dialog')
+  if (await popup.count()) await popup.getByRole('button', { name: 'Close knowledge card' }).click()
   await search.fill('')
   await expect.poll(async () => progress(await parsed(page)).discoveredRecipeIds).toContain(recipe.id)
 }

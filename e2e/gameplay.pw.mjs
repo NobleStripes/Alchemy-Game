@@ -42,6 +42,16 @@ async function combine(page, inputs, options) {
   if (await clear.isVisible()) await clear.click()
   for (const id of inputs) await select(page, id, options)
   await page.getByRole('button', { name: 'Combine', exact: true }).click()
+  await closeDiscovery(page)
+}
+
+async function closeDiscovery(page) {
+  const dialog = page.locator('dialog.discovery-dialog')
+  if (await result(page).getAttribute('data-kind') === 'discovery') {
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole('button', { name: 'Close knowledge card' }).click()
+  }
+  await expect(dialog).toHaveCount(0)
 }
 
 function challengeRoute(challenge) {
@@ -72,6 +82,7 @@ test('keyboard locks, feedback and experiment navigation at double-scale reflow'
   const status = page.locator('.worktable [role=status]')
   await expect(status).toContainText('Both locked')
   await page.getByRole('button', { name: 'Combine', exact: true }).press('Enter')
+  await closeDiscovery(page)
   await expect(status).toContainText('Known formula')
   await page.getByLabel('Show previous attempts').press('Space')
   await expect(status).not.toContainText('Known formula')
@@ -209,6 +220,7 @@ test('fresh campaign: keyboard discovery, failures, leads, formulas, Atlas, sett
   const openLead = page.locator('.open-leads li').first()
   await openLead.getByRole('button', { name: /^Prepare / }).click()
   await page.getByRole('button', { name: 'Combine', exact: true }).click()
+  await closeDiscovery(page)
   await expect(result(page)).not.toHaveAttribute('data-kind', 'failure')
 
   await page.getByText(/^Recorded Formulas \(/).click()
@@ -608,6 +620,15 @@ test.describe('touch shelf and first experiment', () => {
     await select(page, 'ember', { touch: true })
     await expect(guide).toContainText('3 of 3')
     await page.getByRole('button', { name: 'Combine', exact: true }).tap()
+    const popup = page.getByRole('dialog', { name: 'Knowledge Card: Steam' })
+    await expect(popup).toBeVisible()
+    await expectNoOverflow(popup)
+    await popup.getByRole('button', { name: 'Close knowledge card' }).tap()
+    const reopen = page.getByRole('button', { name: 'Open Knowledge Card for Steam' })
+    await reopen.tap()
+    await expect(popup).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(reopen).toBeFocused()
     await expect(guide).toContainText('You made Steam')
     const after = await stored(page)
     await guide.getByRole('button', { name: 'Finish walkthrough' }).tap()
