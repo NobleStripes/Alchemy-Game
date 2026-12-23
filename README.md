@@ -46,7 +46,7 @@ npm run dev
 | Guide | Contents |
 | --- | --- |
 | [Gameplay and Atlas](docs/gameplay.md) | Five gameplay ages, progression, Insights, collections, Rainmaker, historical entries, and learning labs. |
-| [Optional content](docs/optional-content.md) | Implemented optional branches, production foundations, landmark objectives, learning labs, recipe spoilers, and historical limits. |
+| [Optional content](docs/optional-content.md) | Implemented optional branches, production foundations, landmark objectives, learning labs, general hints, and historical limits. |
 | [Chronology and historical interpretation](docs/historical-interpretation.md) | Regional dates, fictional gates, element corrections, and historical references. |
 | [Historical research](docs/research.md) | Research coverage, record fields, source verification, authoring standards, and optional future directions. |
 | [Recipe review](docs/recipe-review.md) | Recipe classifications, historical-context disclosures, and citation limits. |

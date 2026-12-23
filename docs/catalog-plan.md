@@ -95,7 +95,7 @@ The batch appends **27 unique unordered pairs**: **20 symbolic associations and 
 - Timber/writing -> Wax Tablet, with wax, preparation and stylus acknowledged as omitted.
 - Wheel/rope -> Pulley -> masonry logistics; rotary craft/water management -> Water Screw -> irrigation association; Arch/masonry -> Vault -> a bath-space association.
 
-The [optional-content guide](optional-content.md#craft-records-and-engineering) contains the complete recipe spoiler table. Two-input clues are not operating, manufacturing or structural instructions.
+The [optional-content guide](optional-content.md#craft-records-and-engineering) summarizes the branch without revealing combinations. Two-input clues are not operating, manufacturing or structural instructions.
 
 Fifteen original gaps now receive histories: **Copper, Bronze, Forge, Seal, Scribe, Archive, Balance, Bronze Tool, Masonry, Irrigation, Bellows, Bloomery, Iron, Iron Tool and Blacksmith**. These are bounded entries, not claims of exhaustive research: several deliberately have no numerical chronology, and Irrigation's Roman technical comparison does not date earlier irrigation. Full coverage now reaches **127/215**, with **88 original gaps** remaining.
 
@@ -364,7 +364,7 @@ This batch reaches **235 discoveries / 311 recipes / 167 histories**, with **184
 | Sundial | Classical Antiquity; instrument distinct from Observation or Mathematical Astronomy | [Vitruvius IX.7.7-8.1](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/9*.html): local diagrams, seasonal daylight divisions and named dial types. Attribution traditions are not independently verified inventorship. |
 | Dome | Classical Antiquity; roof form distinct from other Vaults | [Roman architecture overview](https://www.worldhistory.org/Roman_Architecture/), architectural orders/materials: domed bath spaces including the Pompeian cold room. Broad priority claims are not adopted; not all domes use concrete or baths domes. |
 
-The [twenty-formula table](optional-content.md#everyday-crafts-and-practical-engineering) includes seven simplified processes and thirteen symbolic associations. Every pair was absent from the previous 291, including reversed forms. Older clothing, textile, sail, home, quarry, harbor, knowledge and bath routes remain independent. Later inputs do not redetermine the invention date or original age of their result. Origins gains no historical craft node; its underused Salt instead feeds the later preservation branch.
+The [everyday crafts batch](optional-content.md#everyday-crafts-and-practical-engineering) includes seven simplified processes and thirteen symbolic associations. Every pair was absent from the previous 291, including reversed forms. Older clothing, textile, sail, home, quarry, harbor, knowledge and bath routes remain independent. Later inputs do not redetermine the invention date or original age of their result. Origins gains no historical craft node; its underused Salt instead feeds the later preservation branch.
 
 The ten paired original-gap histories are **Needle, Hide, Clothing, Meat, Food, Storage, Sail, Boat, Trade and Merchant**. Their histories bound the selected evidence rather than claiming universal origins. Egyptian containers, Hallstatt basins, Paleolithic needles and Roman trade belong to separate contexts. Unsupported dates and independent-development assertions remain empty.
 
@@ -372,7 +372,7 @@ At the 235/167 checkpoint, **250/197** was 15 discoveries and 30 histories away.
 
 ## Milestone 250: workshops, measurement and records
 
-The [thirty routes](optional-content.md#workshops-measurement-and-records) add two Stone, six Bronze, four Iron and three Classical discoveries. All are optional. Four deferred candidates remain outside the 250: Gnomon overlaps Sundial, Abacus would need a separate counting-device tradition, Fermentation needs a more specific product chain, and Wheelbarrow needs a regionally grounded transport branch. The four previously displaced proposals remain deferred.
+The [workshop, measurement and record branches](optional-content.md#workshops-measurement-and-records) add two Stone, six Bronze, four Iron and three Classical discoveries. All are optional. Four deferred candidates remain outside the 250: Gnomon overlaps Sundial, Abacus would need a separate counting-device tradition, Fermentation needs a more specific product chain, and Wheelbarrow needs a regionally grounded transport branch. The four previously displaced proposals remain deferred.
 
 | Discovery | Distinction from existing content |
 | --- | --- |
